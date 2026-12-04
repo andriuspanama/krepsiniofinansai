@@ -859,5 +859,7 @@
   "MKE Ankaragucu": "https://upload.wikimedia.org/wikipedia/tr/9/97/MKE_Ankarag%C3%BCc%C3%BC_logo.png",
   "Auxilium Pallacanestro Torino": "https://upload.wikimedia.org/wikipedia/en/8/83/Auxilium_Pallacanestro_Torino.svg",
   "Andrea Costa Imola": "https://images.weserv.nl/?url=https%3A%2F%2Fwww.proballers.com%2Fapi%2FgetTeamLogo%3Fid%3D172%26width%3D300&output=png",
-  "Guangzhou Loong Lions": "https://www.proballers.com/api/getTeamLogo?id=2444&width=300"
+  "Guangzhou Loong Lions": "https://www.proballers.com/api/getTeamLogo?id=2444&width=300",
+  "BC Wolves": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bf/BC_Wolves_logo.svg/330px-BC_Wolves_logo.svg.png",
+  "KK Radnički Kragujevac": "https://upload.wikimedia.org/wikipedia/en/b/b7/KK_Radnicki_Kragujevac_logo.png"
 }
