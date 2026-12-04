@@ -7,8 +7,6 @@ on:
   schedule:
     - cron: "41 6 * * 1"      # pirmadieniais 06:41 UTC (po logotipų ir nuotraukų papildymo)
   workflow_dispatch:
-  push:
-    branches: [claude/logo-renames]   # TIK BANDYMUI – prieš sujungiant su main pašalinti
 
 permissions:
   contents: read
@@ -32,4 +30,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPORT_ASSIGNEES: Smogikas
-          DRY_RUN: ${{ github.event_name == 'push' && '1' || '0' }}
