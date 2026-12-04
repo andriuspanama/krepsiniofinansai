@@ -292,7 +292,7 @@ function blocks(rows,hdr){const out=[];let title="";
 function budgets(rows,season,world){const o=[];
  for(const b of blocks(rows,"Nation")){/* Google CSV „pameta" antraštes skaitinių stulpelių viršuje, todėl stulpeliai imami pagal vietą: B šalis, C klubas, D biudžetas, E algos, H vieta, I Europa, J+ šaltiniai */
   const sn=season==="H"?(b.title.match(/(\d\d)\s*\/\s*(\d\d)\s*$/)||[]).slice(1).join("/"):season;if(!sn)continue;
-  const ci=b.h.indexOf("Club"),dv=ci>2?ci-2:0,q=b.h.some(x=>/^budget increase/i.test(x))||b.d.some(r=>/%/.test(r[6+dv]||""))?1:0,c={n:1,club:2+dv,t:3+dv,s:4+dv,p:6+q+dv,e:7+q+dv};
+  const ci=b.h.indexOf("Club"),dv=ci>2?ci-2:0,fp=b.h.findIndex(x=>/^final place/i.test(x)),q=fp>=0?Math.min(1,Math.max(0,fp-6-dv)):b.h.some(x=>/^budget increase/i.test(x))||b.d.some(r=>/%/.test(r[6+dv]||""))?1:0,c={n:1,club:2+dv,t:3+dv,s:4+dv,p:6+q+dv,e:7+q+dv};
   const src=[8,9,10,11].map(i=>i+q+dv);
   for(const r of b.d){if(!txt(r[c.club]))continue;
    o.push({season:sn,lg:b.title||"",nation:nat(r[1].trim()),div:dv?num(r[2]):null,club:r[c.club].trim(),total:num(r[c.t]),sal:num(r[c.s]),place:num(r[c.p]),eu:txt(r[c.e]).replace(/^https?:.*/,""),est:{total:est(r[c.t]),sal:est(r[c.s])},cf:{total:/^estim/i.test(txt(r[12+q+dv])),sal:/^estim/i.test(txt(r[13+q+dv]))},src:src.map(i=>(r[i]||"").trim()).filter(u=>/^https?:/.test(u))})}}
