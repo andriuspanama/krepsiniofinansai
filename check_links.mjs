@@ -131,9 +131,9 @@ const wiki = all.filter(it => /(^|\.)wikimedia\.org$/.test(hostOf(it.url)) && WM
         const p = info["File:" + it.file];
         const ii = p?.imageinfo?.[0];
         if (!ii) Object.assign(it, { st: "broken", code: "file not found" });
-        else if (decodeURIComponent(ii.url.split("/").pop()).replace(/_/g, " ") !== it.file) {
+        else if (decodeURIComponent(ii.url.split("?")[0].split("/").pop()).replace(/_/g, " ") !== it.file) {
           const r = await probe(it.url);   // failas pervadintas – ar sena nuoroda dar veikia?
-          Object.assign(it, r.st === "ok" ? r : { st: "broken", code: "file renamed", sug: /\/thumb\//.test(it.url) ? (ii.thumburl || ii.url) : ii.url });
+          Object.assign(it, r.st === "ok" ? r : { st: "broken", code: "file renamed", sug: (/\/thumb\//.test(it.url) ? (ii.thumburl || ii.url) : ii.url).split("?")[0] });
         } else Object.assign(it, { st: "ok", code: 200 });
       }
       await sleep(300);
