@@ -40,10 +40,13 @@ export function csv(t) {
 const sheet = name => get(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(name)}`, false).then(t => t ? csv(t) : []);
 
 // ---------- duomenys iš lentelės ----------
-export function clubsFromBudgets(rows) {          // [{club, nation}] iš lentelių, kurių antraštėje yra „Club“
-  const out = []; let ci = -1, ni = 1;
+export function clubsFromBudgets(rows, season) {  // [{club, nation}] iš lentelių, kurių antraštėje yra „Club“; season – tik to sezono lentelės (pagal pavadinimą „… 25/26“)
+  const out = []; let ci = -1, ni = 1, ts = "";
   for (const r of rows) {
     const h = r.map(x => (x || "").trim());
+    const tm = !h[3] && /(\d\d)\s*\/\s*(\d\d)\s*$/.exec(h[1] || "");   // lentelės pavadinimas B stulpelyje, pvz. „French league (Betclic Elite) 25/26“
+    if (tm) { ts = tm[1] + "/" + tm[2]; ci = -1; continue; }
+    if (season && ts !== season) continue;
     const k = h.indexOf("Club");
     if (k > 0 && h.some(x => /Nation$/.test(x))) { ci = k; ni = h.findIndex(x => /Nation$/.test(x)); continue; }
     if (ci < 0) continue;
@@ -362,7 +365,11 @@ async function main() {
   let addedL = 0, addedP = 0;
 
   // 1) klubai
-  const bud = [...clubsFromBudgets(await sheet("Budgets 26/27")), ...clubsFromBudgets(await sheet("Budgets 25/26"))];
+  // einamasis sezonas (lapas „Budgets current season“, sezonas jo langelyje „Season yy/yy“) ir praėjęs sezonas iš „Historical Budgets“
+  const cur = await sheet("Budgets current season");
+  const cs = (cur.slice(0, 5).flat().map(c => /^Season\s+(\d\d)\s*\/\s*(\d\d)$/i.exec(String(c || "").trim())).find(Boolean) || [0, "26", "27"]);
+  const prev = String((+cs[1] + 99) % 100).padStart(2, "0") + "/" + cs[1];
+  const bud = [...clubsFromBudgets(cur), ...clubsFromBudgets(await sheet("Historical Budgets"), prev)];
   const seen = new Set();
   for (const { club, nation } of bud) {
     const k = norm(club); if (have.has(k) || seen.has(k) || recent("c:" + k)) continue; seen.add(k);

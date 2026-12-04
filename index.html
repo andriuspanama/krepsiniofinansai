@@ -234,7 +234,8 @@ body.lk{position:fixed;left:0;right:0;width:100%;overflow:hidden}#md,.sheet{over
 // ---- Nustatymai: Google lentelės ID (turi būti tikra Google Sheets lentelė, ne .xlsx) ----
 const SHEET_ID="1Qt4ijFGDmvoLLHb-gCbcAF9KGts6ZC-RHwWzQw68cZI";
 // Kiekvienam lapui – galimi pavadinimai (su „/" ir be). Pirmas tinkamas naudojamas.
-const SHEETS={b27:["Budgets 26/27","Budgets 2627"],b26:["Budgets 25/26","Budgets 2526"],att:["Attendance 25/26","Attendance 2526","Attendance"],sal:["Player Salaries"],hist:["Historical Budgets"],histatt:["Historical Attendance"]};
+// Einamasis sezonas – lapas „Budgets current season“ (sezonas – jo langelyje „Season 26/27“); visi praėję sezonai – „Historical Budgets“ ir „Historical Attendance“
+const SHEETS={b27:["Budgets current season","Budgets 26/27","Budgets 2627"],sal:["Player Salaries"],hist:["Historical Budgets"],histatt:["Historical Attendance"]};
 const C="Australia|Australija|AU;Austria|Austrija|AT;Belgium|Belgija|BE;Bosnia and Herzegovina|Bosnija ir Hercegovina|BA;Croatia|Kroatija|HR;Czech Republic|Čekija|CZ;Denmark|Danija|DK;Estonia|Estija|EE;Finland|Suomija|FI;France|Prancūzija|FR;Germany|Vokietija|DE;Greece|Graikija|GR;Hungary|Vengrija|HU;Israel|Izraelis|IL;Italy|Italija|IT;Japan|Japonija|JP;Latvia|Latvija|LV;Lithuania|Lietuva|LT;Montenegro|Juodkalnija|ME;North Macedonia|Šiaurės Makedonija|MK;Poland|Lenkija|PL;Portugal|Portugalija|PT;Romania|Rumunija|RO;Serbia|Serbija|RS;Slovakia|Slovakija|SK;Slovenia|Slovėnija|SI;Spain|Ispanija|ES;Turkey|Turkija|TR;United Arab Emirates|Jungtiniai Arabų Emyratai|AE;United Kingdom|Jungtinė Karalystė|GB;Ukraine|Ukraina|UA;Bulgaria|Bulgarija|BG;Georgia|Gruzija|GE;Cyprus|Kipras|CY;Netherlands|Nyderlandai|NL;Switzerland|Šveicarija|CH;Sweden|Švedija|SE;Norway|Norvegija|NO;Iceland|Islandija|IS;Kosovo|Kosovas|XK;Azerbaijan|Azerbaidžanas|AZ;Ireland|Airija|IE;Albania|Albanija|AL;Russia|Rusija|RU;South Korea|Pietų Korėja|KR;USA|JAV|US;China|Kinija|CN;Taiwan|Taivanas|TW;Venezuela|Venesuela|VE;Canada|Kanada|CA;Argentina|Argentina|AR;Brazil|Brazilija|BR;Mexico|Meksika|MX;New Zealand|Naujoji Zelandija|NZ;Philippines|Filipinai|PH;Egypt|Egiptas|EG;Dominican Republic|Dominikos Respublika|DO;Puerto Rico|Puerto Rikas|PR;Lebanon|Libanas|LB;Iran|Iranas|IR;Saudi Arabia|Saudo Arabija|SA;Kazakhstan|Kazachstanas|KZ;Luxembourg|Liuksemburgas|LU;Belarus|Baltarusija|BY;Moldova|Moldova|MD;Malta|Malta|MT;Andorra|Andora|AD;India|Indija|IN;Qatar|Kataras|QA;Uruguay|Urugvajus|UY;Chile|Čilė|CL;Senegal|Senegalas|SN;Nigeria|Nigerija|NG".split(";").map(s=>s.split("|"));
 const NAT=Object.fromEntries(C.map(c=>[c[0],c[1]])),FL=Object.fromEntries(C.map(c=>[c[1],c[2]]));
 const flag=n=>FL[n]?String.fromCodePoint(...[...FL[n]].map(c=>127397+c.charCodeAt(0)))+" ":n==="ABA"||n==="ABA lyga"?String.fromCodePoint(127466,127482)+" ":/^Latvijos.Estijos lyga$/.test(n||"")?flag("Latvija").trim()+flag("Estija"):"";
@@ -268,7 +269,9 @@ async function raw(n){
 // Lankomumo lapai imami per „export“ (pagal gid): gviz CSV išmeta lygų pavadinimus B stulpelyje (jis daugiausia skaitinis),
 // todėl lyga ir sezonas būdavo spėjami ir klubai nuslysdavo į senesnius sezonus. Jei export nepavyksta – grįžtama prie gviz.
 // Pastaba: export grąžina ir paslėptas eilutes, gviz – ne. Todėl „Player Salaries“ paliekamas per gviz (paslėptos algos nerodomos).
-const GID={att:"1041104031",histatt:"2097467801"};
+const GID={histatt:"2097467801"};
+let CUR="26/27";   // einamasis sezonas; tikslinamas pagal lapo „Budgets current season“ langelį „Season yy/yy“
+const curSeason=rows=>{for(const r of rows.slice(0,5))for(const c of r){const m=/^Season\s+(\d\d)\s*\/\s*(\d\d)$/i.exec(String(c||"").trim());if(m)return m[1]+"/"+m[2]}return null};
 async function rawGid(g){
  const res=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${g}`);
  const t=await res.text();
@@ -289,7 +292,7 @@ function blocks(rows,hdr){const out=[];let title="";
 function budgets(rows,season,world){const o=[];
  for(const b of blocks(rows,"Nation")){/* Google CSV „pameta" antraštes skaitinių stulpelių viršuje, todėl stulpeliai imami pagal vietą: B šalis, C klubas, D biudžetas, E algos, H vieta, I Europa, J+ šaltiniai */
   const sn=season==="H"?(b.title.match(/(\d\d)\s*\/\s*(\d\d)\s*$/)||[]).slice(1).join("/"):season;if(!sn)continue;
-  const ci=b.h.indexOf("Club"),dv=ci>2?ci-2:0,q=season==="26/27"?1:0,c={n:1,club:2+dv,t:3+dv,s:4+dv,p:6+q+dv,e:7+q+dv};
+  const ci=b.h.indexOf("Club"),dv=ci>2?ci-2:0,q=b.h.some(x=>/^budget increase/i.test(x))?1:0,c={n:1,club:2+dv,t:3+dv,s:4+dv,p:6+q+dv,e:7+q+dv};
   const src=[8,9,10,11].map(i=>i+q+dv);
   for(const r of b.d){if(!txt(r[c.club]))continue;
    o.push({season:sn,lg:b.title||"",nation:nat(r[1].trim()),div:dv?num(r[2]):null,club:r[c.club].trim(),total:num(r[c.t]),sal:num(r[c.s]),place:num(r[c.p]),eu:txt(r[c.e]).replace(/^https?:.*/,""),est:{total:est(r[c.t]),sal:est(r[c.s])},cf:{total:/^estim/i.test(txt(r[12+q+dv])),sal:/^estim/i.test(txt(r[13+q+dv]))},src:src.map(i=>(r[i]||"").trim()).filter(u=>/^https?:/.test(u))})}}
@@ -756,7 +759,7 @@ document.addEventListener("click",e=>{if(e.target.id==="md")return closeAll();
  if(t.id==="th")return setTheme(isDark()?"light":"dark");
  if(t.dataset.l)return setLang(t.dataset.l);
  if(t.id==="cl")return closeAll();if(t.id==="bk")return HP?history.back():closeAll();
- if(t.matches("tr.c")){const r=V[+t.dataset.i];return S.tab==="sal"?player(r.name):club(r.club,S.tab==="att"?(r.country||r.nation):r.nation,r.season||"25/26",0,S.tab==="att"?"att":"",S.tab==="att"?r.season:undefined)}
+ if(t.matches("tr.c")){const r=V[+t.dataset.i];return S.tab==="sal"?player(r.name):club(r.club,S.tab==="att"?(r.country||r.nation):r.nation,r.season||CUR,0,S.tab==="att"?"att":"",S.tab==="att"?r.season:undefined)}
  if(t.dataset.ca)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.ss,1,"att",t.dataset.ca);
  if(t.dataset.ct)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.ss,1,t.dataset.ct);
  if(t.dataset.cs)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.cs,1);
@@ -783,8 +786,9 @@ async function start(){
   liveWarm();
   const clP=rawGid(CLUBS_GID).then(csv).catch(()=>[]),lgP=fetch("logos.json").then(r=>r.json()).catch(()=>({})),phP=fetch("players_photos.json").then(r=>r.json()).catch(()=>({}));   // kartu su lentele, ne po jos
   DEF=raw("__nera_tokio_lapo__");DEF.catch(()=>{});   // neegzistuojančio lapo atsakymas (kaip atrodo „lapo nėra“) – lygiagrečiai, nelaukiant
-  const[a,b,at,sa,hi,ha]=await Promise.all(Object.entries(SHEETS).map(([k,n],i)=>{const q=load(n,i===0,GID[k]);return/^Historical/.test(n[0])?q.catch(()=>[]):q}));
-  D.bud=dedupe([budgets(a,"26/27"),budgets(b,"25/26"),budgets(hi,"H")].flatMap((l,i)=>l.map(r=>(r._s=i,r))));D.att=dedupe([...attendance(at,"25/26"),...attendance(ha,"24/25")]);D.sal=salaries(sa);buildDist();buildNt();
+  const[a,sa,hi,ha]=await Promise.all(Object.entries(SHEETS).map(([k,n],i)=>{const q=load(n,i===0,GID[k]);return/^Historical/.test(n[0])?q.catch(()=>[]):q}));
+  CUR=curSeason(a)||CUR;window.CUR_SEASON=CUR;if(!S._cur){S._cur=1;S.season=S.aseason=S.cmp.season=CUR}
+  D.bud=dedupe([budgets(a,CUR),budgets(hi,"H")].flatMap((l,i)=>l.map(r=>(r._s=i,r))));D.att=dedupe(attendance(ha,sPrev(CUR)));D.sal=salaries(sa);buildDist();buildNt();
   for(const a of D.att){a.country=a.nation;if(!FL[a.nation]){const b=D.bud.find(r=>FL[r.nation]&&norm(r.club)===norm(a.club))||D.bud.find(r=>FL[r.nation]&&same(r.club,a.club));if(b)a.country=b.nation}}
   await addLive();if(!D.att.some(r=>r.season===S.aseason))S.aseason=D.att.map(r=>r.season).sort(sCmp).pop()||S.aseason;
   try{LOGOS=Object.fromEntries(Object.entries(await lgP).map(([k,v])=>[norm(k),v]))}catch(e){}
@@ -801,9 +805,9 @@ if(TH)document.documentElement.setAttribute("data-t",TH);$("th").textContent=isD
 setLang(LANG);
 start();
 </script>
- <script src="redesign.js?v=20261204a" defer></script>
-<script src="brazys3d.js?v=20261204a" defer></script>
-<script src="arenamap.js?v=20261204a" defer></script>
+ <script src="redesign.js?v=20261204b" defer></script>
+<script src="brazys3d.js?v=20261204b" defer></script>
+<script src="arenamap.js?v=20261204b" defer></script>
 </body>
 </html>
 </body>

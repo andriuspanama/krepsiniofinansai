@@ -691,7 +691,7 @@
   }
   let MGSTART=null;
   function mgMount(){const h=document.querySelector("#out .mg-host");if(!h)return;
-    if(window.ArenaMap&&ArenaMap.game){ArenaMap.game(h,{D,T,esc,norm,same,season:"26/27",logo:n=>LOGOS[norm(n)],sheetId:SHEET_ID,start:MGSTART,lb:window.KFLB});MGSTART=null}
+    if(window.ArenaMap&&ArenaMap.game){ArenaMap.game(h,{D,T,esc,norm,same,season:window.CUR_SEASON||"26/27",logo:n=>LOGOS[norm(n)],sheetId:SHEET_ID,start:MGSTART,lb:window.KFLB});MGSTART=null}
     else setTimeout(()=>{if(GM&&GS.mode==="map"&&document.querySelector("#out .mg-host:empty"))mgMount()},300)}
   function renderGm(){const o=document.getElementById("out");if(o&&ok()){o.innerHTML=gmView();if(GS.mode==="map")return mgMount();
     annPreload();b3Game()}}
@@ -1128,7 +1128,7 @@
     if(!o||typeof D==="undefined")return;
     o.innerHTML='<div class="map-root"><p class="sum msum" role="button" tabindex="0" aria-expanded="false">'+T("Interaktyvus arenų žemėlapis – klubai ir jų pagrindinės arenos iš lentelės lapo „Arenas“. Paspauskite ant klubo – žemėlapis priartės, kortelėje matysite 26/27 biudžetą, lankomumą ir areną iš viršaus bei iš šono. Artinant atsiranda daugiau klubų.","Interactive arena map – clubs and their main arenas from the Arenas sheet. Click a club to zoom in and see its 26/27 budget, attendance and the arena from above and from the side. More clubs appear as you zoom.")+'</p><div class="map-host"></div></div>';
     const ms=o.querySelector(".msum");if(ms){const tg=()=>{const on=ms.classList.toggle("op");ms.setAttribute("aria-expanded",on)};ms.addEventListener("click",tg);ms.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}})}   // telefone paaiškinimas suskleistas, paspaudus išsiskleidžia
-    if(window.ArenaMap)ArenaMap.mount(o.querySelector(".map-host"),{D,T,esc,norm,same,club,season:"26/27",logo:n=>LOGOS[norm(n)],sheetId:SHEET_ID});
+    if(window.ArenaMap)ArenaMap.mount(o.querySelector(".map-host"),{D,T,esc,norm,same,club,season:window.CUR_SEASON||"26/27",logo:n=>LOGOS[norm(n)],sheetId:SHEET_ID});
     else setTimeout(()=>{if(MAP&&document.querySelector("#out .map-host:empty"))renderMap()},300);
   }
   // MAP-END
