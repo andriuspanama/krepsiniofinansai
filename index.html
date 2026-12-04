@@ -369,13 +369,13 @@ async function addLive(){
  D.att=D.att.filter(r=>!(ls.has(r.season)&&add.some(a=>a.season===r.season&&same(a.club,r.club))));
  D.att.push(...add)}
 function salaries(rows){const o=[];
- for(const b of blocks(rows,"Role")){const ti=b.h.indexOf("Team"),dv=ti>4?ti-4:0,pi=b.h.findIndex(x=>/^photo$/i.test(x));
+ for(const b of blocks(rows,"Role")){const ti=b.h.indexOf("Team"),dv=ti>4?ti-4:0,pi=b.h.findIndex(x=>/^photo$/i.test(x)),qi=b.h.findIndex(x=>/^profile/i.test(x));
   for(const r of b.d){if(!txt(r[2]))continue;
-   o.push({role:r[1].trim(),name:r[2].trim(),country:nat((r[3]||"").trim()),div:dv?num(r[4]):null,team:txt(r[4+dv]),season:txt(r[5+dv]),value:num(r[6+dv]),len:txt(r[7+dv]),month:num(r[8+dv]),est:{value:est(r[6+dv]),month:est(r[8+dv])},src:[9,10,11,12].map(i=>(r[i+dv]||"").trim()).filter(u=>/^https?:/.test(u)),photo:pi>=0&&/^https?:/.test((r[pi]||"").trim())?r[pi].trim():""})}}
+   o.push({role:r[1].trim(),name:r[2].trim(),country:nat((r[3]||"").trim()),div:dv?num(r[4]):null,team:txt(r[4+dv]),season:txt(r[5+dv]),value:num(r[6+dv]),len:txt(r[7+dv]),month:num(r[8+dv]),est:{value:est(r[6+dv]),month:est(r[8+dv])},src:[9,10,11,12].map(i=>(r[i+dv]||"").trim()).filter(u=>/^https?:/.test(u)),photo:pi>=0&&/^https?:/.test((r[pi]||"").trim())?r[pi].trim():"",prof:qi>=0&&/^https?:/.test((r[qi]||"").trim())?r[qi].trim():""})}}
  return o}
 
 const EN={"Krepšinio klubų finansai":"Basketball Club Finances","Kraunama…":"Loading…","Atnaujinta":"Updated","Atnaujinti":"Refresh","Bandyti dar kartą":"Try again","Nepavyko gauti duomenų iš Google Sheets.":"Could not load data from Google Sheets.","Biudžetai":"Budgets","Biudžeto pokytis (€)":"Budget change (€)","Lankomumas":"Attendance","Žaidėjų algos":"Player salaries","Mokesčių skaičiuoklė":"Tax calculator","Klubas":"Club","Bendras biudžetas":"Total budget","Atlyginimų biudžetas":"Salary budget","Atlyginimų dalis":"Salary share","Biudžeto pokytis":"Budget change","Vieta lygoje":"League place","Europos turnyras":"European competition","Europa":"Europe","Šaltiniai":"Sources","Šaltinis":"Source","nuoroda":"link","Vid. lankomumas":"Avg. attendance","Užpildymas":"Filling rate","Profilis":"Profile","Žaidėjas / treneris":"Player / coach","Komanda":"Team","Šalis":"Country","Sezonas":"Season","sezonas":"season","Sutarties vertė":"Contract value","Trukmė":"Length","Mėnesio alga":"Monthly salary","Visos":"All","Visi turnyrai":"All competitions","įvertinta":"estimated","Įprasti skaičiai – paskelbti žiniasklaidoje":"Regular figures – reported in the media","Pilki skaičiai – įvertinti (apytiksliai, oficialiai nepaskelbti)":"Grey figures – estimated (approximate, not officially reported)","Ieškoti…":"Search…","Paieška":"Search","įrašų, iš jų pilnų duomenų:":"records, with complete data:","vidutinė atlyginimų dalis":"average salary share","(iš ":"(of ","Rodoma pirmos 300 eilučių – siaurinkite paieška ar filtru.":"Showing the first 300 rows – narrow down with search or filter.","Tušti langeliai rodomi „–“ ir į vidurkius neįtraukiami.":"Empty cells are shown as “–” and excluded from averages.","Nieko nerasta":"Nothing found","Uždaryti":"Close","← Atgal":"← Back","Lankomumas 2025/26":"Attendance 2025/26","Galima arenos talpa":"Available arena capacity","Tikėtinas lankomumas tokioje rinkoje Europoje":"Expected attendance for such market in Europe","Tikėtinas lankomumas tokioje rinkoje savoje lygoje":"Expected attendance for such market in own league","Sirgalių traukos indeksas vs Europos konkurentai":"Fan Attraction Index vs European rivals","Sirgalių traukos indeksas vs vietiniai konkurentai":"Fan Attraction Index vs domestic rivals","Žaidėjai ir algos":"Players and salaries","Vardas":"Name","Rolė":"Role","Spauskite žaidėją, kad matytumėte visą algų istoriją.":"Click a player to see the full salary history.","Mėnesio algos pokytis (€)":"Monthly salary change (€)","Algų istorija":"Salary history","įrašų:":"records:","čempionai":"champions","Pareigos":"Role","Lyga":"Division","Realus":"Actual","Tikėtinas":"Expected","Palyginimas":"Compare","Klubai":"Clubs","Lygos":"Leagues","Klubo sezonai":"Club seasons","Rodiklis":"Metric","Pasirink, ką lyginti – paieška aukščiau.":"Pick what to compare using the search above.","Paskutinis sezonas":"Latest season","Didžiausia mėnesio alga":"Peak monthly salary","Sezonas (didžiausia alga)":"Season of peak salary","Įrašų skaičius":"Number of records","Sezonų skaičius":"Number of seasons","Klubų skaičius":"Number of clubs","Vid. biudžetas":"Avg. budget","Biudžetų mediana":"Median budget","Didžiausias biudžetas":"Highest budget","Vid. atlyginimų biudžetas":"Avg. salary budget","Vid. atlyginimų dalis":"Avg. salary share","Vid. klubų lankomumas":"Avg. club attendance","Lankomumo mediana":"Median attendance","Didžiausias klubo lankomumas":"Highest club attendance","Vid. užpildymas":"Avg. filling rate","Mediana":"Median","Mažiausias":"Lowest","Didžiausias":"Highest","Namų rungtynės":"Home games","Lankomumo istorija":"Attendance history","Realus lankomumas":"Actual attendance","Tikėtinas (Europos kontekste)":"Expected (European context)","Šio sezono duomenys dalinai – atnaujinami po kiekvieno turo; arenos talpa ir užpildymas – pagal šio sezono rungtynių arenas; sirgalių traukos indeksai ir profiliai – preliminarūs.":"This season's data is partial – updated after every round; arena capacity and filling rate use this season's game venues; fan attraction indexes and profiles are provisional.","apytikslė reikšmė":"estimated value","Žaidėjai":"Players"};
-C.forEach(c=>EN[c[1]]=c[0]);Object.assign(EN,{"ABA lyga":"ABA League","Latvijos–Estijos lyga":"Latvian–Estonian League","Visi sezonai":"All seasons","Visos pareigos":"All roles","Žaidėjas":"Player","Treneris":"Coach","Asistentas":"Assistant","Patarėjas":"Advisor","Vienas įrašas žmogui (naujausia sutartis)":"One row per person (latest contract)"});
+C.forEach(c=>EN[c[1]]=c[0]);Object.assign(EN,{"Ankstesni pavadinimai":"Former names","Susikūrė sujungus":"Formed from","Susijungė į":"Merged into","Atsiskyrė nuo":"Split from","Po skilimo atsirado":"Split into","Profilis":"Profile","ABA lyga":"ABA League","Latvijos–Estijos lyga":"Latvian–Estonian League","Visi sezonai":"All seasons","Visos pareigos":"All roles","Žaidėjas":"Player","Treneris":"Coach","Asistentas":"Assistant","Patarėjas":"Advisor","Vienas įrašas žmogui (naujausia sutartis)":"One row per person (latest contract)"});
 const PAIRS=Object.entries(EN).sort((x,y)=>y[0].length-x[0].length).map(([k,v])=>[new RegExp("(?<![\\p{L}])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}])","gu"),v]);
 let LANG=(()=>{try{return localStorage.getItem("lang")||"lt"}catch(e){return"lt"}})(),stH="";
 // vienas praėjimas per tekstą su visais žodžiais vienoje išraiškoje (anksčiau – po vieną kiekvienam žodžiui, lėta dideliems puslapiams)
@@ -453,6 +453,29 @@ function buildDist(){DIST=null;const D2=new Set(),TK=new Map(),tok=n=>{let t=TK.
  DIST=D2}
 const logo=n=>{const u=LOGOS[norm(n)],i=n.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
  return`<span class="lw"><span class="lg in" style="background:hsl(${[...n].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7)} 40% 38%)">${esc(i)}</span>${u?`<img class="lg" src="${esc(u)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}</span>`};
+// Lapas „Clubs“: ankstesni pavadinimai, susijungimai ir skilimai rodomi klubo kortelėje; „Also known as“ – tik atpažinimui (pvz. logotipui pagal seną pavadinimą)
+const CLUBS_GID="1837067286";let CLUBS=[],CLI=new Map();
+function setClubs(rows){CLUBS=[];CLI=new Map();const hi=rows.findIndex(r=>(r[0]||"").trim()==="Club");if(hi<0)return;
+ const h=rows[hi].map(x=>(x||"").trim().toLowerCase()),ix=re=>h.findIndex(x=>re.test(x)),g=(r,i)=>i<0?"":txt(r[i]),ls=v=>v.split(";").map(x=>x.trim()).filter(Boolean),
+  c={aka:ix(/^also known/),fn:ix(/^former names/),ff:ix(/^formed from/),mi:ix(/^merged into/),my:ix(/^merger year/),sf:ix(/^split from/)},
+  sp=v=>{const m=/^(.*?)\s*\((\d{4})\)$/.exec(v);return m?{n:m[1].trim(),y:m[2]}:{n:v,y:""}};
+ for(const r of rows.slice(hi+1)){const n=txt(r[0]);if(n)CLUBS.push({n,aka:ls(g(r,c.aka)),former:ls(g(r,c.fn)),from:ls(g(r,c.ff)),into:ls(g(r,c.mi)),y:g(r,c.my).replace(/\.0+$/,""),split:ls(g(r,c.sf)).map(sp)})}
+ CLUBS.forEach(c=>{CLI.set(norm(c.n),c);c.aka.forEach(a=>{if(!CLI.has(norm(a)))CLI.set(norm(a),c)})});
+ CLUBS.forEach(c=>{const ks=[c.n,...c.aka].map(norm),u=ks.map(k=>LOGOS[k]).find(Boolean);if(u)ks.forEach(k=>{if(!LOGOS[k])LOGOS[k]=u})})}   // logotipas ir pagal kitą to paties klubo pavadinimą
+const cInfo=n=>CLI.get(norm(n))||null,sameC=(a,b)=>norm(a)===norm(b)||(!!cInfo(a)&&cInfo(a)===cInfo(b));
+const hasCard=n=>D.bud.some(r=>same(r.club,n))||D.att.some(r=>same(r.club,n))||D.sal.some(p=>same(p.team,n));
+function clubRel(name){const c=cInfo(name);if(!c)return"";const eq=x=>sameC(x,c.n),yr=y=>y?` (${esc(y)})`:"",
+  lk=n=>hasCard(n)?`<button type="button" class="crl" data-club="${esc(n)}">${esc(n)}</button>`:`<span class="crn">${esc(n)}</span>`,
+  add=(a,n,y)=>{if(!a.some(x=>sameC(x[0],n)))a.push([n,y])},from=[],into=[],kids={};
+ c.from.forEach(n=>add(from,n,c.y));c.into.forEach(n=>add(into,n,c.y));
+ CLUBS.forEach(o=>{if(o===c)return;if(o.into.some(eq))add(from,o.n,o.y);if(o.from.some(eq))add(into,o.n,o.y);o.split.forEach(s=>{if(eq(s.n))(kids[s.y]=kids[s.y]||[]).push(o.n)})});
+ const L=[],grp=a=>{const y=[...new Set(a.map(x=>x[1]))];return y.length===1?a.map(x=>lk(x[0])).join(", ")+yr(y[0]):a.map(x=>lk(x[0])+yr(x[1])).join(", ")};
+ if(c.former.length)L.push(["Ankstesni pavadinimai",c.former.map(esc).join(", ")]);
+ if(from.length)L.push(["Susikūrė sujungus",grp(from)]);
+ if(into.length)L.push(["Susijungė į",grp(into)]);
+ if(c.split.length)L.push(["Atsiskyrė nuo",c.split.map(s=>lk(s.n)+yr(s.y)).join(", ")]);
+ Object.entries(kids).forEach(([y,a])=>L.push(["Po skilimo atsirado",a.map(lk).join(", ")+yr(y)]));
+ return L.length?`<div class="crel">${L.map(([k,v])=>`<p><span class="crk">${k}:</span> ${v}</p>`).join("")}</div>`:""}
 const n0=n=>n==null?"–":nf.format(n),f2=n=>n==null?"–":n.toFixed(2).replace(".",LANG==="en"?".":",");
 const PROF=[
 [/strong in europe and own/i,"Stipri Europoje ir savo lygoje","Pritraukia aiškiai daugiau žiūrovų nei tikėtasi – ir savo lygoje, ir palyginus su Europos klubais. Pagal bet kokį matą – vienas geriausiai žiūrovus pritraukiančių klubų.","Draws clearly more fans than expected, both in its own league and compared with clubs across Europe. A top fan-attraction club by any measure."],
@@ -541,7 +564,7 @@ function club(name,nation,season,rep,mode,as){
   ps=at?[]:D.sal.filter(p=>p.season===season&&same(p.team,name)).sort((x,y)=>(y.month||0)-(x.month||0)),nm=b?b.club:a?a.club:name,nt=b?b.nation:a?(a.country||a.nation):nation,
   tabs=A&&ss.length?`<div class="ctabs" role="tablist">${[["bud","Biudžetai"],["att","Lankomumas"]].map(([k,l])=>`<button role="tab" data-ct="${k}" data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}" aria-selected="${(k==="att")===at}">${l}</button>`).join("")}</div>`:"";
  const bh=[...new Map(D.bud.filter(m).filter(r=>r.total!=null).sort((x,y)=>sCmp(x.season,y.season)).map(r=>[r.season,r])).values()];
- show(`<div class="cl" style="gap:12px;flex-wrap:nowrap">${/rytas/i.test(nm)?RL:""}<h2 style="min-width:0">${esc(nm)}</h2></div><p class="sum" data-se="${at?"":season}">${flag(nt)}${esc(nt)}</p>`+tabs
+ show(`<div class="cl" style="gap:12px;flex-wrap:nowrap">${/rytas/i.test(nm)?RL:""}<h2 style="min-width:0">${esc(nm)}</h2></div><p class="sum" data-se="${at?"":season}">${flag(nt)}${esc(nt)}</p>`+clubRel(nm)+tabs
  +(at&&ases.length>1?sx(aS,ases,s=>`<button class="chip" data-ca="${s}" data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}" aria-pressed="${s===aS}">${s}</button>`):"")
  +(!at&&ss.length>1?sx(season,ss,s=>`<button class="chip" data-cs="${s}" data-n="${esc(name)}" data-nat="${esc(nation)}" aria-pressed="${s===season}">${s}</button>`):"")
  +(/rytas/i.test(nm)?`<div class="bar">${["BCL čempionai 2026","Eurocup čempionai 2x","LKL čempionai 7x"].map((t,i)=>`<span class="chip tro"${i===0||i===2?` data-bg="${i?"lkl-bg.jpg":"bcl-2026-bg.jpg"}" role="button" tabindex="0" title="Foto"`:""}>🏆 ${t}</span>`).join("")}</div><div class="ppl">${[["rytas-1.jpg","Darius Gudelis","CEO"],["rytas-2.jpg","Mindaugas Brazys","President"]].map(([f,n,t])=>{const b3=/brazys/i.test(n),tg=b3?"button":"div",lit=b3&&window.Brazys3D&&Brazys3D.walker&&Brazys3D.walker.active&&Brazys3D.walker.active()?" lit":"";return `<${tg}${b3?' type="button" data-b3d="1" title="3D"':' role="button" tabindex="0"'} class="pp${lit}"><span class="pp-av"><i class="pp-aura"></i><span class="pp-ph"><img class="d" src="${f}" alt="${n}" onerror="this.closest('.pp').remove()"><img class="c" src="${f}" alt="" onerror="this.remove()"></span></span><span class="pp-tx"><b>${n}</b><small>${t}</small></span>${b3?'<span class="pp-3d">3D</span>':""}</${tg}>`}).join("")}</div>`:"")
@@ -554,11 +577,15 @@ function player(name){
  const svg=chart(h.map(p=>({l:p.season,v:p.month,s:(p.team||"").slice(0,9),t:(p.role?p.role+" · ":"")+(p.team||"")+" "+(p.season||""),a:`data-club="${esc(p.team)}" data-season="${esc(p.season)}"`})),null,"Mėnesio algos pokytis");
  const last=h[h.length-1]||{},pk=h.filter(p=>p.month!=null).sort((x,y)=>y.month-x.month)[0],
   kpi=h.length?`<div class="kp">${kp("Komanda · "+esc(last.season||""),esc(last.team)||"–")}${kp("Pareigos",esc(last.role)||"–")}${kp("Mėnesio alga",eE(last.month,last.est&&last.est.month))}${pk?kp("Didžiausia mėnesio alga",eE(pk.month,pk.est&&pk.est.month)):""}${kp("Sezonų skaičius",n0(new Set(h.map(p=>p.season)).size))}</div>`:"";
- show(`<div class="phd">${face(h[0]?h[0].name:name,(h.find(p=>p.photo)||{}).photo)}<h2>${esc(h[0]?h[0].name:name)}</h2></div>${kpi}${h.length>1?`<h3>Mėnesio algos pokytis (€)</h3>${svg}`:""}<h3>Algų istorija</h3><div class="tw"><table><thead><tr><th class="l">Sezonas</th><th>Pareigos</th><th>Komanda</th>${hd?"<th>Lyga</th>":""}<th>Sutarties vertė</th><th>Trukmė</th><th>Mėnesio alga</th><th>Šaltiniai</th></tr></thead><tbody>${h.map(p=>`<tr class="pc" data-club="${esc(p.team)}" data-season="${esc(p.season)}"><td class="l">${esc(p.season)||"–"}</td><td data-lb="Pareigos">${esc(p.role)||"–"}</td><td data-lb="Komanda">${p.team?teamLogo(p.team)+esc(p.team):"–"}</td>${hd?`<td data-lb="Lyga">${dvf(p.div)}</td>`:""}<td data-lb="Sutarties vertė">${eE(p.value,p.est&&p.est.value)}</td><td data-lb="Trukmė">${esc(p.len)||"–"}</td><td data-lb="Mėnesio alga">${eE(p.month,p.est&&p.est.month)}</td><td class="sc" data-lb="Šaltiniai">${links(p)}</td></tr>`).join("")}</tbody></table></div>`)}
+ const pu=([...h].reverse().find(p=>p.prof)||{}).prof;
+ show(`<div class="phd">${face(h[0]?h[0].name:name,(h.find(p=>p.photo)||{}).photo)}<div class="phn"><h2>${esc(h[0]?h[0].name:name)}</h2>${pu?`<a class="pfb" href="${esc(pu)}" target="_blank" rel="noopener" title="Profilis">${esc(siteName(pu))} ↗</a>`:""}</div></div>${kpi}${h.length>1?`<h3>Mėnesio algos pokytis (€)</h3>${svg}`:""}<h3>Algų istorija</h3><div class="tw"><table><thead><tr><th class="l">Sezonas</th><th>Pareigos</th><th>Komanda</th>${hd?"<th>Lyga</th>":""}<th>Sutarties vertė</th><th>Trukmė</th><th>Mėnesio alga</th><th>Šaltiniai</th></tr></thead><tbody>${h.map(p=>`<tr class="pc" data-club="${esc(p.team)}" data-season="${esc(p.season)}"><td class="l">${esc(p.season)||"–"}</td><td data-lb="Pareigos">${esc(p.role)||"–"}</td><td data-lb="Komanda">${p.team?teamLogo(p.team)+esc(p.team):"–"}</td>${hd?`<td data-lb="Lyga">${dvf(p.div)}</td>`:""}<td data-lb="Sutarties vertė">${eE(p.value,p.est&&p.est.value)}</td><td data-lb="Trukmė">${esc(p.len)||"–"}</td><td data-lb="Mėnesio alga">${eE(p.month,p.est&&p.est.month)}</td><td class="sc" data-lb="Šaltiniai">${links(p)}</td></tr>`).join("")}</tbody></table></div>`)}
 const D={};const S={srole:"",sseason:"",one:false,tab:"bud",season:"26/27",aseason:"26/27",cmp:{mode:"club",season:"26/27",items:[],q:""},nation:"",eu:"",q:"",sort:{bud:["total",-1],att:["avg",-1],sal:["month",-1]}};
 const TABS=[["bud","Biudžetai"],["att","Lankomumas"],["sal","Žaidėjų algos"],["cmp","Palyginimas"],["tax","Mokesčių skaičiuoklė"]];
 const money=k=>({k,v:r=>r[k],f:r=>r[k]==null?'<span class="na">–</span>':CF(E(eur(r[k]),r.est&&r.est[k]),r.cf&&r.cf[k])});
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
+// profilio mygtuke – svetainės pavadinimas (žinomos svetainės gražiau, kitos – domenas)
+const SITES=[[/proballers/,"Proballers"],[/basketnews/,"BasketNews"],[/eurobasket\.com/,"Eurobasket"],[/realgm/,"RealGM"],[/euroleaguebasketball|euroleague\.net/,"EuroLeague"],[/wikipedia/,"Wikipedia"],[/basketball-reference/,"Basketball Reference"],[/(^|\.)nba\.com/,"NBA"],[/espn/,"ESPN"],[/fiba\.basketball/,"FIBA"],[/lkl\.lt/,"LKL"],[/acb\.com/,"ACB"],[/legabasket/,"Lega Basket"],[/lnb\.fr/,"LNB"]];
+const siteName=u=>{const h=host(u);return(SITES.find(([re])=>re.test(h))||[0,h])[1]};
 // Šaltiniai sugrupuoti: vienas mygtukas „N ↗“, paspaudus – nuorodų sąrašas
 const links=r=>{const a=(r.src||[]).slice(0,4);return a.length?`<span class="srcs sg"><button type="button" class="sgb" aria-expanded="false" aria-label="Šaltiniai: ${a.length}">${a.length} ↗</button><span class="sgl" hidden>${a.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${i+1}</b> ${esc(host(u))} ↗</a>`).join("")}</span></span>`:'<span class="na">–</span>'};
 // šaltinių sąrašas: atidarius įrašomas naršyklės istorijos žingsnis, todėl telefono „atgal“ ir Esc jį tik uždaro
@@ -754,13 +781,14 @@ async function start(){
  setSt("Kraunama…");
  try{
   liveWarm();
-  const lgP=fetch("logos.json").then(r=>r.json()).catch(()=>({})),phP=fetch("players_photos.json").then(r=>r.json()).catch(()=>({}));   // kartu su lentele, ne po jos
+  const clP=rawGid(CLUBS_GID).then(csv).catch(()=>[]),lgP=fetch("logos.json").then(r=>r.json()).catch(()=>({})),phP=fetch("players_photos.json").then(r=>r.json()).catch(()=>({}));   // kartu su lentele, ne po jos
   DEF=raw("__nera_tokio_lapo__");DEF.catch(()=>{});   // neegzistuojančio lapo atsakymas (kaip atrodo „lapo nėra“) – lygiagrečiai, nelaukiant
   const[a,b,at,sa,hi,ha]=await Promise.all(Object.entries(SHEETS).map(([k,n],i)=>{const q=load(n,i===0,GID[k]);return/^Historical/.test(n[0])?q.catch(()=>[]):q}));
   D.bud=dedupe([budgets(a,"26/27"),budgets(b,"25/26"),budgets(hi,"H")].flatMap((l,i)=>l.map(r=>(r._s=i,r))));D.att=dedupe([...attendance(at,"25/26"),...attendance(ha,"24/25")]);D.sal=salaries(sa);buildDist();buildNt();
   for(const a of D.att){a.country=a.nation;if(!FL[a.nation]){const b=D.bud.find(r=>FL[r.nation]&&norm(r.club)===norm(a.club))||D.bud.find(r=>FL[r.nation]&&same(r.club,a.club));if(b)a.country=b.nation}}
   await addLive();if(!D.att.some(r=>r.season===S.aseason))S.aseason=D.att.map(r=>r.season).sort(sCmp).pop()||S.aseason;
   try{LOGOS=Object.fromEntries(Object.entries(await lgP).map(([k,v])=>[norm(k),v]))}catch(e){}
+  try{setClubs(await clP)}catch(e){console.warn("Clubs:",e)}
   for(const k in TLC)delete TLC[k];   // „Atnaujinti“: komandų logotipai iš naujo pagal naują logos.json
   try{PHOTOS=Object.fromEntries(Object.entries(await phP).filter(([k,v])=>v).map(([k,v])=>[norm(k),v]))}catch(e){}
   OWNPH={};D.sal.forEach(r=>{if(r.photo)OWNPH[norm(r.name)]=r.photo});
@@ -773,9 +801,9 @@ if(TH)document.documentElement.setAttribute("data-t",TH);$("th").textContent=isD
 setLang(LANG);
 start();
 </script>
- <script src="redesign.js?v=20261125b" defer></script>
-<script src="brazys3d.js?v=20261125b" defer></script>
-<script src="arenamap.js?v=20261125b" defer></script>
+ <script src="redesign.js?v=20261204a" defer></script>
+<script src="brazys3d.js?v=20261204a" defer></script>
+<script src="arenamap.js?v=20261204a" defer></script>
 </body>
 </html>
 </body>

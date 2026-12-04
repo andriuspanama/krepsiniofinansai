@@ -497,3 +497,14 @@ p.sum .srcs.sg{vertical-align:middle;margin-left:4px}
 /* Telefonai (be pelės): jokio mėlyno paspaudimo stačiakampio; eilutės „hover“ spalva ir juostelė tik įrenginiams su pele (kitaip po palietimo ar uždarius kortelę lieka nuspalvinti langeliai) */
 html{-webkit-tap-highlight-color:transparent}
 @media(hover:none){tr.c:hover td,tr.pc:hover td{background:transparent}tr.c:hover td.l:first-child,tr.pc:hover td.l:first-child{box-shadow:none}}
+/* klubo kortelė: ankstesni pavadinimai, susijungimai, skilimai (lapas „Clubs“) */
+.crel{margin:-4px 0 12px;display:grid;gap:3px}
+.crel p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
+.crk{color:var(--ink);font-weight:600}
+.crl{display:inline;background:none;border:0;padding:0;margin:0;height:auto;min-width:0;font:inherit;color:var(--b);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.crl:hover{opacity:.8}
+.crn{color:var(--ink)}
+/* žaidėjo kortelė: profilio nuoroda (stulpelis „Profile link“) */
+.phn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.pfb{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.pfb:hover{border-color:var(--b);color:var(--b)}

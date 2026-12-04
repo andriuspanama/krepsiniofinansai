@@ -1,0 +1,35 @@
+name: Nuorodų patikra
+
+# Kas savaitę tikrina logotipų, žaidėjų nuotraukų, profilių ir arenų nuotraukų nuorodas.
+# Nieko netaiso: neveikiančias nuorodas surašo į issue „Broken links report“ (GitHub atsiunčia el. laišką).
+# Galima paleisti ir ranka: Actions → „Nuorodų patikra“ → Run workflow.
+on:
+  schedule:
+    - cron: "41 6 * * 1"      # pirmadieniais 06:41 UTC (po logotipų ir nuotraukų papildymo)
+  workflow_dispatch:
+  push:
+    branches: [claude/logo-renames]   # TIK BANDYMUI – prieš sujungiant su main pašalinti
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Patikrinti nuorodas
+        run: node check_links.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPORT_ASSIGNEES: Smogikas
+          DRY_RUN: ${{ github.event_name == 'push' && '1' || '0' }}
