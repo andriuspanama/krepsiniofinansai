@@ -106,8 +106,42 @@ async function withHost(u, fn) {
   running[h] = (running[h] || 0) + 1;
   try { return await fn(); } finally { running[h]--; if (LIMIT[h]) await sleep(400); }
 }
+// Wikimedia failai tikrinami per API po 50 (tiesioginės užklausos greitai gauna 429 „per daug užklausų“)
+const WM = /\/wikipedia\/(commons|[a-z]{2,3})\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/i;
+const wiki = all.filter(it => /(^|\.)wikimedia\.org$/.test(hostOf(it.url)) && WM.test(it.url));
+{
+  const groups = {};
+  for (const it of wiki) { const [, proj, f] = WM.exec(it.url); it.file = decodeURIComponent(f).replace(/_/g, " "); (groups[proj] = groups[proj] || []).push(it); }
+  for (const [proj, L] of Object.entries(groups)) {
+    const host = proj === "commons" ? "commons.wikimedia.org" : `${proj}.wikipedia.org`;
+    for (let i = 0; i < L.length; i += 50) {
+      const part = L.slice(i, i + 50), titles = [...new Set(part.map(it => "File:" + it.file))];
+      let j = null;
+      for (let k = 0; k < 3 && !j; k++) {
+        try { const r = await fetch(`https://${host}/w/api.php?action=query&format=json&redirects=1&prop=imageinfo&iiprop=url&iiurlwidth=330&titles=${encodeURIComponent(titles.join("|"))}`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(30000) }); if (r.ok) j = await r.json(); } catch (e) {}
+        if (!j) await sleep(5000);
+      }
+      if (!j) { part.forEach(it => Object.assign(it, { st: "error", code: "" })); continue; }
+      const back = {};
+      (j.query?.normalized || []).forEach(x => back[x.to] = x.from);
+      (j.query?.redirects || []).forEach(x => back[x.to] = back[x.from] || x.from);
+      const info = {};
+      Object.values(j.query?.pages || {}).forEach(p => { info[back[p.title] || p.title] = p; if (back[p.title]) info[p.title] = p; });
+      for (const it of part) {
+        const p = info["File:" + it.file];
+        const ii = p?.imageinfo?.[0];
+        if (!ii) Object.assign(it, { st: "broken", code: "file not found" });
+        else if (decodeURIComponent(ii.url.split("/").pop()).replace(/_/g, " ") !== it.file) {
+          const r = await probe(it.url);   // failas pervadintas – ar sena nuoroda dar veikia?
+          Object.assign(it, r.st === "ok" ? r : { st: "broken", code: "file renamed", sug: /\/thumb\//.test(it.url) ? (ii.thumburl || ii.url) : ii.url });
+        } else Object.assign(it, { st: "ok", code: 200 });
+      }
+      await sleep(300);
+    }
+  }
+}
 let done = 0;
-const queue = [...all];
+const queue = all.filter(it => !it.st);
 await Promise.all(Array.from({ length: 12 }, async () => {
   while (queue.length) {
     const it = queue.shift();
@@ -137,7 +171,7 @@ async function wikiSuggest(url) {
   return "";
 }
 const broken = all.filter(it => it.st === "broken");
-for (const it of broken) if (/wikimedia\.org/.test(it.url)) it.sug = await wikiSuggest(it.url);
+for (const it of broken) if (/wikimedia\.org/.test(it.url) && !it.sug) it.sug = await wikiSuggest(it.url);
 
 // ---------- 4. ataskaita ----------
 const count = st => all.filter(i => i.st === st).length;
