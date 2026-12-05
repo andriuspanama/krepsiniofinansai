@@ -887,7 +887,7 @@ function ybBlock(sel,ctx){
  eu.forEach(r=>fin.push(box(HL("Vid. lankomumas – ","Avg. attendance – ")+(typeof EUCM!=="undefined"&&EUCM[r.comp]?HL(EUCM[r.comp][0],EUCM[r.comp][1]):r.comp),n0(r.avg))));
  return `<div class="yb"><p class="sum">${HL("Kiekvieno sezono svarbiausi įvykiai nuo 1997-ųjų. Pasirinkite sezoną.","The key moments of every season since 1997. Pick a season.")}</p>
  <div class="yb-row">${YB.map(x=>`<button type="button" class="yb-s${x.t.length?" tro":""}" data-yb="${x.s}" ${ctx} aria-pressed="${x===y}">${x.t.length?"🏆":""}${ybK(x.s)}</button>`).join("")}</div>
- <div class="yb-h"><div class="yb-hs">${y.s.replace("–","/")}${y.live?`<small>${HL("vyksta","in progress")}</small>`:""}</div><div class="yb-ht"><h3>${esc(L(y.h))}</h3><p>🧑‍🏫 ${esc(y.c)}</p>${y.t.length?`<div class="yb-tr">${y.t.map(t=>`<span>🏆 ${esc(L(t))}</span>`).join("")}</div>`:""}</div></div>
+ <div class="yb-h"><div class="yb-hs">${y.s.replace("–","/")}${y.live?`<small>${HL("vyksta","in progress")}</small>`:""}</div><div class="yb-ht"><h3>${esc(L(y.h))}</h3><p>${HL("Treneris","Head coach")}: <b>${esc(y.c)}</b></p>${y.t.length?`<div class="yb-tr">${y.t.map(t=>`<span>🏆 ${esc(L(t))}</span>`).join("")}</div>`:""}</div></div>
  <div class="kp yb-r">${box("LKL",esc(L(y.r[0])))}${box(HL("Taurė","Cup"),esc(L(y.r[1])))}${box(HL("Regioninė lyga","Regional league"),esc(L(y.r[2])))}${box(HL("Europa","Europe"),esc(L(y.r[3])))}</div>
  <p class="yb-x">${esc(L(y.x))}</p>
  ${y.g&&y.g.length?`<h3>${HL("Svarbiausios rungtynės","Key games")}</h3><ul class="yb-g">${y.g.map(g=>`<li>${esc(L(g))}</li>`).join("")}</ul>`:""}
