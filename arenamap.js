@@ -708,6 +708,8 @@
     var findAtt = function (n, s) {
       return (D.att || []).filter(function (r) { return r.season === (s || season) && r.avg != null && same(r.club, n); })[0];
     };
+    // europinių turnyrų lankomumas (index.html euOf); žaidimui nenaudojamas – ten tik nacionalinės lygos
+    var euL = function (n) { return typeof euOf === 'function' ? euOf(n) : []; };
     var seen = {}, items = [], missing = [], noCoord = [];
     var add = function (name, e) {
       var k = N(name); if (!k || seen[k]) return; seen[k] = 1;
@@ -716,7 +718,7 @@
       if (!bb && budPrev.length) { bb = findIn(budPrev, b ? b.club : name) || null; if (bb) bs = prevS; }
       if (!a && prevS !== season) { a = findAtt(name, prevS); if (a) as = prevS; }
       var nation = b ? b.nation : bb ? bb.nation : a ? (a.country || a.nation) : oldA ? (oldA.country || oldA.nation) : '';
-      items.push({ name: b ? b.club : bb ? bb.club : name, nation: nation, e: e, total: bb ? +bb.total : 0, bud: b || null, budV: bb, budS: bs, att: a || null, attS: as, hasCard: !!(b || bb || a || oldA),
+      items.push({ name: b ? b.club : bb ? bb.club : name, nation: nation, e: e, total: bb ? +bb.total : 0, bud: b || null, budV: bb, budS: bs, att: a || null, attS: as, hasCard: !!(b || bb || a || oldA || euL(name).length),
         logo: deps.logo ? (deps.logo(b ? b.club : name) || deps.logo(name)) : null });
     };
     if (sheet && sheet.length) {
@@ -999,6 +1001,11 @@
       function openCard(it) {
         var e = it.e, bud = it.bud, att = it.att;
         var attTxt = att ? Math.round(att.avg).toLocaleString('lt-LT') + (att.fill != null ? ' · ' + Math.round(att.fill * 100) + '%' : '') : '—';
+        // europinis turnyras: to paties sezono kaip lankomumas, kitaip – šio ar praėjusio sezono (daugiausiai rungtynių)
+        var pS = season.replace(/^(\d\d)\/(\d\d)$/, function (m, x, y) { var p = function (v) { return ('0' + ((+v + 99) % 100)).slice(-2); }; return p(x) + '/' + p(y); });
+        var eL = typeof euOf === 'function' ? euOf(it.name) : [], eS = [it.attS || season, season, pS].filter(function (s) { return eL.some(function (r) { return r.season === s; }); })[0];
+        var eu = eS ? eL.filter(function (r) { return r.season === eS; }).sort(function (x, y) { return (y.games || 0) - (x.games || 0); })[0] : null;
+        var euTxt = eu ? Math.round(eu.avg).toLocaleString('lt-LT') + (eu.fill != null ? ' · ' + Math.round(eu.fill * 100) + '%' : '') : '';
         var capTxt = e.cap ? '<p class="cap">' + esc(T('Talpa', 'Capacity')) + ': ' + Math.round(e.cap).toLocaleString('lt-LT') + '</p>' : '';
         card.hidden = false;
         card.innerHTML =
@@ -1010,8 +1017,9 @@
           '<small class="am-cr"></small></div>' +
           '<div class="am-body"><div class="am-head">' + (it.logo ? '<img src="' + esc(it.logo) + '" alt="">' : '') +
           '<div><h3>' + esc(it.name) + '</h3><p>' + esc(e.arena) + ' · ' + esc(cityLabel(e.city)) + '</p>' + capTxt + '</div></div>' +
-          '<div class="am-kpis"><div><small>' + esc(T('Biudžetas', 'Budget')) + ' ' + (it.budV ? it.budS : season) + '</small><b>' + (it.budV ? fmtM(it.budV.total) : '—') + '</b></div>' +
-          '<div><small>' + esc(T('Vid. lankomumas', 'Avg. attendance')) + ' ' + (att ? it.attS || season : season) + '</small><b>' + attTxt + '</b></div></div>' +
+          '<div class="am-kpis"' + (eu ? ' style="grid-template-columns:repeat(3,minmax(0,1fr))"' : '') + '><div><small>' + esc(T('Biudžetas', 'Budget')) + ' ' + (it.budV ? it.budS : season) + '</small><b>' + (it.budV ? fmtM(it.budV.total) : '—') + '</b></div>' +
+          '<div><small>' + esc(T('Vid. lankomumas', 'Avg. attendance')) + ' ' + (att ? it.attS || season : season) + '</small><b>' + attTxt + '</b></div>' +
+          (eu ? '<div><small>' + esc(T('Europinis turnyras', 'European competition')) + ' ' + eS + '</small><b>' + euTxt + '</b></div>' : '') + '</div>' +
           '<div class="am-trv" hidden></div>' +
           '<div class="am-act">' +
           (it.hasCard ? '<button type="button" class="am-pri" data-a="card">' + esc(T('Atidaryti klubo kortelę', 'Open club card')) + '</button>' : '') +
