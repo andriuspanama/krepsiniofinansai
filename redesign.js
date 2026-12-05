@@ -1145,12 +1145,18 @@
   let box=null,act=-1,IX=null,IXK="",raf=0;
   const en=()=>typeof LANG!=="undefined"&&LANG==="en",esc2=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fold=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-  function index(){const k=(D.bud||[]).length+"/"+(D.att||[]).length+"/"+(D.sal||[]).length;if(IX&&IXK===k)return IX;IXK=k;
+  function index(){const k=(D.bud||[]).length+"/"+(D.att||[]).length+"/"+(D.sal||[]).length+"/"+(D.eu||[]).length;if(IX&&IXK===k)return IX;IXK=k;
     const C=new Map(),P=new Map(),addC=(n,nat,s)=>{if(!n)return;const key=norm(n);let c=C.get(key);if(!c)C.set(key,c={n,nat:nat||"",ss:new Set()});if(s)c.ss.add(s);if(!c.nat&&nat)c.nat=nat};
     (D.bud||[]).forEach(r=>addC(r.club,r.nation,r.season));(D.att||[]).forEach(r=>addC(r.club,r.country||r.nation,r.season));
     const T=new Map();(D.sal||[]).forEach(r=>{if(r.team){const key=norm(r.team);let t=T.get(key);if(!t)T.set(key,t={n:r.team,nat:r.country||"",ss:new Set()});if(r.season)t.ss.add(r.season)}
       if(!r.name)return;const key=norm(r.name);let p=P.get(key);if(!p)P.set(key,p={n:r.name,last:""});if(sCmp(r.season,p.last)>=0){p.last=r.season||"";p.team=r.team||"";p.role=r.role||""}});
     T.forEach((t,key)=>{if(!C.has(key))C.set(key,t)});
+    // klubai, kurie yra tik Europos taurių lankomume (pvz. KK Cedevita Junior) – pagal Clubs lapo pavadinimą, be dublikatų
+    (D.eu||[]).forEach(r=>{if(!r.club)return;const ci=typeof cInfo==="function"&&cInfo(r.club),n=ci?ci.n:r.club,key=norm(n),nat=(typeof NAT!=="undefined"&&NAT[r.nation])||r.nation||"";
+      if(C.has(key)){C.get(key).ss.add(r.season);return}
+      const al=ci?[ci.n,...(ci.aka||[])].map(norm).find(a=>C.has(a)):null;if(al){C.get(al).ss.add(r.season);return}
+      const sm=[...C.values()].find(c=>same(c.n,n));if(sm){sm.ss.add(r.season);return}
+      addC(n,nat,r.season)});
     return IX={C:[...C.values()],P:[...P.values()]}}
   const rng=ss=>{const a=[...ss].sort(sCmp);return a.length?(a.length>1?a[0]+"–"+a[a.length-1]:a[0]):""};
   const hl=(n,q)=>{const f=fold(n),i=f.indexOf(q);return i<0?esc2(n):esc2(n.slice(0,i))+"<mark>"+esc2(n.slice(i,i+q.length))+"</mark>"+esc2(n.slice(i+q.length))};
