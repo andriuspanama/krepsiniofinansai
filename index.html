@@ -461,7 +461,8 @@ async function loadEU(sp,cur){
  A.forEach(r=>{const t=T[r.season+"|"+r.comp];r.cavg=t&&t.g?t.s/t.g:null;r.fill=r.avg!=null&&r.cap?r.avg/r.cap:null});
  D.eu=A.filter(r=>r.club&&r.avg!=null&&r.games)}
 // klubo europiniai sezonai: pirmiausia tikslus pavadinimas, jei tokio nėra – panašus (same)
-const euOf=n=>{const L=D.eu||[],x=L.filter(r=>norm(r.club)===norm(n));return x.length?x:L.filter(r=>same(r.club,n))};
+// europinis lankomumas: tikslus pavadinimas, kiti to paties klubo pavadinimai iš lapo „Clubs“ (FIBA vartoja oficialius pavadinimus), kitaip – same()
+const euOf=n=>{const L=D.eu||[],c=cInfo(n),x=L.filter(r=>norm(r.club)===norm(n)||(c&&cInfo(r.club)===c));return x.length?x:L.filter(r=>same(r.club,n))};
 function salaries(rows){const o=[];
  for(const b of blocks(rows,"Role")){const ti=b.h.indexOf("Team"),dv=ti>4?ti-4:0,pi=b.h.findIndex(x=>/^photo$/i.test(x)),qi=b.h.findIndex(x=>/^profile/i.test(x));
   for(const r of b.d){if(!txt(r[2]))continue;
@@ -535,6 +536,7 @@ const NOTSAME=new Set(["aeklarnacabc~aekbc","aekbc~aeklarnacabc","aeklarnaca~aek
  "ssbasketnapoli~napolibasket","napolibasket~ssbasketnapoli",   // skirtingi klubai tuo pačiu miestu/pavadinimu (senasis klubas likviduotas, vėliau įkurtas naujas)
  "celleida~forcalleidace","forcalleidace~celleida",
  "cbgranada~granada","granada~cbgranada",
+ "cbgranada~fundacioncbgranada","fundacioncbgranada~cbgranada",   // „Granada“ pervadinta į „Fundacion CB Granada“ (2026-12) – vis dar kitas klubas nei senasis CB Granada
  "cbtenerife~cbcanariastenerife","cbcanariastenerife~cbtenerife"]);
 const same=(a,b)=>{const x=tk(a),y=tk(b);if(!x.length||!y.length)return false;if(x.join("")===y.join(""))return true;if(NOTSAME.has(x.join("")+"~"+y.join("")))return false;if(DIST&&DIST.has(x.join("")+"~"+y.join("")))return false;const[s,l]=x.length<=y.length?[x,y]:[y,x];return s.join("").length>3&&s.every(w=>l.includes(w))};
 // skirtingi klubai panašiais pavadinimais (pvz. „KK Mladost Zemun“ ir „KK Zemun“): jei abu yra tą patį sezoną tos pačios šalies lentelėje,
