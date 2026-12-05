@@ -121,7 +121,7 @@ body.lk{position:fixed;left:0;right:0;width:100%;overflow:hidden}#md,.sheet{over
 .ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 22px}.ach>div{min-width:0}
 .ixt{position:relative;cursor:help}.ixt:hover .tip,.ixt:focus .tip{display:block}.kp.aix>div:last-child .ixt .tip{left:auto;right:0}.kp.aix .tip{font-weight:400}
 @media(max-width:960px) and (min-width:721px){.att2 td.cmp{min-width:0}.att2 td.cmp div{display:block;margin:0 0 6px}.att2 td.cmp small{display:block}.att2 th,.att2 td{padding:8px 7px}}
-@media(max-width:720px){.att2 tr{grid-template-columns:1fr 1fr 1fr}.att2 td[data-lb^="Ma"],.att2 td.cmp{grid-column:1/-1}.ach{grid-template-columns:1fr}}
+@media(max-width:720px){.kp.aix>div:last-child:nth-of-type(odd){grid-column:1/-1}.att2 tr{grid-template-columns:1fr 1fr 1fr}.att2 td[data-lb^="Ma"],.att2 td.cmp{grid-column:1/-1}.ach{grid-template-columns:1fr}}
 </style>
 <style>
 .ppl{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
@@ -379,7 +379,7 @@ async function addLive(){
  D.att.push(...add)}
 // Europos turnyrų lankomumas (EUattendance): baigti sezonai – lapas „EuroAttendance“, einamasis sezonas – EUattendance season_tables.json
 // Klubų pavadinimai ten jau tokie pat kaip biudžetų lapuose. Turnyro vidurkis – visų turnyro klubų vidurkis, sveriant rungtynių skaičiumi.
-const EU_GID="514096790",EU_BASE=["https://smogikas.github.io/euattendance/","https://raw.githubusercontent.com/Smogikas/euattendance/main/"];
+const EU_GID="514096790",EU_BASE=["https://smogikas.github.io/EUattendance/","https://raw.githubusercontent.com/Smogikas/euattendance/main/"];
 const EUCM={euroleague:["Eurolyga","EuroLeague","EL"],eurocup:["Europos taurė","EuroCup","ET"],bcl:["Čempionų lyga","Champions League","ČL"],fec:["FIBA Europos taurė","FIBA Europe Cup","FET"]};
 const EUT=[[/^euroleague$/i,"euroleague"],[/^eurocup$/i,"eurocup"],[/^basketball champions league$/i,"bcl"],[/^fiba europe cup$/i,"fec"]];
 function euSheet(rows){const o=[];let cur=null,hd=null;
