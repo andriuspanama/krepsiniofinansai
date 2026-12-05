@@ -144,6 +144,7 @@ body.lk{position:fixed;left:0;right:0;width:100%;overflow:hidden}#md,.sheet{over
 .hof-r{font-size:13px;opacity:.9}
 .hof-ph{position:relative;z-index:1;flex:0 0 42%;min-height:260px}
 .hof-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.hof-ph.soft img{object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 48% 52% at 50% 45%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 48% 52% at 50% 45%,#000 62%,transparent 100%)}
 .hof-c .chip i{font-style:normal;opacity:.75;margin-left:4px}
 .hof-cr{list-style:none;padding:0;margin:8px 0 12px;border-left:3px solid var(--line)}
 .hof-cr li{display:flex;gap:12px;padding:5px 0 5px 14px;position:relative}
@@ -644,8 +645,8 @@ const HL=(lt,en)=>LANG==="en"?en:lt;
 const WMC=f=>"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"));
 const HOF=[
  {id:"macijauskas",no:7,name:"Arvydas Macijauskas",nick:"Macas",ret:"2023-11-11",yrs:"1999–2003",ns:4,
-  pos:["Atakuojantis gynėjas · 1,92 m","Shooting guard · 1.92 m"],born:["1980-01-19, Klaipėda","19 Jan 1980, Klaipėda"],
-  ph:"https://lkl.lt/media/players/175x200/db262caaa076416eee1dc34d7b0c27b4.jpg",phPos:"center 20%",phCr:"",
+  pos:["Atakuojantis gynėjas · 1,92 m","Shooting guard · 1.92 m"],born:["1980 · Klaipėda","1980 · Klaipėda"],
+  ph:"https://lkl.lt/media/players/175x200/db262caaa076416eee1dc34d7b0c27b4.jpg",phPos:"center 20%",soft:1,phCr:"",
   bg:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Flag_of_Lithuania_%28Arvydas_Macijauskas%29.png/960px-Flag_of_Lithuania_%28Arvydas_Macijauskas%29.png",bgPos:"center",
   bgCr:["Sirgalių vėliava „Macas“ – Pofka, viešasis domenas","Fans' “Macas” flag – Pofka, public domain",WMC("Flag of Lithuania (Arvydas Macijauskas).png")],
   tro:[["LKL čempionas","LKL champion","2000, 2002"],["NEBL čempionas","NEBL champion","2002"]],
@@ -655,7 +656,7 @@ const HOF=[
        "Arrived in Vilnius from Klaipėda aged 19 and in four seasons became one of Europe's deadliest shooters. With Rytas he won the LKL twice and the NEBL, and in 2003 he was LKL MVP and Finals MVP for the second year running. The same year he won EuroBasket with Lithuania. The first player to have his shirt retired in two arenas – Klaipėda and Vilnius."],
   src:[["Wikipedia","https://en.wikipedia.org/wiki/Arvydas_Macijauskas"],["BasketNews","https://basketnews.com/news-197255-arvydas-macijauskas-has-rytas-vilnius-jersey-retired.html"]]},
  {id:"eidson",no:13,name:"Chuck Eidson",nick:"General Eidson",ret:"2024-04-18",yrs:"2007–2009",ns:2,
-  pos:["Lengvasis puolėjas · 2,03 m · JAV","Small forward · 2.03 m · USA"],born:["1980-10-10, Summerville (JAV)","10 Oct 1980, Summerville (USA)"],
+  pos:["Lengvasis puolėjas · 2,03 m · JAV","Small forward · 2.03 m · USA"],born:["1980 · Summerville (JAV)","1980 · Summerville (USA)"],
   ph:"https://upload.wikimedia.org/wikipedia/commons/f/f4/Chuck_Eidson_with_an_uniform_of_the_BC_Lietuvos_rytas_in_2007.jpg",phPos:"center 18%",
   phCr:["Juliux, CC BY 3.0","Juliux, CC BY 3.0",WMC("Chuck Eidson with an uniform of the BC Lietuvos rytas in 2007.jpg")],bg:"",
   tro:[["Eurocup čempionas","EuroCup champion","2009"],["LKL čempionas","LKL champion","2009"],["BBL čempionas","BBL champion","2009"],["LKF taurė","LKF Cup","2009"]],
@@ -665,7 +666,7 @@ const HOF=[
        "A versatile American who played everywhere from point guard to forward. 2008–09 was the best season in club history: Rytas won the EuroCup, LKL, BBL and LKF Cup, and Eidson collected every major MVP award. Fans called him “The General” and saw him off at the airport with a “General Eidson” flag."],
   src:[["Wikipedia","https://en.wikipedia.org/wiki/Chuck_Eidson"],["TV3","https://www.tv3.lt/naujiena/sportas/chuckas-eidsonas-paliko-lietuva-n254483"]]},
  {id:"babrauskas",no:5,name:"Steponas Babrauskas",nick:"Stepas",ret:"2025-04-29",yrs:"2003–2004, 2008–2014",ns:7,cap:1,
-  pos:["Gynėjas / puolėjas · 1,97 m","Guard / forward · 1.97 m"],born:["1984-06-20, Trakai","20 Jun 1984, Trakai"],
+  pos:["Gynėjas / puolėjas · 1,97 m","Guard / forward · 1.97 m"],born:["1984 · Trakai","1984 · Trakai"],
   ph:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Steponas_Babrauskas_by_Augustas_Didzgalvis.jpg/960px-Steponas_Babrauskas_by_Augustas_Didzgalvis.jpg",phPos:"40% 15%",
   phCr:["Augustas Didžgalvis, CC BY-SA 4.0","Augustas Didžgalvis, CC BY-SA 4.0",WMC("Steponas Babrauskas by Augustas Didzgalvis.jpg")],
   bg:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Lietuvos_Rytas_vs._Zalgiris_2.JPG/960px-Lietuvos_Rytas_vs._Zalgiris_2.JPG",bgPos:"center 40%",
@@ -686,7 +687,7 @@ function hofBlock(sel,ctx){
  <div class="hof-row">${HOF.map(x=>hofJ(x,x===h,ctx)).join("")}</div>
  <div class="hof-h${h.bg?" bgp":""}" style="${h.bg?`--hbg:url('${h.bg}');--hbp:${h.bgPos};`:""}">
   <div class="hof-tx"><span class="hof-no">${h.no}</span><h3>${esc(h.name)}</h3><p class="hof-nk">„${esc(h.nick)}“${h.cap?` · ${HL("kapitonas","captain")}`:""}</p><p>${esc(L(h.pos))}</p><p class="hof-y">${HL("„Ryte“","At Rytas")}: <b>${h.yrs}</b></p><p class="hof-r">🏟 ${HL("Marškinėliai iškelti","Shirt retired")} ${rd}</p></div>
-  <div class="hof-ph"><img src="${h.ph}" alt="${esc(h.name)}" style="object-position:${h.phPos}" onerror="this.remove()"></div></div>
+  <div class="hof-ph${h.soft?" soft":""}"><img src="${h.ph}" alt="${esc(h.name)}" style="object-position:${h.phPos}" onerror="this.remove()"></div></div>
  <div class="kp">${kp(HL("Numeris","Number"),"#"+h.no)}${kp(HL("Sezonai „Ryte“","Seasons at Rytas"),h.ns)}${kp(HL("Trofėjai su „Rytu“","Trophies with Rytas"),h.tro.reduce((n,t)=>n+t[2].split(",").length,0))}${kp(HL("Gimė","Born"),esc(L(h.born)))}</div>
  <h3>${HL("Trofėjai su „Rytu“","Trophies with Rytas")}</h3><div class="bar hof-c">${h.tro.map(t=>`<span class="chip tro">🏆 ${esc(HL(t[0],t[1]))} <i>${t[2]}</i></span>`).join("")}</div>
  <h3>${HL("Asmeniniai apdovanojimai „Ryte“","Individual honours at Rytas")}</h3><div class="bar hof-c">${h.aw.map(t=>`<span class="chip">⭐ ${esc(HL(t[0],t[1]))} <i>${esc(t[2].includes("|")?HL(...t[2].split("|")):t[2])}</i></span>`).join("")}</div>
