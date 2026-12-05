@@ -958,7 +958,7 @@ function ybBlock(sel,ctx){
  </div>`}
 function club(name,nation,season,rep,mode,as){
  if(rep){H.pop();RP=true}
- const hf=(mode==="hof"||mode==="yb")&&/rytas/i.test(name),m=r=>(!nation||r.nation===nation||r.country===nation)&&same(r.club,name),AR=D.att.filter(m).sort((x,y)=>sCmp(y.season,x.season)),EUL=euOf(name),ases=[...new Set([...AR.map(r=>r.season),...EUL.map(r=>r.season)])].sort(sCmp).reverse(),aS=ases.includes(as)?as:ases[0],A=AR.find(r=>r.season===aS)||(EUL.some(r=>r.season===aS)?{club:AR[0]?AR[0].club:(cInfo(name)||{}).n||EUL[0].club,season:aS,nation:AR[0]?AR[0].nation:nation||(EUL.find(r=>r.season===aS&&r.nation)||EUL.find(r=>r.nation)||{}).nation||"",eo:true}:null),
+ const hf=(mode==="hof"||mode==="yb")&&/rytas/i.test(name),m=r=>(!nation||r.nation===nation||r.country===nation)&&same(r.club,name),AR=D.att.filter(m).sort((x,y)=>sCmp(y.season,x.season)),EUL=euOf(name),ases=[...new Set([...AR.map(r=>r.season),...EUL.map(r=>r.season)])].sort(sCmp).reverse(),aS=ases.includes(as)?as:ases[0],A=AR.find(r=>r.season===aS)||(EUL.some(r=>r.season===aS)?{club:AR[0]?AR[0].club:(cInfo(name)||{}).n||EUL[0].club,season:aS,nation:AR[0]?AR[0].nation:nation||(e=>NAT[e]||e)((EUL.find(r=>r.season===aS&&r.nation)||EUL.find(r=>r.nation)||{}).nation||""),eo:true}:null),
   ss=[...new Set([...D.bud.filter(r=>m(r)&&(r.total!=null||r.sal!=null)).map(r=>r.season),...D.sal.filter(p=>same(p.team,name)).map(p=>p.season)])].filter(Boolean).sort(sCmp).reverse(),
   at=!hf&&!!A&&(mode==="att"||!ss.length);
  if(!at&&ss.length&&!ss.includes(season))season=ss[0];
