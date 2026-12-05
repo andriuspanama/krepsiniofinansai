@@ -122,6 +122,38 @@ body.lk{position:fixed;left:0;right:0;width:100%;overflow:hidden}#md,.sheet{over
 .ixt{position:relative;cursor:help}.ixt:hover .tip,.ixt:focus .tip{display:block}.kp.aix>div:last-child .ixt .tip{left:auto;right:0}.kp.aix .tip{font-weight:400}
 @media(max-width:960px) and (min-width:721px){.att2 td.cmp{min-width:0}.att2 td.cmp div{display:block;margin:0 0 6px}.att2 td.cmp small{display:block}.att2 th,.att2 td{padding:8px 7px}}
 @media(max-width:720px){.kp.aix>div:last-child:nth-of-type(odd){grid-column:1/-1}.att2 tr{grid-template-columns:1fr 1fr 1fr}.att2 td.mm,.att2 td.cmp{grid-column:1/-1}.att2 td.fr{grid-column:3;grid-row:2/span 2}.att2 td.fr .frg{position:relative;display:block;width:64px;height:64px;margin-top:2px}.att2 td.fr .frg svg{width:64px;height:64px}.att2 td.fr .frg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}.ach{grid-template-columns:1fr}}
+.hof-row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.hof-j{display:flex;flex-direction:column;align-items:center;gap:2px;width:104px;padding:8px 6px 10px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card,transparent);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.hof-j svg{width:70px;height:84px}
+.hof-j .hj-b{fill:#141414;stroke:#d2232a;stroke-width:3}
+.hof-j .hj-t{stroke:#fff;stroke-width:3}
+.hof-j text{fill:#fff;font:800 40px var(--hd,system-ui)}
+.hof-j b{font:700 15px var(--hd,system-ui)}
+.hof-j small{color:var(--mute)}
+.hof-j:hover{transform:translateY(-2px)}
+.hof-j[aria-pressed=true]{border-color:#d2232a;box-shadow:0 0 0 2px #d2232a55,0 8px 22px #d2232a33}
+.hof-h{position:relative;display:flex;align-items:stretch;min-height:260px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0d0d0f 0%,#1b0d0f 55%,#5a0d12 100%);color:#fff;margin:6px 0 4px}
+.hof-h.bgp::before{content:"";position:absolute;inset:0;background:var(--hbg) var(--hbp,center)/cover no-repeat;opacity:.28;filter:grayscale(.2)}
+.hof-h::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0d 0%,#0b0b0dd9 45%,#0b0b0d33 75%,transparent 100%);pointer-events:none}
+.hof-tx{position:relative;z-index:2;flex:1 1 55%;padding:22px 22px 18px;min-width:0}
+.hof-tx h3{margin:0 0 2px;font:800 30px/1.1 var(--hd,system-ui);color:#fff}
+.hof-tx p{margin:4px 0;color:#e8e2e2}
+.hof-no{position:absolute;right:8px;top:-18px;font:900 150px/1 var(--hd,system-ui);color:transparent;-webkit-text-stroke:2px #d2232a99;opacity:.9;pointer-events:none}
+.hof-nk{color:#ff6b6b!important;font-weight:700}
+.hof-y b{color:#fff}
+.hof-r{font-size:13px;opacity:.9}
+.hof-ph{position:relative;z-index:1;flex:0 0 42%;min-height:260px}
+.hof-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.hof-c .chip i{font-style:normal;opacity:.75;margin-left:4px}
+.hof-cr{list-style:none;padding:0;margin:8px 0 12px;border-left:3px solid var(--line)}
+.hof-cr li{display:flex;gap:12px;padding:5px 0 5px 14px;position:relative}
+.hof-cr li::before{content:"";position:absolute;left:-7px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--line)}
+.hof-cr li span{flex:0 0 92px;color:var(--mute);font-variant-numeric:tabular-nums}
+.hof-cr li.ry b{color:#d2232a}
+.hof-cr li.ry::before{background:#d2232a;box-shadow:0 0 0 3px #d2232a33}
+.hof-st{line-height:1.55;margin:10px 0}
+.hof-src a{color:inherit}
+@media(max-width:720px){.hof-j{width:calc(33.3% - 8px)}.hof-h{flex-direction:column-reverse}.hof-ph{flex-basis:220px;min-height:220px}.hof-ph img{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 40%);mask-image:linear-gradient(0deg,transparent 0,#000 40%)}.hof-h::after{background:linear-gradient(0deg,#0b0b0d 0%,#0b0b0dd9 50%,transparent 80%)}.hof-no{font-size:110px;top:auto;bottom:-10px}.hof-tx h3{font-size:25px}}
 </style>
 <style>
 .ppl{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
@@ -607,22 +639,78 @@ function draw(){const m=$("md"),b=document.body;
  if(!b.classList.contains("lk")){LY=scrollY;b.style.top=-LY+"px";b.classList.add("lk")}
  const cur=H[H.length-1];$("sh").className="sheet"+(cur.startsWith("<!--sm-->")?" sm":"");
  $("sh").innerHTML=tr(`<div class="top"><button id="bk" style="margin:0">← Atgal</button><button id="cl">Uždaryti ✕</button></div>`+cur);m.classList.add("o");$("sh").scrollTop=0;chInit($("sh"));tblInit($("sh"));requestAnimationFrame(()=>{$("sh").scrollTop=0})}
+// „Ryto“ šlovės galerija: iškelti marškinėliai (tik „Ryto“ kortelėje, skirtukas „Šlovės galerija“)
+const HL=(lt,en)=>LANG==="en"?en:lt;
+const WMC=f=>"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(f.replace(/ /g,"_"));
+const HOF=[
+ {id:"macijauskas",no:7,name:"Arvydas Macijauskas",nick:"Macas",ret:"2023-11-11",yrs:"1999–2003",ns:4,
+  pos:["Atakuojantis gynėjas · 1,92 m","Shooting guard · 1.92 m"],born:["1980-01-19, Klaipėda","19 Jan 1980, Klaipėda"],
+  ph:"https://lkl.lt/media/players/175x200/db262caaa076416eee1dc34d7b0c27b4.jpg",phPos:"center 20%",phCr:"",
+  bg:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Flag_of_Lithuania_%28Arvydas_Macijauskas%29.png/960px-Flag_of_Lithuania_%28Arvydas_Macijauskas%29.png",bgPos:"center",
+  bgCr:["Sirgalių vėliava „Macas“ – Pofka, viešasis domenas","Fans' “Macas” flag – Pofka, public domain",WMC("Flag of Lithuania (Arvydas Macijauskas).png")],
+  tro:[["LKL čempionas","LKL champion","2000, 2002"],["NEBL čempionas","NEBL champion","2002"]],
+  aw:[["LKL MVP","LKL MVP","2003"],["LKL finalo MVP","LKL Finals MVP","2002, 2003"],["NEBL finalo MVP","NEBL Finals MVP","2002"],["LKL Visų žvaigždžių MVP","LKL All-Star MVP","2003"],["LKL tritaškių konkurso nugalėtojas","LKL three-point contest winner","2000, 2002, 2003"]],
+  car:[["1996–1997","Universitetas-Irvinga Klaipėda"],["1997–1999","Neptūnas Klaipėda"],["1999–2003","Lietuvos rytas",1],["2003–2005","Tau Cerámica"],["2005–2006","New Orleans/Oklahoma City Hornets (NBA)"],["2006–2008","Olympiacos"]],
+  txt:["Į Vilnių atvyko 19-os iš Klaipėdos ir per keturis sezonus tapo vienu taikliausių Europos snaiperių. Su „Rytu“ du kartus laimėjo LKL ir NEBL, 2003 m. buvo LKL MVP ir antrą kartą iš eilės – finalo MVP. Tais pačiais metais tapo Europos čempionu su Lietuvos rinktine. Pirmasis krepšininkas, kurio marškinėliai iškelti dviejose arenose – Klaipėdoje ir Vilniuje.",
+       "Arrived in Vilnius from Klaipėda aged 19 and in four seasons became one of Europe's deadliest shooters. With Rytas he won the LKL twice and the NEBL, and in 2003 he was LKL MVP and Finals MVP for the second year running. The same year he won EuroBasket with Lithuania. The first player to have his shirt retired in two arenas – Klaipėda and Vilnius."],
+  src:[["Wikipedia","https://en.wikipedia.org/wiki/Arvydas_Macijauskas"],["BasketNews","https://basketnews.com/news-197255-arvydas-macijauskas-has-rytas-vilnius-jersey-retired.html"]]},
+ {id:"eidson",no:13,name:"Chuck Eidson",nick:"General Eidson",ret:"2024-04-18",yrs:"2007–2009",ns:2,
+  pos:["Lengvasis puolėjas · 2,03 m · JAV","Small forward · 2.03 m · USA"],born:["1980-10-10, Summerville (JAV)","10 Oct 1980, Summerville (USA)"],
+  ph:"https://upload.wikimedia.org/wikipedia/commons/f/f4/Chuck_Eidson_with_an_uniform_of_the_BC_Lietuvos_rytas_in_2007.jpg",phPos:"center 18%",
+  phCr:["Juliux, CC BY 3.0","Juliux, CC BY 3.0",WMC("Chuck Eidson with an uniform of the BC Lietuvos rytas in 2007.jpg")],bg:"",
+  tro:[["Eurocup čempionas","EuroCup champion","2009"],["LKL čempionas","LKL champion","2009"],["BBL čempionas","BBL champion","2009"],["LKF taurė","LKF Cup","2009"]],
+  aw:[["Eurocup MVP","EuroCup MVP","2009"],["LKL MVP","LKL MVP","2009"],["LKL finalo MVP","LKL Finals MVP","2009"],["BBL finalo MVP","BBL Finals MVP","2009"],["LKL Visų žvaigždžių MVP","LKL All-Star MVP","2009"]],
+  car:[["2003–2004","North Charleston Lowgators"],["2004–2006","Gießen 46ers"],["2006–2007","SIG Strasbourg"],["2007–2009","Lietuvos rytas",1],["2009–2011","Maccabi Tel Aviv"],["2011–2012","FC Barcelona"],["2012–2014","UNICS Kazan"]],
+  txt:["Universalus amerikietis, žaidęs visose pozicijose nuo įžaidėjo iki puolėjo. 2008–09 m. sezonas – geriausias klubo istorijoje: „Rytas“ laimėjo Eurocup, LKL, BBL ir LKF taurę, o Eidsonas surinko visus pagrindinius MVP apdovanojimus. Sirgaliai jį pramynė „Generolu“ ir išvykstantį palydėjo su vėliava „General Eidson“.",
+       "A versatile American who played everywhere from point guard to forward. 2008–09 was the best season in club history: Rytas won the EuroCup, LKL, BBL and LKF Cup, and Eidson collected every major MVP award. Fans called him “The General” and saw him off at the airport with a “General Eidson” flag."],
+  src:[["Wikipedia","https://en.wikipedia.org/wiki/Chuck_Eidson"],["TV3","https://www.tv3.lt/naujiena/sportas/chuckas-eidsonas-paliko-lietuva-n254483"]]},
+ {id:"babrauskas",no:5,name:"Steponas Babrauskas",nick:"Stepas",ret:"2025-04-29",yrs:"2003–2004, 2008–2014",ns:7,cap:1,
+  pos:["Gynėjas / puolėjas · 1,97 m","Guard / forward · 1.97 m"],born:["1984-06-20, Trakai","20 Jun 1984, Trakai"],
+  ph:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Steponas_Babrauskas_by_Augustas_Didzgalvis.jpg/960px-Steponas_Babrauskas_by_Augustas_Didzgalvis.jpg",phPos:"40% 15%",
+  phCr:["Augustas Didžgalvis, CC BY-SA 4.0","Augustas Didžgalvis, CC BY-SA 4.0",WMC("Steponas Babrauskas by Augustas Didzgalvis.jpg")],
+  bg:"https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Lietuvos_Rytas_vs._Zalgiris_2.JPG/960px-Lietuvos_Rytas_vs._Zalgiris_2.JPG",bgPos:"center 40%",
+  bgCr:["Vėliava „Mūsų Stepas grįžo!!!“ (2012) – Pofka, CC BY-SA 2.0","“Mūsų Stepas grįžo!!!” (“Our Stepas is back!”) flag, 2012 – Pofka, CC BY-SA 2.0",WMC("Lietuvos Rytas vs. Zalgiris 2.JPG")],
+  tro:[["Eurocup čempionas","EuroCup champion","2009"],["LKL čempionas","LKL champion","2009, 2010"],["LKF taurė","LKF Cup","2009, 2010"],["BBL čempionas","BBL champion","2009"]],
+  aw:[["Komandos kapitonas","Team captain","nuo 2008|from 2008"],["Eurocup finalo lyderis prieš „Chimki“","Key man in the EuroCup final vs Khimki","2009"]],
+  car:[["2002–2003","Sakalai Vilnius"],["2003–2004","Lietuvos rytas",1],["2004–2005","Sakalai Vilnius"],["2005–2006","Leuven Bears"],["2006–2007","ASK Riga"],["2007–2008","Varese, Scafati"],["2008–2014","Lietuvos rytas",1],["2014–2015","İstanbul BB"],["2015–2018","Pieno žvaigždės"],["2018–2019","Dzūkija"]],
+  txt:["Vilnietis, „Ryto“ kapitonas ir sirgalių numylėtinis. 2008 m. sugrįžęs į sostinę, tapo komandos širdimi: Eurocup finale prieš „Chimki“ jis kartu su Marijonu Petravičiumi nulėmė pergalę, o per šešis sezonus laimėjo du LKL titulus ir dvi LKF taures. Marškinėliai su 5-uoju numeriu į „Active Vilnius“ arenos palubes iškelti 2025 m. balandį.",
+       "A Vilnius native, Rytas captain and fan favourite. After returning in 2008 he became the heart of the team: in the EuroCup final against Khimki he and Marijonas Petravičius decided the game, and over six seasons he won two LKL titles and two LKF Cups. His No. 5 shirt was raised to the rafters of Active Vilnius Arena in April 2025."],
+  src:[["EuroCup","https://www.euroleaguebasketball.net/eurocup/players/steponas-babrauskas/profile/buv"],["Wikipedia","https://en.wikipedia.org/wiki/Steponas_Babrauskas"],["TV3","https://www.tv3.lt/gaires/steponas-babrauskas"]]}
+];
+const hofJ=(h,on,ctx)=>`<button type="button" class="hof-j" data-hof="${h.id}" ${ctx} aria-pressed="${on}"><svg viewBox="0 0 100 120" aria-hidden="true"><path class="hj-b" d="M30 4h12c2 9 14 9 16 0h12l2 18c-4 6-6 14-6 22v70H34V44c0-8-2-16-6-22z"/><path class="hj-t" d="M42 4c2 9 14 9 16 0" fill="none"/><text x="50" y="78" text-anchor="middle">${h.no}</text></svg><b>${esc(h.name.split(" ").slice(-1)[0])}</b><small>${h.ret.slice(0,4)}</small></button>`;
+function hofBlock(sel,ctx){
+ const h=HOF.find(x=>x.id===sel)||HOF[0],L=a=>Array.isArray(a)?HL(a[0],a[1]):a,cr=c=>c?`<a href="${c[2]}" target="_blank" rel="noopener">${esc(HL(c[0],c[1]))}</a>`:"",
+  rs=(D.sal||[]).filter(p=>norm(p.name)===norm(h.name)&&/rytas/i.test(p.team||"")).sort((x,y)=>sCmp(x.season,y.season)),
+  any=(D.sal||[]).some(p=>norm(p.name)===norm(h.name)),d=h.ret.split("-"),rd=LANG==="en"?`${+d[2]} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d[1]-1]} ${d[0]}`:h.ret;
+ return `<div class="hof"><p class="sum">${HL("Iškelti marškinėliai – aukščiausia „Ryto“ pagarba. Pasirinkite legendą.","Retired shirts – the highest honour at Rytas. Pick a legend.")}</p>
+ <div class="hof-row">${HOF.map(x=>hofJ(x,x===h,ctx)).join("")}</div>
+ <div class="hof-h${h.bg?" bgp":""}" style="${h.bg?`--hbg:url('${h.bg}');--hbp:${h.bgPos};`:""}">
+  <div class="hof-tx"><span class="hof-no">${h.no}</span><h3>${esc(h.name)}</h3><p class="hof-nk">„${esc(h.nick)}“${h.cap?` · ${HL("kapitonas","captain")}`:""}</p><p>${esc(L(h.pos))}</p><p class="hof-y">${HL("„Ryte“","At Rytas")}: <b>${h.yrs}</b></p><p class="hof-r">🏟 ${HL("Marškinėliai iškelti","Shirt retired")} ${rd}</p></div>
+  <div class="hof-ph"><img src="${h.ph}" alt="${esc(h.name)}" style="object-position:${h.phPos}" onerror="this.remove()"></div></div>
+ <div class="kp">${kp(HL("Numeris","Number"),"#"+h.no)}${kp(HL("Sezonai „Ryte“","Seasons at Rytas"),h.ns)}${kp(HL("Trofėjai su „Rytu“","Trophies with Rytas"),h.tro.reduce((n,t)=>n+t[2].split(",").length,0))}${kp(HL("Gimė","Born"),esc(L(h.born)))}</div>
+ <h3>${HL("Trofėjai su „Rytu“","Trophies with Rytas")}</h3><div class="bar hof-c">${h.tro.map(t=>`<span class="chip tro">🏆 ${esc(HL(t[0],t[1]))} <i>${t[2]}</i></span>`).join("")}</div>
+ <h3>${HL("Asmeniniai apdovanojimai „Ryte“","Individual honours at Rytas")}</h3><div class="bar hof-c">${h.aw.map(t=>`<span class="chip">⭐ ${esc(HL(t[0],t[1]))} <i>${esc(t[2].includes("|")?HL(...t[2].split("|")):t[2])}</i></span>`).join("")}</div>
+ <h3>${HL("Karjera","Career")}</h3><ol class="hof-cr">${h.car.map(c=>`<li${c[2]?' class="ry"':""}><span>${c[0]}</span><b>${esc(c[1])}</b></li>`).join("")}</ol>
+ <p class="hof-st">${esc(L(h.txt))}</p>
+ ${rs.length?`<p class="sum">${HL("Žinoma alga „Ryte“","Known salary at Rytas")}: ${rs.map(p=>`<b>${p.season}</b> – ${eE(p.month,p.est&&p.est.month)} / ${HL("mėn.","month")}`).join(", ")}</p>`:""}
+ ${any?`<p><button type="button" class="chip" data-p="${esc(h.name)}">💶 ${HL("Visa algų istorija","Full salary history")}</button></p>`:""}
+ <p class="sum hof-src">${HL("Šaltiniai","Sources")}: ${h.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(" · ")}${h.phCr||h.bgCr?`<br>${HL("Nuotraukos","Photos")}: ${[cr(h.phCr),cr(h.bgCr)].filter(Boolean).join(" · ")}`:""}</p></div>`}
 function club(name,nation,season,rep,mode,as){
  if(rep){H.pop();RP=true}
- const m=r=>(!nation||r.nation===nation||r.country===nation)&&same(r.club,name),AR=D.att.filter(m).sort((x,y)=>sCmp(y.season,x.season)),EUL=euOf(name),ases=[...new Set([...AR.map(r=>r.season),...EUL.map(r=>r.season)])].sort(sCmp).reverse(),aS=ases.includes(as)?as:ases[0],A=AR.find(r=>r.season===aS)||(EUL.some(r=>r.season===aS)?{club:(AR[0]||EUL[0]).club,season:aS,nation:AR[0]?AR[0].nation:nation||"",eo:true}:null),
+ const hf=mode==="hof"&&/rytas/i.test(name),m=r=>(!nation||r.nation===nation||r.country===nation)&&same(r.club,name),AR=D.att.filter(m).sort((x,y)=>sCmp(y.season,x.season)),EUL=euOf(name),ases=[...new Set([...AR.map(r=>r.season),...EUL.map(r=>r.season)])].sort(sCmp).reverse(),aS=ases.includes(as)?as:ases[0],A=AR.find(r=>r.season===aS)||(EUL.some(r=>r.season===aS)?{club:(AR[0]||EUL[0]).club,season:aS,nation:AR[0]?AR[0].nation:nation||"",eo:true}:null),
   ss=[...new Set([...D.bud.filter(r=>m(r)&&(r.total!=null||r.sal!=null)).map(r=>r.season),...D.sal.filter(p=>same(p.team,name)).map(p=>p.season)])].filter(Boolean).sort(sCmp).reverse(),
-  at=!!A&&(mode==="att"||!ss.length);
+  at=!hf&&!!A&&(mode==="att"||!ss.length);
  if(!at&&ss.length&&!ss.includes(season))season=ss[0];
  const b=budgetRows(season).find(m),a=A,
-  ps=at?[]:D.sal.filter(p=>p.season===season&&same(p.team,name)).sort((x,y)=>(y.month||0)-(x.month||0)),nm=b?b.club:a?a.club:name,nt=b?b.nation:a?(a.country||a.nation):nation,
-  tabs=A&&ss.length?`<div class="ctabs" role="tablist">${[["bud","Biudžetai"],["att","Lankomumas"]].map(([k,l])=>`<button role="tab" data-ct="${k}" data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}" aria-selected="${(k==="att")===at}">${l}</button>`).join("")}</div>`:"";
+  ps=at||hf?[]:D.sal.filter(p=>p.season===season&&same(p.team,name)).sort((x,y)=>(y.month||0)-(x.month||0)),nm=b?b.club:a?a.club:name,nt=b?b.nation:a?(a.country||a.nation):nation,
+  tb=[ss.length&&["bud","Biudžetai"],A&&["att","Lankomumas"],/rytas/i.test(name)&&["hof","🏛 "+HL("Šlovės galerija","Hall of Fame")]].filter(Boolean),tabs=tb.length>1?`<div class="ctabs" role="tablist">${tb.map(([k,l])=>`<button role="tab" data-ct="${k}" data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}" aria-selected="${k===(hf?"hof":at?"att":"bud")}">${l}</button>`).join("")}</div>`:"";
  const bh=[...new Map(D.bud.filter(m).filter(r=>r.total!=null).sort((x,y)=>sCmp(x.season,y.season)).map(r=>[r.season,r])).values()];
- show(`<div class="cl" style="gap:12px;flex-wrap:nowrap">${/rytas/i.test(nm)?RL:""}<h2 style="min-width:0">${esc(nm)}</h2></div><p class="sum" data-se="${at?"":season}">${flag(nt)}${esc(nt)}</p>`+clubRel(nm)+tabs
+ show(`<div class="cl" style="gap:12px;flex-wrap:nowrap">${/rytas/i.test(nm)?RL:""}<h2 style="min-width:0">${esc(nm)}</h2></div><p class="sum" data-se="${at||hf?"":season}">${flag(nt)}${esc(nt)}</p>`+clubRel(nm)+tabs
  +(at&&ases.length>1?sx(aS,ases,s=>`<button class="chip" data-ca="${s}" data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}" aria-pressed="${s===aS}">${s}</button>`):"")
- +(!at&&ss.length>1?sx(season,ss,s=>`<button class="chip" data-cs="${s}" data-n="${esc(name)}" data-nat="${esc(nation)}" aria-pressed="${s===season}">${s}</button>`):"")
+ +(!at&&!hf&&ss.length>1?sx(season,ss,s=>`<button class="chip" data-cs="${s}" data-n="${esc(name)}" data-nat="${esc(nation)}" aria-pressed="${s===season}">${s}</button>`):"")
  +(/rytas/i.test(nm)?`<div class="bar">${["BCL čempionai 2026","Eurocup čempionai 2x","LKL čempionai 7x"].map((t,i)=>`<span class="chip tro"${i===0||i===2?` data-bg="${i?"lkl-bg.jpg":"bcl-2026-bg.jpg"}" role="button" tabindex="0" title="Foto"`:""}>🏆 ${t}</span>`).join("")}</div><div class="ppl">${[["rytas-1.jpg","Darius Gudelis","CEO"],["rytas-2.jpg","Mindaugas Brazys","President"]].map(([f,n,t])=>{const b3=/brazys/i.test(n),tg=b3?"button":"div",lit=b3&&window.Brazys3D&&Brazys3D.walker&&Brazys3D.walker.active&&Brazys3D.walker.active()?" lit":"";return `<${tg}${b3?' type="button" data-b3d="1" title="3D"':' role="button" tabindex="0"'} class="pp${lit}"><span class="pp-av"><i class="pp-aura"></i><span class="pp-ph"><img class="d" src="${f}" alt="${n}" onerror="this.closest('.pp').remove()"><img class="c" src="${f}" alt="" onerror="this.remove()"></span></span><span class="pp-tx"><b>${n}</b><small>${t}</small></span>${b3?'<span class="pp-3d">3D</span>':""}</${tg}>`}).join("")}</div>`:"")
- +(b&&!at?`<div class="kp">${kp("Bendras biudžetas"+CFL(b.cf&&b.cf.total&&b.total!=null,"t"),eE(b.total,b.est&&b.est.total))}${kp("Atlyginimų biudžetas"+CFL(b.cf&&b.cf.sal&&b.sal!=null,"s"),eE(b.sal,b.est&&b.est.sal))}${kp("Atlyginimų dalis",pct(b.share))}${b.chg==null?"":kp("Biudžeto pokytis",`<span class="${b.chg>=0?"pos":"neg"}">${b.chg>=0?"+":""}${pct(b.chg)}</span>`)}${b.div!=null?kp("Lyga",dvf(b.div)):""}${b.place?kp("Vieta lygoje",b.place):""}${b.eu?kp("Europa",esc(b.eu)):""}</div><p class="sum">Šaltiniai: ${links(b)}</p>`:"")
- +(!at&&bh.length>1?"<h3>Biudžeto pokytis (€)</h3>"+chart(bh.map(r=>({l:r.season,v:r.total,s:"",t:r.season+": "+eur(r.total),a:`data-cs="${r.season}" data-n="${esc(name)}" data-nat="${esc(nation)}"`})),season,"Biudžeto pokytis"):"")
+ +(b&&!at&&!hf?`<div class="kp">${kp("Bendras biudžetas"+CFL(b.cf&&b.cf.total&&b.total!=null,"t"),eE(b.total,b.est&&b.est.total))}${kp("Atlyginimų biudžetas"+CFL(b.cf&&b.cf.sal&&b.sal!=null,"s"),eE(b.sal,b.est&&b.est.sal))}${kp("Atlyginimų dalis",pct(b.share))}${b.chg==null?"":kp("Biudžeto pokytis",`<span class="${b.chg>=0?"pos":"neg"}">${b.chg>=0?"+":""}${pct(b.chg)}</span>`)}${b.div!=null?kp("Lyga",dvf(b.div)):""}${b.place?kp("Vieta lygoje",b.place):""}${b.eu?kp("Europa",esc(b.eu)):""}</div><p class="sum">Šaltiniai: ${links(b)}</p>`:"")
+ +(hf?hofBlock(as,`data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}"`):"")+(!at&&!hf&&bh.length>1?"<h3>Biudžeto pokytis (€)</h3>"+chart(bh.map(r=>({l:r.season,v:r.total,s:"",t:r.season+": "+eur(r.total),a:`data-cs="${r.season}" data-n="${esc(name)}" data-nat="${esc(nation)}"`})),season,"Biudžeto pokytis"):"")
  +(at&&a?attBlock(a,AR,`data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}"`,nm):"")
  +(ps.length?`<h3>Žaidėjai ir algos (${season})</h3><div class="tw"><table><thead><tr><th class="l">Vardas</th><th>Pareigos</th><th>Mėnesio alga</th><th>Sutarties vertė</th></tr></thead><tbody>${ps.map(p=>`<tr class="pc" data-p="${esc(p.name)}"><td class="l">${face(p.name,p.photo)}<b>${esc(p.name)}</b></td><td data-lb="Pareigos">${esc(p.role)||"–"}</td><td data-lb="Mėnesio alga">${eE(p.month,p.est&&p.est.month)}</td><td data-lb="Sutarties vertė">${eE(p.value,p.est&&p.est.value)}</td></tr>`).join("")}</tbody></table></div><p class="sum">Spauskite žaidėją, kad matytumėte visą algų istoriją.</p>`:""))}
 function player(name){
@@ -809,13 +897,14 @@ const $=id=>document.getElementById(id),$tabs=$("tabs"),out=$("out");
 document.addEventListener("click",e=>{if(e.target.id==="md")return closeAll();
  if(e.target.closest("a"))return;
  {const g=e.target.closest(".sgb");if(g){e.stopPropagation();return sgToggle(g)}if(SGO&&!e.target.closest(".sgl")){sgClose();return}}   // atidarytą šaltinių sąrašą pirmas paspaudimas tik uždaro
- const t=e.target.closest("[data-sseason],[data-srole],#th,[data-l],#cl,#bk,tr.c,[data-p],[data-club],[data-tab],[data-nation],[data-season],th[data-k],[data-cs],[data-ct],[data-ca],[data-aseason],[data-cm],[data-cms],[data-cra],[data-crm],[data-eu],#reload");if(!t)return;
+ const t=e.target.closest("[data-sseason],[data-srole],#th,[data-l],#cl,#bk,tr.c,[data-p],[data-club],[data-tab],[data-nation],[data-season],th[data-k],[data-cs],[data-ct],[data-hof],[data-ca],[data-aseason],[data-cm],[data-cms],[data-cra],[data-crm],[data-eu],#reload");if(!t)return;
  if(t.id==="th")return setTheme(isDark()?"light":"dark");
  if(t.dataset.l)return setLang(t.dataset.l);
  if(t.id==="cl")return closeAll();if(t.id==="bk")return HP?history.back():closeAll();
  if(t.matches("tr.c")){const r=V[+t.dataset.i];return S.tab==="sal"?player(r.name):club(r.club,S.tab==="att"?(r.country||r.nation):r.nation,r.season||CUR,0,S.tab==="att"?"att":"",S.tab==="att"?r.season:undefined)}
  if(t.dataset.ca)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.ss,1,"att",t.dataset.ca);
- if(t.dataset.ct)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.ss,1,t.dataset.ct);
+ if(t.dataset.hof)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.ss,1,"hof",t.dataset.hof);
+  if(t.dataset.ct)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.ss,1,t.dataset.ct);
  if(t.dataset.cs)return club(t.dataset.n,NAT[t.dataset.nat]||t.dataset.nat,t.dataset.cs,1);
  if(t.dataset.p)return player(t.dataset.p);
  if(t.dataset.club!==undefined)return club(t.dataset.club,"",t.dataset.season);
