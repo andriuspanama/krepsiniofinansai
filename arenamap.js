@@ -700,9 +700,17 @@
   // Klubai žemėlapyje: kiekvienas – jo pagrindinėje arenoje iš lapo „Arenas“ (naudoja ir žemėlapis, ir žaidimas)
   function clubItems(D, sheet, deps, N, same, season) {
     var bud26 = D.bud.filter(function (r) { return r.season === season && r.club; });
-    // jei šio sezono skaičiaus nėra – imamas ankstesnio sezono (pvz. 26/27 → 25/26); kortelėje rodomas to sezono pavadinimas
-    var prevS = season.replace(/^(\d\d)\/(\d\d)$/, function (m, a, b) { var p = function (x) { return ('0' + ((+x + 99) % 100)).slice(-2); }; return p(a) + '/' + p(b); });
-    var budPrev = prevS !== season ? D.bud.filter(function (r) { return r.season === prevS && r.club && r.total != null; }) : [];
+    // jei šio sezono skaičiaus nėra – imamas naujausias turimas iki 23/24 (26/27 → 25/26 → 24/25 → 23/24); kortelėje rodomas to sezono pavadinimas
+    var prevOf = function (s) { return s.replace(/^(\d\d)\/(\d\d)$/, function (m, a, b) { var p = function (x) { return ('0' + ((+x + 99) % 100)).slice(-2); }; return p(a) + '/' + p(b); }); };
+    var OLDEST = '23/24', backS = [];
+    for (var sx = prevOf(season); /^\d\d\/\d\d$/.test(sx) && sx >= OLDEST && sx !== season && backS.length < 10; sx = prevOf(sx)) backS.push(sx);
+    var budBack = backS.map(function (s) { return D.bud.filter(function (r) { return r.season === s && r.club && r.total != null; }); });
+    // šalis iš lapo „Clubs“ (index.html cInfo/NAT), jei duomenų eilutėse jos nėra
+    var natOf = function (n) {
+      var c = typeof cInfo === 'function' ? cInfo(n) : null, v = c && c.nat ? c.nat : '';
+      if (!v && typeof euOf === 'function') { var eu = (euOf(n) || []).filter(function (r) { return r.nation; })[0]; v = eu ? eu.nation : ''; }
+      return v ? ((typeof NAT !== 'undefined' && NAT[v]) || v) : '';
+    };
     var findIn = function (L, n) { var k = N(n); return L.filter(function (r) { return N(r.club) === k; })[0] || L.filter(function (r) { return same(r.club, n); })[0]; };
     var findBud = function (n) { return findIn(bud26, n); };
     var findAtt = function (n, s) {
@@ -715,9 +723,11 @@
       var k = N(name); if (!k || seen[k]) return; seen[k] = 1;
       var b = findBud(name), a = findAtt(name), oldA = b ? null : (D.att || []).filter(function (r) { return same(r.club, name); })[0];
       var bs = season, as = season, bb = b && b.total != null ? b : null;
-      if (!bb && budPrev.length) { bb = findIn(budPrev, b ? b.club : name) || null; if (bb) bs = prevS; }
-      if (!a && prevS !== season) { a = findAtt(name, prevS); if (a) as = prevS; }
-      var nation = b ? b.nation : bb ? bb.nation : a ? (a.country || a.nation) : oldA ? (oldA.country || oldA.nation) : '';
+      for (var k1 = 0; !bb && k1 < backS.length; k1++) { bb = findIn(budBack[k1], b ? b.club : name) || null; if (bb) bs = backS[k1]; }
+      for (var k2 = 0; !a && k2 < backS.length; k2++) { a = findAtt(name, backS[k2]); if (a) as = backS[k2]; }
+      var anyB = b || bb ? null : D.bud.filter(function (r) { return r.nation && same(r.club, name); })[0];
+      var nation = b ? b.nation : bb ? bb.nation : a ? (a.country || a.nation) : oldA ? (oldA.country || oldA.nation) : anyB ? anyB.nation : '';
+      if (!nation) nation = natOf(name);
       items.push({ name: b ? b.club : bb ? bb.club : name, nation: nation, e: e, total: bb ? +bb.total : 0, bud: b || null, budV: bb, budS: bs, att: a || null, attS: as, hasCard: !!(b || bb || a || oldA || euL(name).length),
         logo: deps.logo ? (deps.logo(b ? b.club : name) || deps.logo(name)) : null });
     };
