@@ -1197,6 +1197,7 @@ async function start(){
   const euP=loadEU(euS,CUR).catch(e=>{console.warn("EU:",e);D.eu=[]});await addLive();await euP;if(!D.att.some(r=>r.season===S.aseason))S.aseason=D.att.map(r=>r.season).sort(sCmp).pop()||S.aseason;
   try{LOGOS=Object.fromEntries(Object.entries(await lgP).map(([k,v])=>[norm(k),v]))}catch(e){}
   try{setClubs(await clP)}catch(e){console.warn("Clubs:",e)}
+  for(const a of D.att)if(a.nation==="Latvijos–Estijos lyga"&&!nationOfClub(a.club)){const c=cInfo(a.club),n=c&&c.nat?(NAT[c.nat]||c.nat):"";if(FL[n])a.country=n}   // be biudžeto eilutės – šalis iš lapo „Clubs“ (kitaip spėjama Latvija)
   for(const k in TLC)delete TLC[k];   // „Atnaujinti“: komandų logotipai iš naujo pagal naują logos.json
   try{PHOTOS=Object.fromEntries(Object.entries(await phP).filter(([k,v])=>v).map(([k,v])=>[norm(k),v]))}catch(e){}
   OWNPH={};D.sal.forEach(r=>{if(r.photo)OWNPH[norm(r.name)]=r.photo});
@@ -1209,7 +1210,7 @@ if(TH)document.documentElement.setAttribute("data-t",TH);$("th").textContent=isD
 setLang(LANG);
 start();
 </script>
- <script src="redesign.js?v=20261206b" defer></script>
+ <script src="redesign.js?v=20261206a" defer></script>
 <script src="brazys3d.js?v=20261205f" defer></script>
 <script src="arenamap.js?v=20261205f" defer></script>
 </body>
