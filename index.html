@@ -554,9 +554,9 @@ const logo=n=>{const u=LOGOS[norm(n)],i=n.split(/\s+/).slice(0,2).map(w=>w[0]).j
 const CLUBS_GID="1837067286";let CLUBS=[],CLI=new Map();
 function setClubs(rows){CLUBS=[];CLI=new Map();const hi=rows.findIndex(r=>(r[0]||"").trim()==="Club");if(hi<0)return;
  const h=rows[hi].map(x=>(x||"").trim().toLowerCase()),ix=re=>h.findIndex(x=>re.test(x)),g=(r,i)=>i<0?"":txt(r[i]),ls=v=>v.split(";").map(x=>x.trim()).filter(Boolean),
-  c={aka:ix(/^also known/),fn:ix(/^former names/),ff:ix(/^formed from/),mi:ix(/^merged into/),my:ix(/^merger year/),sf:ix(/^split from/)},
+  c={nat:ix(/^country$/),aka:ix(/^also known/),fn:ix(/^former names/),ff:ix(/^formed from/),mi:ix(/^merged into/),my:ix(/^merger year/),sf:ix(/^split from/)},
   sp=v=>{const m=/^(.*?)\s*\((\d{4})\)$/.exec(v);return m?{n:m[1].trim(),y:m[2]}:{n:v,y:""}};
- for(const r of rows.slice(hi+1)){const n=txt(r[0]);if(n)CLUBS.push({n,aka:ls(g(r,c.aka)),former:ls(g(r,c.fn)),from:ls(g(r,c.ff)),into:ls(g(r,c.mi)),y:g(r,c.my).replace(/\.0+$/,""),split:ls(g(r,c.sf)).map(sp)})}
+ for(const r of rows.slice(hi+1)){const n=txt(r[0]);if(n)CLUBS.push({n,nat:g(r,c.nat),aka:ls(g(r,c.aka)),former:ls(g(r,c.fn)),from:ls(g(r,c.ff)),into:ls(g(r,c.mi)),y:g(r,c.my).replace(/\.0+$/,""),split:ls(g(r,c.sf)).map(sp)})}
  CLUBS.forEach(c=>{CLI.set(norm(c.n),c);c.aka.forEach(a=>{if(!CLI.has(norm(a)))CLI.set(norm(a),c)})});
  CLUBS.forEach(c=>{const ks=[c.n,...c.aka].map(norm),u=ks.map(k=>LOGOS[k]).find(Boolean);if(u)ks.forEach(k=>{if(!LOGOS[k])LOGOS[k]=u})})}   // logotipas ir pagal kitą to paties klubo pavadinimą
 const cInfo=n=>CLI.get(norm(n))||null,sameC=(a,b)=>norm(a)===norm(b)||(!!cInfo(a)&&cInfo(a)===cInfo(b));
@@ -1209,7 +1209,7 @@ if(TH)document.documentElement.setAttribute("data-t",TH);$("th").textContent=isD
 setLang(LANG);
 start();
 </script>
- <script src="redesign.js?v=20261206a" defer></script>
+ <script src="redesign.js?v=20261206b" defer></script>
 <script src="brazys3d.js?v=20261205f" defer></script>
 <script src="arenamap.js?v=20261205f" defer></script>
 </body>
