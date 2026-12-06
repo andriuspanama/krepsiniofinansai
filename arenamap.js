@@ -1047,12 +1047,15 @@
         'Ispanija|1': ['ACB', 18, 0], 'Lietuva|1': ['LKL', 10, 36], 'Vokietija|1': ['BBL', 18, 0], 'Italija|1': ['LBA', 16, 0],
         'Turkija|1': ['BSL', 16, 0], 'Graikija|1': ['GBL', 14, 0], 'Izraelis|1': ['Winner League', 14, 0], 'Lenkija|1': ['PLK', 16, 0],
         'Australija|1': ['NBL', 10, 33], 'Suomija|1': ['Korisliiga', 12, 0], 'Prancūzija|1': ['Betclic Elite', 16, 0],
-        'Prancūzija|2': ['Elite 2', 20, 0], 'Vengrija|1': ['NB I/A', 14, 0], 'ABA': ['ABA', 20, 0], 'LEBL': ['LEBL', 15, 0]
+        'Prancūzija|2': ['Elite 2', 20, 0], 'Vengrija|1': ['NB I/A', 14, 0], 'ABA': ['ABA', 20, 0], 'LEBL': ['LEBL', 15, 0],
+        'Čekija|1': ['Czech NBL', 12, 0], 'Portugalija|1': ['LPB', 12, 0], 'Švedija|1': ['Basketligan', 11, 34],
+        'Danija|1': ['Basketligaen', 12, 0], 'Rumunija|1': ['LNBM', 15, 0]
       };
       // lankomumo lapo lygų pavadinimai -> tie patys raktai (lankomumas renkamas pilnai, todėl jis papildo biudžetų lapą)
       var ATTLG = { 'ACB': 'Ispanija|1', 'LKL': 'Lietuva|1', 'BBL': 'Vokietija|1', 'LBA': 'Italija|1', 'BSL': 'Turkija|1', 'GBL': 'Graikija|1',
         'Winner League': 'Izraelis|1', 'PLK': 'Lenkija|1', 'NBL': 'Australija|1', 'Korisliiga': 'Suomija|1', 'Betclic Elite': 'Prancūzija|1',
-        'NB I/A': 'Vengrija|1', 'ABA': 'ABA', 'LEBL': 'LEBL' };
+        'NB I/A': 'Vengrija|1', 'ABA': 'ABA', 'LEBL': 'LEBL',
+        'Czech NBL': 'Čekija|1', 'LPB': 'Portugalija|1', 'Basketligan': 'Švedija|1', 'Basketligaen': 'Danija|1', 'LNBM': 'Rumunija|1' };
       var TRV = null;
       function travelIndex() {
         if (TRV) return TRV;
@@ -1063,6 +1066,8 @@
         var M = {}, addM = function (k, n) { if (!k || !n) return; var L = M[k] = M[k] || []; if (!L.some(function (x) { return same(x, n); })) L.push(n); };
         (D.bud || []).forEach(function (r) { if (r.season === season && r.club) addM(budKey(r), r.club); });
         (D.att || []).forEach(function (r) { if (r.season === season && r.club && ATTLG[r.league]) addM(ATTLG[r.league], r.club); });
+        // ABA klubai, žaidžiantys ir nacionalinėje lygoje (pvz. U-BT Cluj – LNBM), – ir tos lygos sudėtyje
+        (D.nat2 || []).forEach(function (r) { if (r.season === season && r.club && ATTLG[r.league]) addM(ATTLG[r.league], r.club); });
         var onMap = function (n) {
           var k = N(n);
           return items.filter(function (i) { return N(i.name) === k; })[0] || items.filter(function (i) { return same(i.name, n) || (i.bud && same(i.bud.club, n)); })[0];
@@ -1079,17 +1084,19 @@
             var trip = 2 * s / (n - 1);
             return { it: a, trip: trip, total: trip * away, away: away };
           }).sort(function (x, y) { return y.total - x.total; });
-          R.forEach(function (r, i) { r.rank = i + 1; r.of = n; r.league = cfg[0]; TRV[N(r.it.name)] = r; });
+          R.forEach(function (r, i) { r.rank = i + 1; r.of = n; r.league = cfg[0]; (TRV[N(r.it.name)] = TRV[N(r.it.name)] || []).push(r); });
         });
         return TRV;
       }
       function showTravel(it) {
         var box = card.querySelector('.am-trv'); if (!box) return;
-        var r = travelIndex()[N(it.name)]; if (!r) return;
+        // klubas gali žaisti dviejose lygose (ABA ir nacionalinė) – rodoma kiekviena; ABA pirma
+        var RS = (travelIndex()[N(it.name)] || []).slice().sort(function (a, b) { return (b.league === 'ABA') - (a.league === 'ABA'); });
+        if (!RS.length) return;
         var f = function (v) { return Math.round(v).toLocaleString(T('lt-LT', 'en-US')); };
-        box.innerHTML = '<div class="am-kpis">' +
+        box.innerHTML = RS.map(function (r) { return '<div class="am-kpis">' +
           '<div><small>' + esc(T('Kelionės', 'Travel')) + ' ' + season + ' · ' + esc(r.league) + '</small><b>' + f(r.total) + ' km<small>' + f(r.away) + ' ' + esc(T('išv.', 'away')) + '</small></b></div>' +
-          '<div><small>' + esc(T('Vid. vienai išvykai', 'Avg. per away game')) + '</small><b>' + f(r.trip) + ' km<small>#' + r.rank + '/' + r.of + '</small></b></div></div>' +
+          '<div><small>' + esc(T('Vid. vienai išvykai', 'Avg. per away game')) + '</small><b>' + f(r.trip) + ' km<small>#' + r.rank + '/' + r.of + '</small></b></div></div>'; }).join('') +
           '<p>' + esc(T('Visas reguliarusis sezonas: kiekviena išvyka į abi puses, tiesia linija tarp namų arenų. #1 – daugiausiai keliaujantis lygoje.',
             'Whole regular season: every away game, there and back, straight line between home arenas. #1 = most travel in the league.')) + '</p>';
         box.hidden = false;

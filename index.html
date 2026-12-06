@@ -433,6 +433,11 @@ async function addLive(){
    const f=FI[j.league+"|"+c.club]||{};
    add.push({season:se,nation:grp,country:x.country||(isCountry(grp)?grp:""),div:x.div,club:x.club,avg:c.average,games:c.home_games_counted,min:c.min,max:c.max,total:c.total,cap:x.cap,fill:x.fill!=null?x.fill:(x.cap?c.average/x.cap:null),arenas:x.arenas,league:j.league,league_name:c.club,
     expE:f.expected_europe??null,idxE:f.index_europe??null,expL:f.expected_league??null,idxL:f.index_league??null,profile:f.profile||"",est:{},live:true,upd:j.updated})}});
+ // ABA klubų nacionalinės lygos eilutės (pvz. U-BT Cluj Rumunijos lygoje): pagrindinė lieka ABA (indeksai, grafikai, profilis),
+ // nacionalinė – atskira eilutė kortelėje ir tos šalies lentelėje; „visų lygų“ sąrašuose klubas – vieną kartą
+ const isAba=r=>r.league==="ABA",sec=add.filter(r=>!isAba(r)&&add.some(x=>isAba(x)&&x.season===r.season&&same(x.club,r.club)));
+ D.nat2=sec.map(r=>({...r,expE:null,idxE:null,expL:null,idxL:null,profile:"",sec:true}));
+ if(sec.length){const S2=new Set(sec);for(let i=add.length-1;i>=0;i--)if(S2.has(add[i]))add.splice(i,1)}
  if(!add.length)return;
  // tam pačiam sezonui gyvi duomenys pakeičia lentelės eilutes (jei lentelėje jau būtų tų pačių klubų)
  const ls=new Set(add.map(r=>r.season));
@@ -619,8 +624,10 @@ const attBlock=(a,AR,ctx,nm)=>{
  const cmp=L=>L.filter(x=>x[0]!=null).map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("")||na,
   rng=(lo,hi)=>lo==null&&hi==null?na:`${n0(lo)} – ${n0(hi)}`,
   row=(l,sub,avg,cap,f,g,lo,hi,c)=>`<tr><td class="l"><b>${l}</b>${sub?`<small>${sub}</small>`:""}</td><td data-lb="Vid. lankomumas"><b>${avg}</b></td><td data-lb="Arenos talpa">${cap}</td><td data-lb="Užpildymas" class="fr">${frg(f)}</td><td data-lb="Namų rungtynės">${g}</td><td data-lb="Mažiausias – didžiausias" class="mm">${rng(lo,hi)}</td><td data-lb="Palyginimas" class="cmp">${c}</td></tr>`;
+ const N2=a.nation==="ABA"?(D.nat2||[]).filter(r=>r.season===a.season&&same(r.club,nm||a.club)):[];
  const rows=(a.eo?"":row(ln,a.div!=null?"Lyga: "+dvf(a.div):"",E(n0(a.avg),a.avg!=null&&a.est&&a.est.avg),a.cap!=null?E(n0(a.cap),a.est&&a.est.cap):na,a.fill,n0(a.games),a.min,a.max,
    cmp([[a.expL!=null?n0(a.expL):null,"tikėtinas – savo lyga"],[a.expE!=null?n0(a.expE):null,"tikėtinas – kitos Europos lygos"]])))
+  +N2.map(r=>row("Nacionalinė lyga",r.league,n0(r.avg),r.cap!=null?n0(r.cap):na,r.fill,n0(r.games),r.min,r.max,na)).join("")
   +es.map(r=>row("Europinis turnyras",EUCM[r.comp][0],n0(r.avg),n0(r.cap),r.fill,n0(r.games),r.min,r.max,cmp([[r.cavg!=null?n0(Math.round(r.cavg)):null,"turnyro vidurkis"]]))).join("");
  const ix=[];
  if(a.idxL!=null)ix.push(kp("Traukos indeksas – savo lyga"+itip("Lankomumas, palyginti su tikėtinu tokio pat dydžio miesto klubui savo lygoje. 1 – kaip tikėtasi, daugiau nei 1 – daugiau žiūrovų."),f2(a.idxL)));
@@ -1043,6 +1050,7 @@ function table0(key,all){
  const qt=wd(S.q),q=qt.length,nations=[...new Set([...all.filter(inE).map(r=>r.nation||r.country),EUN?"":S.nation])].filter(Boolean).sort((x,y)=>dn(x).localeCompare(dn(y),LANG==="en"?"en":"lt"));
  const hit=W=>qt.every(x=>W.some(w=>w.startsWith(x))),inN=r=>!NS||(r.nation||r.country)===NS;
  let rows=all.filter(inN).filter(inE);
+ if(key==="att"&&NS&&!EUN)rows=rows.concat((D.nat2||[]).filter(r=>r.season===S.aseason&&(r.nation||r.country)===NS));
  if(key==="att"&&EUN)rows=(D.eu||[]).filter(r=>r.season===S.aseason&&"EU:"+r.comp===S.nation).map(r=>({club:r.club,nation:NAT[r.nation]||r.nation,country:NAT[r.nation]||r.nation,season:r.season,avg:r.avg,fill:r.fill,min:r.min,max:r.max,cap:r.cap,games:r.games,cavg:r.cavg,idxC:r.cavg?r.avg/r.cavg:null,live:r.live,eu:r.comp}));
  if(key==="sal"){if(S.srole)rows=rows.filter(r=>S.srole==="Coach"?/coach|treneris/i.test(r.role)&&!/assist/i.test(r.role):S.srole==="Assistant"?/assist/i.test(r.role):new RegExp(S.srole,"i").test(r.role||""));
   if(S.sseason)rows=rows.filter(r=>r.season===S.sseason);
@@ -1212,7 +1220,7 @@ start();
 </script>
  <script src="redesign.js?v=20261206a" defer></script>
 <script src="brazys3d.js?v=20261205f" defer></script>
-<script src="arenamap.js?v=20261206a" defer></script>
+<script src="arenamap.js?v=20261207a" defer></script>
 </body>
 </html>
 </body>
