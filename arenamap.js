@@ -1011,9 +1011,9 @@
       function openCard(it) {
         var e = it.e, bud = it.bud, att = it.att;
         var attTxt = att ? Math.round(att.avg).toLocaleString('lt-LT') + (att.fill != null ? ' · ' + Math.round(att.fill * 100) + '%' : '') : '—';
-        // europinis turnyras: to paties sezono kaip lankomumas, kitaip – šio ar praėjusio sezono (daugiausiai rungtynių)
+        // europinis turnyras: to paties sezono kaip lankomumas, kitaip – naujausio turimo iki 23/24 (daugiausiai rungtynių)
         var pS = season.replace(/^(\d\d)\/(\d\d)$/, function (m, x, y) { var p = function (v) { return ('0' + ((+v + 99) % 100)).slice(-2); }; return p(x) + '/' + p(y); });
-        var eL = typeof euOf === 'function' ? euOf(it.name) : [], eS = [it.attS || season, season, pS].filter(function (s) { return eL.some(function (r) { return r.season === s; }); })[0];
+        var eL = typeof euOf === 'function' ? euOf(it.name) : [], eS = [it.attS || season, season, pS].concat(['24/25', '23/24'].filter(function (s) { return s < pS; })).filter(function (s) { return eL.some(function (r) { return r.season === s; }); })[0];
         var eu = eS ? eL.filter(function (r) { return r.season === eS; }).sort(function (x, y) { return (y.games || 0) - (x.games || 0); })[0] : null;
         var euTxt = eu ? Math.round(eu.avg).toLocaleString('lt-LT') + (eu.fill != null ? ' · ' + Math.round(eu.fill * 100) + '%' : '') : '';
         var capTxt = e.cap ? '<p class="cap">' + esc(T('Talpa', 'Capacity')) + ': ' + Math.round(e.cap).toLocaleString('lt-LT') + '</p>' : '';
