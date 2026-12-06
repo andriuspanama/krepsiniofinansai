@@ -279,7 +279,7 @@
     const LE="Latvijos–Estijos lyga";
     try{FL[LE]="LVEE";LT2EN[LE]="Latvian–Estonian League";NAT["Latvian–Estonian League"]=LE;PAIRS.unshift([new RegExp("(?<![\\p{L}])"+LE+"(?![\\p{L}])","gu"),"Latvian–Estonian League"])}catch(e){}
     let ch=0;
-    D.att.forEach(r=>{if(r.nation===LE){if(!r.country||r.country===LE)r.country=nationOfClub(r.club)||"Latvija";return}const lv=v=>v==="Latvija"||v==="Estija",real=lv(r.country)?r.country:lv(r.nation)?r.nation:null;if(real&&r.nation!==LE){r.country=real;r.nation=LE;ch++}});
+    D.att.forEach(r=>{if(r.nation===LE){if(!r.country||r.country===LE){const ci=typeof cInfo==="function"&&cInfo(r.club),cn=ci&&ci.nat?(NAT[ci.nat]||ci.nat):"";r.country=nationOfClub(r.club)||(FL[cn]?cn:"")||"Latvija"}return}const lv=v=>v==="Latvija"||v==="Estija",real=lv(r.country)?r.country:lv(r.nation)?r.nation:null;if(real&&r.nation!==LE){r.country=real;r.nation=LE;ch++}});
     if(ch&&S.tab==="att")render();
   }
   let SPD=null;const SPC=new Map(),SPN=new Map();
