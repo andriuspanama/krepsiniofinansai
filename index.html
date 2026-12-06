@@ -395,7 +395,7 @@ function attendance(rows,def){const dv=rows.some(r=>(r[2]||"").trim()==="Club")?
 // Klubų pavadinimai susiejami su lentelės pavadinimais per data/main_arenas.json („names“),
 // arenos talpa ir užpildymas – iš kiekvienos lygos capacity.json (svertinė šio sezono rungtynių arenų talpa).
 // Senesni sezonai – kaip ir anksčiau, iš Google Sheets lankomumo lapų.
-const LIVE_BASE=["https://andriuspanama.github.io/ACBattendance/","https://raw.githubusercontent.com/andriuspanama/ACBattendance/main/"];
+const LIVE_BASE=["https://raw.githubusercontent.com/andriuspanama/ACBattendance/claude/new-leagues/"];// TEMP test – revert before merge
 const LIVE_DIRS=["data","data/lkl","data/bbl","data/bsl","data/aba","data/ita","data/pol","data/gre","data/lvee","data/fin","data/nbl","data/isr"];
 // Atsarginiai pavadinimai (jei main_arenas.json dar neturi „names“)
 const LAL={"Recoletas Salud San Pablo Burgos":"CB San Pablo Burgos","Kosner Baskonia":"Saski Baskonia","Casademont Zaragoza":"Basket Zaragoza","Leyma Coruna":"Basquet Coruna","Monbus Obradoiro":"Obradoiro CAB","Ilerna Lleida":"Forca Lleida CE","Rio Breogan":"Club Baloncesto Breogan","Asisa Joventut":"Club Joventut Badalona","Fiatc Girona":"Basquet Girona","Barca":"FC Barcelona Basquet","Kidsandus Manresa":"Basquet Manresa","La Laguna Tenerife":"CB Canarias Tenerife","Morabanc Andorra":"BC Andorra","Ulm":"Ratiopharm Ulm","Basketball Braunschweig":"Lowen Braunschweig"};
