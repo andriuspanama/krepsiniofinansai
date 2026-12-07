@@ -415,7 +415,9 @@ function liveGroup(rows,league){const old=D.att.filter(r=>!r.live),cnt={};
  for(const x of rows){new Set(old.filter(r=>same(r.club,x.club)).map(r=>r.nation)).forEach(n=>{if(n)cnt[n]=(cnt[n]||0)+1})}
  const b=Object.entries(cnt).sort((a,c)=>c[1]-a[1])[0];if(b&&b[1]>=Math.max(2,rows.length*.4))return b[0];
  const cc={};let t=0;rows.forEach(x=>{if(x.country){cc[x.country]=(cc[x.country]||0)+1;t++}});
- const c=Object.entries(cc).sort((a,d)=>d[1]-a[1])[0];return c&&c[1]/t>=.75?c[0]:league}
+ const c=Object.entries(cc).sort((a,d)=>d[1]-a[1])[0];return c&&c[1]/t>=.75?c[0]:(LGN[league]||league)}
+// naujos nacionalinės lygos, kurių klubų dar nėra biudžetų lape – šalis pagal lygą
+const LGN={"Czech NBL":"Čekija","LPB":"Portugalija","Basketligan":"Švedija","Basketligaen":"Danija","LNBM":"Rumunija","Premijer liga":"Kroatija","SBL":"Slovakija","KLS":"Serbija","B.Premier":"Japonija"};
 async function addLive(){
  const [man,ma,fi]=await Promise.all([getJ("data/leagues.json"),getJ("data/main_arenas.json"),getJ("data/fan_index.json")]),NM=(ma&&ma.names)||{};
  // sirgalių traukos indeksai ir profiliai (ACBattendance fan_index.py; preliminarūs, kinta po kiekvieno turo)
