@@ -1028,7 +1028,7 @@
           '<div class="am-body"><div class="am-head">' + (it.logo ? '<img src="' + esc(it.logo) + '" alt="">' : '') +
           '<div><h3>' + esc(it.name) + '</h3><p>' + esc(e.arena) + ' · ' + esc(cityLabel(e.city)) + '</p>' + capTxt + '</div></div>' +
           '<div class="am-kpis"' + (eu && att ? ' style="grid-template-columns:repeat(3,minmax(0,1fr))"' : '') + '><div><small>' + esc(T('Biudžetas', 'Budget')) + ' ' + (it.budV ? it.budS : season) + '</small><b>' + (it.budV ? fmtM(it.budV.total) : '—') + '</b></div>' +
-          (att || !eu ? '<div><small>' + esc(eu ? T('Nacionalinė lyga', 'National league') : T('Vid. lankomumas', 'Avg. attendance')) + ' ' + (att ? it.attS || season : season) + '</small><b>' + attTxt + '</b></div>' : '') +
+          (att || !eu ? '<div><small>' + esc(eu ? (att && att.league === 'ABA' ? T('ABA lyga', 'ABA League') : T('Nacionalinė lyga', 'National league')) : T('Vid. lankomumas', 'Avg. attendance')) + ' ' + (att ? it.attS || season : season) + '</small><b>' + attTxt + '</b></div>' : '') +
           (eu ? '<div><small>' + esc(T('Europinis turnyras', 'European competition')) + ' ' + eS + '</small><b>' + euTxt + '</b></div>' : '') + '</div>' +
           '<div class="am-trv" hidden></div>' +
           '<div class="am-act">' +
