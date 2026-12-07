@@ -1049,13 +1049,16 @@
         'Australija|1': ['NBL', 10, 33], 'Suomija|1': ['Korisliiga', 12, 0], 'Prancūzija|1': ['Betclic Elite', 16, 0],
         'Prancūzija|2': ['Elite 2', 20, 0], 'Vengrija|1': ['NB I/A', 14, 0], 'ABA': ['ABA', 20, 0], 'LEBL': ['LEBL', 15, 0],
         'Čekija|1': ['Czech NBL', 12, 0], 'Portugalija|1': ['LPB', 12, 0], 'Švedija|1': ['Basketligan', 11, 34],
-        'Danija|1': ['Basketligaen', 12, 0], 'Rumunija|1': ['LNBM', 15, 0]
+        'Danija|1': ['Basketligaen', 12, 0], 'Rumunija|1': ['LNBM', 15, 0],
+        'Kroatija|1': ['Premijer liga', 12, 0], 'Slovakija|1': ['SBL', 11, 0], 'Serbija|1': ['KLS', 16, 0],
+        'Japonija|1': ['B.Premier', 26, 60]
       };
       // lankomumo lapo lygų pavadinimai -> tie patys raktai (lankomumas renkamas pilnai, todėl jis papildo biudžetų lapą)
       var ATTLG = { 'ACB': 'Ispanija|1', 'LKL': 'Lietuva|1', 'BBL': 'Vokietija|1', 'LBA': 'Italija|1', 'BSL': 'Turkija|1', 'GBL': 'Graikija|1',
         'Winner League': 'Izraelis|1', 'PLK': 'Lenkija|1', 'NBL': 'Australija|1', 'Korisliiga': 'Suomija|1', 'Betclic Elite': 'Prancūzija|1',
         'NB I/A': 'Vengrija|1', 'ABA': 'ABA', 'LEBL': 'LEBL',
-        'Czech NBL': 'Čekija|1', 'LPB': 'Portugalija|1', 'Basketligan': 'Švedija|1', 'Basketligaen': 'Danija|1', 'LNBM': 'Rumunija|1' };
+        'Czech NBL': 'Čekija|1', 'LPB': 'Portugalija|1', 'Basketligan': 'Švedija|1', 'Basketligaen': 'Danija|1', 'LNBM': 'Rumunija|1',
+        'Premijer liga': 'Kroatija|1', 'SBL': 'Slovakija|1', 'KLS': 'Serbija|1', 'B.Premier': 'Japonija|1' };
       var TRV = null;
       function travelIndex() {
         if (TRV) return TRV;
