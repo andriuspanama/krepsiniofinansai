@@ -1049,8 +1049,8 @@
         'Australija|1': ['NBL', 10, 33], 'Suomija|1': ['Korisliiga', 12, 0], 'Prancūzija|1': ['Betclic Elite', 16, 0],
         'Prancūzija|2': ['Elite 2', 20, 0], 'Vengrija|1': ['NB I/A', 14, 0], 'ABA': ['ABA', 20, 0], 'LEBL': ['LEBL', 15, 0],
         'Čekija|1': ['Czech NBL', 12, 0], 'Portugalija|1': ['LPB', 12, 0], 'Švedija|1': ['Basketligan', 11, 34],
-        'Danija|1': ['Basketligaen', 12, 0], 'Rumunija|1': ['LNBM', 15, 0],
-        'Kroatija|1': ['Premijer liga', 12, 0], 'Slovakija|1': ['SBL', 11, 0], 'Serbija|1': ['KLS', 16, 0],
+        'Danija|1': ['Basketligaen', 12, 0], 'Rumunija|1': ['LNBM', 14, 0],
+        'Kroatija|1': ['Premijer liga', 12, 0], 'Slovakija|1': ['SBL', 11, 30], 'Serbija|1': ['KLS', 16, 0],
         'Japonija|1': ['B.Premier', 26, 60]
       };
       // lankomumo lapo lygų pavadinimai -> tie patys raktai (lankomumas renkamas pilnai, todėl jis papildo biudžetų lapą)
