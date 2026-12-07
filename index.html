@@ -437,6 +437,8 @@ async function addLive(){
     expE:f.expected_europe??null,idxE:f.index_europe??null,expL:f.expected_league??null,idxL:f.index_league??null,profile:f.profile||"",est:{},live:true,upd:j.updated})}});
  // ABA klubų nacionalinės lygos eilutės (pvz. U-BT Cluj Rumunijos lygoje): pagrindinė lieka ABA (indeksai, grafikai, profilis),
  // nacionalinė – atskira eilutė kortelėje ir tos šalies lentelėje; „visų lygų“ sąrašuose klubas – vieną kartą
+ // lygų sudėtis kelionėms (žemėlapis): visi šio sezono lygos klubai iš main_arenas.json „names“ – ir tie, kurių lankomumas dar nepaskelbtas
+ D.lgm={};Object.entries(NM).forEach(([lg,m])=>{D.lgm[lg]=[...new Set(Object.values(m||{}))]});
  const isAba=r=>r.league==="ABA",sec=add.filter(r=>!isAba(r)&&add.some(x=>isAba(x)&&x.season===r.season&&same(x.club,r.club)));
  D.nat2=sec.map(r=>({...r,expE:null,idxE:null,expL:null,idxL:null,profile:"",sec:true}));
  if(sec.length){const S2=new Set(sec);for(let i=add.length-1;i>=0;i--)if(S2.has(add[i]))add.splice(i,1)}
@@ -1231,7 +1233,7 @@ start();
 </script>
  <script src="redesign.js?v=20261206a" defer></script>
 <script src="brazys3d.js?v=20261205f" defer></script>
-<script src="arenamap.js?v=20261207d" defer></script>
+<script src="arenamap.js?v=20261207e" defer></script>
 </body>
 </html>
 </body>

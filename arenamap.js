@@ -1071,6 +1071,8 @@
         (D.att || []).forEach(function (r) { if (r.season === season && r.club && ATTLG[r.league]) addM(ATTLG[r.league], r.club); });
         // ABA klubai, žaidžiantys ir nacionalinėje lygoje (pvz. U-BT Cluj – LNBM), – ir tos lygos sudėtyje
         (D.nat2 || []).forEach(function (r) { if (r.season === season && r.club && ATTLG[r.league]) addM(ATTLG[r.league], r.club); });
+        // ir klubai, kurių lankomumas dar nepaskelbtas (pvz. Team FOG Næstved) – iš ACBattendance lygų sudėties
+        if (season === (window.CUR_SEASON || season)) Object.keys(D.lgm || {}).forEach(function (lg) { if (ATTLG[lg]) D.lgm[lg].forEach(function (n) { var b = (D.bud || []).filter(function (r) { return r.season === season && same(r.club, n); })[0]; addM(ATTLG[lg], b ? b.club : n); }); });
         var onMap = function (n) {
           var k = N(n);
           return items.filter(function (i) { return N(i.name) === k; })[0] || items.filter(function (i) { return same(i.name, n) || (i.bud && same(i.bud.club, n)); })[0];
