@@ -431,8 +431,9 @@ async function addLive(){
  res.forEach(([j,cj])=>{if(!j||!Array.isArray(j.clubs)||!j.clubs.length)return;
   const se=String(j.season).replace(/^20(\d\d)-(\d\d)$/,"$1/$2"),names=NM[j.league]||{},caps={};
   ((cj&&cj.clubs)||[]).forEach(c=>{caps[c.club]=c});
+  // lyga (I, II…): visos ACBattendance lygos – aukščiausios šalies lygos, todėl I, nebent to paties sezono biudžetų eilutė sako kitaip
   const rows=j.clubs.filter(c=>c.club&&c.average!=null).map(c=>{const nm=names[c.club]||LAL[c.club]||c.club,ref=liveRef(nm),cp=caps[c.club]||{};
-   return{c,club:ref?ref.club:nm,country:ref?(isCountry(ref.nation)?ref.nation:ref.country||""):"",div:ref&&ref.div!=null?ref.div:null,cap:cp.weighted_capacity||null,fill:cp.filling_rate!=null?cp.filling_rate:null,arenas:cp.arenas||null}});
+   return{c,club:ref?ref.club:nm,country:ref?(isCountry(ref.nation)?ref.nation:ref.country||""):"",div:ref&&ref.div!=null&&ref.season===se?ref.div:1,cap:cp.weighted_capacity||null,fill:cp.filling_rate!=null?cp.filling_rate:null,arenas:cp.arenas||null}});
   const grp=liveGroup(rows,j.league);
   for(const x of rows){const c=x.c;
    const f=FI[j.league+"|"+c.club]||{};
