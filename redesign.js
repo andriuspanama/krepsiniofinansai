@@ -1027,13 +1027,13 @@
     const of=T("iš","of");
     if(CTX.k==="c"){
       if(!sm)return html;const se=sm[1],mt=x=>(!CTX.nation||x.nation===CTX.nation||x.country===CTX.nation)&&same(x.club,CTX.name),me=D.bud.find(x=>x.season===se&&x.total>0&&mt(x));if(!me)return html;
-      const BNXT=["Belgija","Nyderlandai"],bx=BNXT.includes(me.nation)&&(me.div==null||me.div===1),   // Belgija ir Nyderlandai žaidžia vienoje BNXT lygoje
-        S0=D.bud.filter(x=>x.season===se&&x.total>0),L=S0.filter(x=>(bx?BNXT.includes(x.nation):x.nation===me.nation)&&(me.div==null||x.div==null||x.div===me.div)),
+      // BNXT (Belgija + Nyderlandai, nuo 21/22) – kaip Latvijos–Estijos lyga: „Savo lygoje“ – savo šalies klubai, atskira kortelė – visa BNXT lyga; iki 21/22 – tik savo šalies lyga
+      const S0=D.bud.filter(x=>x.season===se&&x.total>0),L=S0.filter(x=>x.nation===me.nation&&(me.div==null||x.div==null||x.div===me.div)),
         cp=s=>(s||"").split(/\s[-–]\s/)[0].trim().toLowerCase(),comp=(me.eu||"").split(/\s[-–]\s/)[0].trim(),Pp=comp?S0.filter(x=>cp(x.eu)===comp.toLowerCase()):[],
         a=pr(L,me.total,"total",3),b=pr(Pp,me.total,"total",4),c=pr(S0,me.total,"total",20),cs=[];
-      if(a)cs.push(pcard(T("Savo lygoje","In the league"),place(a.rank),`${of} ${a.n} · ${a.x.toFixed(1)}× ${T("lygos mediana","league median")} (${mF(a.md)})`,"vs "+(bx?"BNXT":esc(me.nation)),"g"));
-      const rg=typeof rlg==="function"?rlg(me):"",rd=rg?pr(S0.filter(x=>rlg(x)===rg),me.total,"total",4):null;
-      if(rd)cs.push(pcard(rg==="ABA"?T("ABA lygoje","In ABA League"):T("Latvijos–Estijos lygoje","In Latvian–Estonian League"),place(rd.rank),`${of} ${rd.n} · ${rd.x.toFixed(1)}× ${T("mediana","median")} (${mF(rd.md)})`,"vs "+(rg==="ABA"?T("ABA lyga","ABA League"):T("Latvijos–Estijos lyga","Latvian–Estonian League")),"a"));
+      if(a)cs.push(pcard(T("Savo lygoje","In the league"),place(a.rank),`${of} ${a.n} · ${a.x.toFixed(1)}× ${T("lygos mediana","league median")} (${mF(a.md)})`,"vs "+esc(me.nation),"g"));
+      const rg=typeof rlg==="function"?rlg(me):"",rd=rg?pr(S0.filter(x=>rlg(x)===rg),me.total,"total",rg==="BNXT"?3:4):null;
+      if(rd)cs.push(pcard(rg==="ABA"?T("ABA lygoje","In ABA League"):rg==="BNXT"?T("BNXT lygoje","In BNXT League"):T("Latvijos–Estijos lygoje","In Latvian–Estonian League"),place(rd.rank),`${of} ${rd.n} · ${rd.x.toFixed(1)}× ${T("mediana","median")} (${mF(rd.md)})`,"vs "+(rg==="ABA"?T("ABA lyga","ABA League"):rg==="BNXT"?"BNXT":T("Latvijos–Estijos lyga","Latvian–Estonian League")),"a"));
       if(b)cs.push(pcard(T("Tarp panašių","Among peers"),place(b.rank),`${of} ${b.n} · ${b.x.toFixed(2)}× ${T("mediana","median")} (${mF(b.md)})`,"vs "+esc(comp),"v"));
       if(c)cs.push(pcard(T("Tarp visų klubų","Among all clubs"),Math.round(c.below*100)+"%",`${T("klubų išleidžia mažiau nei","of clubs spend less than")} ${esc(me.club)}`,`vs ${c.n} ${T("klubų","clubs")}`,"b"));
       sec=posSec(`${T("Biudžeto pozicija","Budget position")} ${se}`,"",cs);
