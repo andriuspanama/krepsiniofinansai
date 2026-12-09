@@ -373,7 +373,8 @@
 
   const T=(lt,en)=>(typeof LANG!=="undefined"&&LANG==="en")?en:lt;
   function mbData(se){
-    const g={};budgetRows(se).filter(r=>r.total!=null&&r.place!=null).forEach(r=>{const k=(typeof rlg==="function"&&rlg(r))||(r.nation+"|"+(r.div==null?"":r.div));(g[k]=g[k]||[]).push(r)});
+    const g={},ad=(k,r)=>(g[k]=g[k]||[]).push(r);// ABA klubas: ABA grupėje – su ABA vieta; savo šalies grupėje – su vieta šalies lygoje (stulpelis „Final place in the national league“)
+    budgetRows(se).filter(r=>r.total!=null).forEach(r=>{const rg=typeof rlg==="function"?rlg(r):"",nk=r.nation+"|"+(r.div==null?"":r.div);if(r.place!=null)ad(rg||nk,r);if(rg==="ABA"&&r.np!=null)ad(nk,{...r,place:r.np,lg:""})});
     const out=[];
     Object.values(g).forEach(a=>{const n=a.length;if(n<6)return;
       const bs=[...a].sort((x,y)=>y.total-x.total),ps=[...a].sort((x,y)=>x.place-y.place);
