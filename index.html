@@ -579,6 +579,12 @@ function setClubs(rows){CLUBS=[];CLI=new Map();const hi=rows.findIndex(r=>(r[0]|
  CLUBS.forEach(c=>c.df.forEach(t=>{const o=CLI.get(norm(t)),A=nm(c),B=o?nm(o):[tj(t)].filter(Boolean);A.forEach(x=>B.forEach(y=>{if(x!==y){NOTSAME.add(x+"~"+y);NOTSAME.add(y+"~"+x)}}))}))}   // logotipas ir pagal kitą to paties klubo pavadinimą
 // lapo „Clubs“ stulpeliai „Founded“ / „Dissolved“: duomenų eilutės iš sezonų, kai klubas dar (ar jau) neegzistavo – greičiausiai kitas to paties pavadinimo klubas.
 // Patikra: konsolėje clubCheck()
+// Pervadintas klubas: kai lankomumo, europinio lankomumo ar algų eilutėje likęs senas pavadinimas, o lapas „Clubs“ sako, kad tai tas pats klubas,
+// eilutei suteikiamas biudžetų lentelės pavadinimas (to paties sezono, jei yra, kitaip naujausias) – kad klubas nesiskaidytų į du
+function canonNames(){const B=new Map(),BS=new Map(),used=new Set(D.bud.map(r=>r.club));
+ [...D.bud].sort((x,y)=>sCmp(x.season,y.season)).forEach(r=>{const c=cInfo(r.club);if(!c)return;B.set(c,r.club);BS.set(c.n+"|"+r.season,r.club)});
+ const fix=(r,k)=>{const n=r[k];if(!n||used.has(n))return;const c=cInfo(n);if(!c)return;const t=BS.get(c.n+"|"+r.season)||B.get(c);if(t&&t!==n)r[k]=t};
+ (D.eu||[]).forEach(r=>fix(r,"club"));D.att.forEach(r=>fix(r,"club"));D.sal.forEach(r=>fix(r,"team"))}
 function clubCheck(){const o=[],t=(n,s,k)=>{const c=cInfo(n),y=sY(s);if(!c||y<0)return;if((c.fd&&y+1<+c.fd)||(c.dz&&y>+c.dz))o.push(`${k}: ${n} ${s} (įkurtas ${c.fd||"?"}, išnyko ${c.dz||"–"})`)};
  D.bud.forEach(r=>t(r.club,r.season,"Biudžetai"));D.sal.forEach(r=>t(r.team,r.season,"Algos"));D.att.forEach(r=>t(r.club,r.season,"Lankomumas"));
  const u=[...new Set(o)];if(u.length)console.warn("Clubs – sezonai už klubo gyvavimo metų ribų:\n"+u.join("\n"));return u}
@@ -1226,6 +1232,7 @@ async function start(){
   const euP=loadEU(euS,CUR).catch(e=>{console.warn("EU:",e);D.eu=[]});await addLive();await euP;if(!D.att.some(r=>r.season===S.aseason))S.aseason=D.att.map(r=>r.season).sort(sCmp).pop()||S.aseason;
   try{LOGOS=Object.fromEntries(Object.entries(await lgP).map(([k,v])=>[norm(k),v]))}catch(e){}
   try{setClubs(await clP);clubCheck()}catch(e){console.warn("Clubs:",e)}
+  try{canonNames()}catch(e){console.warn("Names:",e)}
   for(const a of D.att)if(a.nation==="Latvijos–Estijos lyga"&&!nationOfClub(a.club)){const c=cInfo(a.club),n=c&&c.nat?(NAT[c.nat]||c.nat):"";if(FL[n])a.country=n}   // be biudžeto eilutės – šalis iš lapo „Clubs“ (kitaip spėjama Latvija)
   for(const k in TLC)delete TLC[k];   // „Atnaujinti“: komandų logotipai iš naujo pagal naują logos.json
   try{PHOTOS=Object.fromEntries(Object.entries(await phP).filter(([k,v])=>v).map(([k,v])=>[norm(k),v]))}catch(e){}
