@@ -307,11 +307,13 @@ async function newest(res, title) {
   }
 }
 
+const NOTCLUB = /[-_ ]stemma|coat.of.arms|FIP|federa|givova|nike|adidas|macron|spalding|erre.?a|joma/i;   // miesto herbas, federacijos ar rėmėjo logotipas
 const isLogoFile = f => /logo|crest|emblem|badge|grb|escudo|wappen|herb|stemma|лого|logotip|címer|σήμα|амблем/i.test(f || "") && !/flag|map|arena|hall|stadium|team photo/i.test(f || "");
-async function logoOf(title, W = WEN) {                                // logotipas iš straipsnio (įskaitant ne laisvos licencijos)
+async function logoOf(title, W = WEN, mainOnly = false) {   // mainOnly: tik straipsnio pagrindinis paveikslėlis (kitų kalbų Wikipedia – kitaip pasitaiko miesto herbas ar federacijos logotipas)                                // logotipas iš straipsnio (įskaitant ne laisvos licencijos)
   const r = await get(W + "prop=pageimages|description&pilicense=any&piprop=thumbnail|name&pithumbsize=200&titles=" + encodeURIComponent(title));
   const p = Object.values(((r && r.query) || {}).pages || {})[0];
-  if (p && !p.missing && p.thumbnail && isLogoFile(p.pageimage)) return { url: p.thumbnail.source, desc: p.description || "", title: p.title };
+  if (p && !p.missing && p.thumbnail && isLogoFile(p.pageimage) && !(mainOnly && NOTCLUB.test(p.pageimage))) return { url: p.thumbnail.source, desc: p.description || "", title: p.title };
+  if (mainOnly) return null;
   // jei pagrindinė nuotrauka ne logotipas – ieškoma tarp straipsnio paveikslėlių
   const r2 = await get(W + "prop=images&imlimit=80&titles=" + encodeURIComponent(title));
   const p2 = Object.values(((r2 && r2.query) || {}).pages || {})[0];
@@ -338,7 +340,7 @@ async function clubLogoIn(club, nation, lang, word) {
   for (const t of hits) {
     const words = fold(lat(t)).replace(/(bc|kk|bk|ks|sk|cb|okk|basket|basketball|club|basquet|baloncesto|pallacanestro)/g, "");
     if (!words || !key || !(words.includes(key.slice(0, 5)) || key.includes(words.slice(0, 5)))) continue;   // pavadinimas turi sutapti
-    const lg = await logoOf(t, W);
+    const lg = await logoOf(t, W, true);
     if (lg && BBALL.test(lg.desc + " " + t)) return lg.url;
     await sleep(200);
   }
