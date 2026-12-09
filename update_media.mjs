@@ -369,10 +369,18 @@ async function main() {
   const cur = await sheet("Budgets current season");
   const cs = (cur.slice(0, 5).flat().map(c => /^Season\s+(\d\d)\s*\/\s*(\d\d)$/i.exec(String(c || "").trim())).find(Boolean) || [0, "26", "27"]);
   const prev = String((+cs[1] + 99) % 100).padStart(2, "0") + "/" + cs[1];
-  const bud = [...clubsFromBudgets(cur), ...clubsFromBudgets(await sheet("Historical Budgets"), prev)];
+  // pirmiausia einamasis ir praėjęs sezonas, po jų – visi senesni (klubai, kurie yra tik senesnių sezonų lentelėse, irgi gauna logotipą)
+  const hist = await sheet("Historical Budgets");
+  const bud = [...clubsFromBudgets(cur), ...clubsFromBudgets(hist, prev), ...clubsFromBudgets(hist)];
+  // lapas „Clubs“: jei logotipas jau yra kitu to paties klubo pavadinimu („Also known as“), svetainė jį randa – neieškoma
+  const alias = new Map();
+  { const cr = await sheet("Clubs"), hi = cr.findIndex(r => r.some(x => /^club$/i.test((x || "").trim())));
+    if (hi >= 0) { const H = cr[hi].map(x => (x || "").trim().toLowerCase()), ci = H.indexOf("club"), ai = H.findIndex(x => /also known/.test(x));
+      for (const r of cr.slice(hi + 1)) { const ns = [r[ci], ...String(r[ai] || "").split(";")].map(x => (x || "").trim()).filter(Boolean).map(norm);
+        for (const n of ns) alias.set(n, ns); } } }
   const seen = new Set();
   for (const { club, nation } of bud) {
-    const k = norm(club); if (have.has(k) || seen.has(k) || recent("c:" + k)) continue; seen.add(k);
+    const k = norm(club); if (have.has(k) || seen.has(k) || recent("c:" + k) || (alias.get(k) || []).some(n => have.has(n))) continue; seen.add(k);
     const u = await findClubLogo(club, nation);
     if (u) { logos[club] = u; have.add(k); addedL++; } else state.tried["c:" + k] = now;
   }
