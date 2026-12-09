@@ -241,7 +241,7 @@ export async function findBebasket(names, budget = MAX_BEBASKET) {
 }
 
 // ---------- Wikipedia ----------
-const W = "https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&";
+const WAPI = l => `https://${l}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&`, W = WAPI("en"), WEN = W;
 const BADF = /\b(vs\.?|versus|dunk|action|game|match|playoff|final|shoot|shot|layup|defen|against|jump)\b|\.svg$/i;
 const isPortrait = p => p && !p.missing && /basketball/i.test(p.description || "") && p.thumbnail &&
   p.thumbnail.height >= p.thumbnail.width * 0.8 && !BADF.test(p.pageimage || "");
@@ -307,8 +307,8 @@ async function newest(res, title) {
   }
 }
 
-const isLogoFile = f => /logo|crest|emblem|badge|grb|escudo|wappen|herb/i.test(f || "") && !/flag|map|arena|hall|stadium|team photo/i.test(f || "");
-async function logoOf(title) {                                // logotipas iš straipsnio (įskaitant ne laisvos licencijos)
+const isLogoFile = f => /logo|crest|emblem|badge|grb|escudo|wappen|herb|stemma|лого|logotip|címer|σήμα|амблем/i.test(f || "") && !/flag|map|arena|hall|stadium|team photo/i.test(f || "");
+async function logoOf(title, W = WEN) {                                // logotipas iš straipsnio (įskaitant ne laisvos licencijos)
   const r = await get(W + "prop=pageimages|description&pilicense=any&piprop=thumbnail|name&pithumbsize=200&titles=" + encodeURIComponent(title));
   const p = Object.values(((r && r.query) || {}).pages || {})[0];
   if (p && !p.missing && p.thumbnail && isLogoFile(p.pageimage)) return { url: p.thumbnail.source, desc: p.description || "", title: p.title };
@@ -321,6 +321,29 @@ async function logoOf(title) {                                // logotipas iš s
   const ii = (Object.values(((r3 && r3.query) || {}).pages || {})[0] || {}).imageinfo;
   return ii && ii[0] ? { url: ii[0].thumburl || ii[0].url, desc: (p && p.description) || "", title } : null;
 }
+// šalies kalbos Wikipedia (kai anglų straipsnio ar logotipo nėra – dažna žemesnių lygų klubams)
+const LOCAL = { Italy: ["it", "pallacanestro"], Serbia: ["sr", "кошарка"], Montenegro: ["sr", "кошарка"], "Bosnia and Herzegovina": ["bs", "košarka"],
+  Croatia: ["hr", "košarka"], Slovenia: ["sl", "košarka"], "North Macedonia": ["mk", "кошарка"], "Czech Republic": ["cs", "basketbal"], Slovakia: ["sk", "basketbal"],
+  Poland: ["pl", "koszykówka"], Greece: ["el", "καλαθοσφαίριση"], Turkey: ["tr", "basketbol"], Israel: ["he", "כדורסל"], Germany: ["de", "Basketball"],
+  Hungary: ["hu", "kosárlabda"], Bulgaria: ["bg", "баскетбол"], Romania: ["ro", "baschet"], Spain: ["es", "baloncesto"], France: ["fr", "basket-ball"],
+  Lithuania: ["lt", "krepšinis"], Latvia: ["lv", "basketbols"], Estonia: ["et", "korvpall"], Finland: ["fi", "koripallo"], Ukraine: ["uk", "баскетбол"] };
+const BBALL = /basket|club|team|klub|košar|кошар|pallacan|koszyk|καλαθ|μπάσκετ|basketbol|כדורסל|kosárl|баскет|baschet|balonc|krepš|korvp|koripal/i;
+const CYR = {а:"a",б:"b",в:"v",г:"g",д:"d",ђ:"dj",е:"e",ж:"z",з:"z",и:"i",ј:"j",к:"k",л:"l",љ:"lj",м:"m",н:"n",њ:"nj",о:"o",п:"p",р:"r",с:"s",т:"t",ћ:"c",у:"u",ф:"f",х:"h",ц:"c",ч:"c",џ:"dz",ш:"s",ѓ:"g",ќ:"k",ѕ:"dz",й:"j",ы:"y",э:"e",ю:"ju",я:"ja",ь:"",ъ:"",щ:"st",і:"i",ї:"ji",є:"je"};
+const lat = s => String(s || "").toLowerCase().replace(/[\u0400-\u04ff]/g, c => CYR[c] ?? "");
+async function clubLogoIn(club, nation, lang, word) {
+  const W = WAPI(lang);
+  const r = await get(W + "list=search&srlimit=4&srsearch=" + encodeURIComponent(`${club} ${word}`));
+  const hits = (((r && r.query) || {}).search || []).map(x => x.title);
+  const key = fold(club).replace(/(bc|kk|bk|ks|sk|cb|okk|basket|basketball|club|basquet|baloncesto|pallacanestro)/g, "");
+  for (const t of hits) {
+    const words = fold(lat(t)).replace(/(bc|kk|bk|ks|sk|cb|okk|basket|basketball|club|basquet|baloncesto|pallacanestro)/g, "");
+    if (!words || !key || !(words.includes(key.slice(0, 5)) || key.includes(words.slice(0, 5)))) continue;   // pavadinimas turi sutapti
+    const lg = await logoOf(t, W);
+    if (lg && BBALL.test(lg.desc + " " + t)) return lg.url;
+    await sleep(200);
+  }
+  return null;
+}
 export async function findClubLogo(club, nation) {
   const r = await get(W + "list=search&srlimit=4&srsearch=" + encodeURIComponent(`${club} basketball club ${nation || ""}`));
   const hits = (((r && r.query) || {}).search || []).map(x => x.title);
@@ -332,7 +355,8 @@ export async function findClubLogo(club, nation) {
     if (lg && /basketball|club|team/i.test(lg.desc + " " + t)) return lg.url;
     await sleep(200);
   }
-  return null;
+  const loc = LOCAL[nation];
+  return loc ? clubLogoIn(club, nation, loc[0], loc[1]) : null;
 }
 // nacionalinių lygų ir turnyrų straipsniai (raktas logos.json: „league: Spain“, „league: Euroleague“, „league: ABA“, „league: LEBL“)
 export const LEAGUE_PAGES = {
