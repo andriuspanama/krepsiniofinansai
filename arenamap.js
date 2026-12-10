@@ -1053,7 +1053,7 @@
         'Kroatija|1': ['Premijer liga', 12, 0], 'Slovakija|1': ['SBL', 11, 30], 'Serbija|1': ['KLS', 16, 0],
         'Japonija|1': ['B.Premier', 26, 60],
         'Rusija|1': ['VTB', 11, 0], 'Slovėnija|1': ['Liga OTP banka', 10, 0], 'Norvegija|1': ['BLNO', 10, 27],
-        'Islandija|1': ['Bonus deild', 12, 0]
+        'Islandija|1': ['Bonus deild', 12, 0], 'Austrija|1': ['Superliga', 11, 0]
       };
       // lankomumo lapo lygų pavadinimai -> tie patys raktai (lankomumas renkamas pilnai, todėl jis papildo biudžetų lapą)
       var ATTLG = { 'ACB': 'Ispanija|1', 'LKL': 'Lietuva|1', 'BBL': 'Vokietija|1', 'LBA': 'Italija|1', 'BSL': 'Turkija|1', 'GBL': 'Graikija|1',
@@ -1061,7 +1061,7 @@
         'NB I/A': 'Vengrija|1', 'ABA': 'ABA', 'LEBL': 'LEBL',
         'Czech NBL': 'Čekija|1', 'LPB': 'Portugalija|1', 'Basketligan': 'Švedija|1', 'Basketligaen': 'Danija|1', 'LNBM': 'Rumunija|1',
         'Premijer liga': 'Kroatija|1', 'SBL': 'Slovakija|1', 'KLS': 'Serbija|1', 'B.Premier': 'Japonija|1',
-        'VTB': 'Rusija|1', 'Liga OTP banka': 'Slovėnija|1', 'BLNO': 'Norvegija|1', 'Bonus deild': 'Islandija|1' };
+        'VTB': 'Rusija|1', 'Liga OTP banka': 'Slovėnija|1', 'BLNO': 'Norvegija|1', 'Bonus deild': 'Islandija|1', 'Superliga': 'Austrija|1' };
       var TRV = null;
       function travelIndex() {
         if (TRV) return TRV;
