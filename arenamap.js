@@ -395,7 +395,8 @@
       .then(function (r) {
         if (r && r.photo) return r;
         return J(W + 'generator=search&gsrsearch=' + encodeURIComponent(e.arena + ' ' + e.city) + '&gsrlimit=5&prop=pageimages|coordinates|pageprops&ppprop=wikibase_item&piprop=thumbnail&pithumbsize=900&colimit=5').then(function (j) {
-          var g = best(pagesOf(j).filter(function (p) { return hits(p.title); }), 0);
+          // žinant arenos koordinates – tik puslapiai iki 1 km (be koordinačių – atmetami), kad nebūtų kito pastato nuotraukos
+          var g = best(pagesOf(j).filter(function (p) { return hits(p.title) && (!ok || (p.d != null && p.d <= 1)); }), 0);
           if (!g) return r || null;
           return { photo: g.thumbnail.source, coords: !ok && g.co ? g.co : null, cr: 'Wikipedia', qid: g.qid || (r && r.qid) };
         });
@@ -410,6 +411,14 @@
   // Netinkama keičiama kitu arenos Commons kategorijos failu su dangumi; neradus – vaizdo „iš šono“ nėra (lieka „iš vidaus“ ir „iš viršaus“).
   // Lapo „Arenas“ stulpelis „Side photo“ (nuoroda) visada laimi.
   var SIDE_BAD = /interior|innen|inside|\bvs\.?\b| v\.? |match|\bgames?\b|championship|eurobasket|euroleague|eurocup|world cup|supporters|\bfans\b|concert|scoreboard|press conference|retired numbers| at the \d{4}|\bfinal\b|tournament|media day|ceremony|figure skating|crowd|spectator|\bcourt\b|\bbowl\b|tribun|\bplan\b|\bmap\b|logo|construction|baustelle|ticket/i;
+  // papildomai „iš šono“ netinka: vaizdas iš viršaus, ženklai, stotys, mokyklos; stadionas ar ledo arena – tik jei pati arena tokia
+  var SIDE_BAD2 = /aerial|luftbild|from above|top view|satellite|drone|vista a[eé]rea|\bsigns?\b|signage|station|bahnhof|\bmetro\b|subway|school|vocational|learning cent|education cent|švietimo|mokykla|construction of/i;
+  var SIDE_ICE = /ice arena|ice rink|eishalle|eisstadion|patinoire|jäähalli|lodowisko|skating rink/i;
+  var NONE = /^(none|-|no|nėra)$/i;   // lape „none“ – sąmoningai be nuotraukos (automatinė paieška nevykdoma)
+  function sideBad(e, t) {
+    var nm = e.arena + ' ' + (e.aka || '');
+    return SIDE_BAD.test(t) || SIDE_BAD2.test(t) || (PH_STAD.test(t) && !PH_STAD.test(nm)) || (SIDE_ICE.test(t) && !/\bice\b|hockey|eis|led|ledo/i.test(nm));
+  }
   var SIDE_EXT = /exterior|außen|aussen|extérieur|facade|façade|fassade|fasad|buildings in|outside|entrance|eingang/i;
   var CQ = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=categories|imageinfo&clshow=!hidden&cllimit=max&iiprop=url&iiurlwidth=120&';
   var catsTxt = function (p) { return (p.categories || []).map(function (c) { return c.title; }).join(' | '); };
@@ -444,6 +453,7 @@
   }
   function checkSide(e, r) {
     var own = String(e.side || '').trim();
+    if (NONE.test(own)) { if (r) { r.photo = null; r.cr = null; } return r; }
     if (/^https?:\/\//i.test(own)) {
       var m = own.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i), host = own.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0];
       r = r || { coords: null };
@@ -454,7 +464,7 @@
     var f = fileOfUrl(r.photo);
     var verdict = f ? getJ(CQ + 'titles=' + encodeURIComponent('File:' + f)).then(function (j) {
       var p = j.query && j.query.pages && j.query.pages[Object.keys(j.query.pages)[0]];
-      if (p && SIDE_BAD.test(f + ' | ' + catsTxt(p))) return false;
+      if (p && sideBad(e, f + ' | ' + catsTxt(p))) return false;
       var th = p && p.imageinfo && p.imageinfo[0] && p.imageinfo[0].thumburl;
       return skyOf(th || r.photo).then(function (k) { return k == null || k >= 0.35; });
     }) : skyOf(r.photo).then(function (k) { return k == null || k >= 0.35; });
@@ -468,7 +478,7 @@
         return getJ(CQ + 'generator=categorymembers&gcmtype=file&gcmlimit=50&gcmtitle=' + encodeURIComponent('Category:' + cat)).then(function (j) {
           var ps = Object.keys((j.query && j.query.pages) || {}).map(function (k) { return j.query.pages[k]; }).filter(function (p) {
             var t = p.title.replace(/^File:/, '');
-            return IN_IMG.test(t) && t !== bad && p.imageinfo && !SIDE_BAD.test(t + ' | ' + catsTxt(p));
+            return IN_IMG.test(t) && t !== bad && p.imageinfo && !sideBad(e, t + ' | ' + catsTxt(p));
           }).sort(function (a, b) { return SIDE_EXT.test(b.title + catsTxt(b)) - SIDE_EXT.test(a.title + catsTxt(a)); }).slice(0, 8);
           var step = function (k) {
             if (k >= ps.length) return Promise.resolve(r);
@@ -486,7 +496,7 @@
   // Interjero nuotrauka („Iš vidaus“): 1) lapo „Arenas“ stulpelis „Interior photo“ (nuoroda – visada laimi);
   // 2) arenos Wikimedia Commons kategorija (per Wikidata P373): poaplankis „Interior of …“, tada failai su rungtynių / žiūrovų
   // pavadinimais, tada rungtynių poaplankiai. Praleidžiami koncertai, kitos sporto šakos, išorės vaizdai ir pan.
-  var IN_EX = /exterior|außen|aussen|extérieur|outside|facade|façade|fasad|aerial|from above|panoram|night|logo|\bmap\b|\bplan\b|construction|baustelle|statyb|\bsign|entrance|ticket|parking|pool|baseinas|swim|skating|hockey|concert|koncert|\btour\b|festival|expo\b|\bfair\b|balsas|eurovision|boxing|\bufc\b|wrestling|gymnastic|volley|handball|futsal|tennis|pentathlon|dance|church|street|\bbus\b|tram|judo|karate|fencing|athlet|darts|davis|padel|esport|wedding|outdoor|alrededores|surroundings|umgebung|parque|parke|tienda|shop|store|museo|alley|glory|museum|statue|memorial|monument|plaque|trophy|jersey|mural|jazz|music|muzik|opera|ballet|circus|cirque|conference|congress|exhibition/i;
+  var IN_EX = /vôlei|volei|voleibol|voleybol|pallavolo|siatk|sv\.?league|v\.league|cropped|portrait|headshot|cheerleader|mascot|exterior|außen|aussen|extérieur|outside|facade|façade|fasad|aerial|from above|panoram|night|logo|\bmap\b|\bplan\b|construction|baustelle|statyb|\bsign|entrance|ticket|parking|pool|baseinas|swim|skating|hockey|concert|koncert|\btour\b|festival|expo\b|\bfair\b|balsas|eurovision|boxing|\bufc\b|wrestling|gymnastic|volley|handball|futsal|tennis|pentathlon|dance|church|street|\bbus\b|tram|judo|karate|fencing|athlet|darts|davis|padel|esport|wedding|outdoor|alrededores|surroundings|umgebung|parque|parke|tienda|shop|store|museo|alley|glory|museum|statue|memorial|monument|plaque|trophy|jersey|mural|jazz|music|muzik|opera|ballet|circus|cirque|conference|congress|exhibition/i;
   var IN_CAT = /interior|inside|innen|intérieur|interno|interieur|vidus|wnętrz|\biç\b/i;
   // varžybos (tikrai rungtynių nuotrauka) ir bendri krepšinio žodžiai (gali būti ir išorės nuotrauka, pvz. „… Valencia Basket.jpg“)
   var IN_COMP = /euroleague|eurolliga|euroliga|euroligue|eurocup|eurobasket|fiba|\blkl\b|\bacb\b|\bbbl\b|\blba\b|\bplk\b|\bbsl\b|\bnbl\b|\baba\b|playoff|pro a\b|betclic|liga endesa|copa del rey|supercopa|final four/i;
@@ -509,6 +519,7 @@
     var key = e.arena + '|' + e.city;
     if (icache[key]) return icache[key];
     var own = String(e.inner || '').trim();
+    if (NONE.test(own)) return (icache[key] = Promise.resolve(null));
     if (/^https?:\/\//i.test(own)) {
       var m = own.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i), host = own.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0];
       return (icache[key] = Promise.resolve({ photo: m ? fileUrl(decodeURIComponent(m[1])) : own, cr: m || /wikimedia/.test(host) ? 'Wikimedia Commons' : host, own: true }));
