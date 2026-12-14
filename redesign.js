@@ -789,7 +789,7 @@
     const seen=new Set(),uniq=r=>!seen.has(r.season)&&seen.add(r.season);let hist=[],opts={},logoName=name;
     if(isP){
       const rows=D.sal.filter(p=>norm(p.name)===norm(name)).sort((a,b)=>sCmp(a.season,b.season)),last=rows[rows.length-1]||{};
-      sub=[last.team,last.role,last.season].filter(Boolean).join(" · ");logoName=last.team||"";
+      sub=[last.team,typeof rT==="function"?rT(last.role):last.role,last.season].filter(Boolean).join(" · ");logoName=last.team||"";
       hist=rows.filter(p=>p.month!=null).reverse().filter(uniq).reverse().slice(-6).map(p=>({l:p.season,v:p.month,t:p.month>=1e6?(p.month/1e6).toFixed(2)+"M":Math.round(p.month/1000)+"k"}));
       opts={hi:2,ry:/rytas/i.test(last.team||""),cap:T("Mėnesio algos pokytis (€)","Monthly salary change (€)")};
     }else{
@@ -877,7 +877,7 @@
     sal:[{k:"month",l:["Mėnesio alga","Monthly salary"],v:r=>r.month,f:eur},{k:"value",l:["Sutarties vertė","Contract value"],v:r=>r.value,f:eur}]};
   const pkTitle=k=>k==="bud"?T("Klubų biudžetai","Club budgets"):k==="att"?T("Klubų lankomumas","Club attendance"):T("Žaidėjų algos","Player salaries");
   const pkName=(k,r)=>k==="sal"?r.name:r.club;
-  const pkSub=(k,p)=>k==="sal"?[p.row.team,p.season,p.row.role].filter(Boolean).join(" · "):[p.row.country||p.row.nation,p.season].filter(Boolean).join(" · ");
+  const pkSub=(k,p)=>k==="sal"?[p.row.team,p.season,typeof rT==="function"?rT(p.row.role):p.row.role].filter(Boolean).join(" · "):[p.row.country||p.row.nation,p.season].filter(Boolean).join(" · ");
   const pkId=(k,r)=>k==="sal"?norm(r.name)+"|"+r.season+"|"+norm(r.team||""):norm(r.club)+"|"+(r.season||S.season)+"|"+norm(r.country||r.nation||"");
   const pkLogoUrl=(k,r)=>typeof LOGOS!=="undefined"&&LOGOS[norm(k==="sal"?(r.team||""):r.club)];
   const pkMetric=k=>{const M=pkM[k];if(PKM[k]&&M.some(m=>m.k===PKM[k]))return PKM[k];const sk=S.sort&&S.sort[k]&&S.sort[k][0];return(M.find(m=>m.k===sk)||M[0]).k};
@@ -941,7 +941,7 @@
     x.fillStyle=AM;x.fillRect(72,72,96,6);
     x.fillStyle=MU;x.font="500 34px "+HD;x.fillText(T("Krepšinio klubų finansai","Basketball Club Finances"),72,128);
     fit(pkTitle(k),W-144,HD,"700",112,60);x.fillStyle=INK;x.fillText(pkTitle(k),72,250);
-    x.fillStyle=MU;x.font="400 36px "+SS;x.fillText(T(m.l[0],m.l[1])+" · "+n+" "+T(n===1?"įrašas":"įrašai","entries"),72,312);
+    x.fillStyle=MU;x.font="400 36px "+SS;x.fillText(T(m.l[0],m.l[1])+" · "+n+" "+T(typeof irasu==="function"?irasu(n):"įrašai",n===1?"entry":"entries"),72,312);
     let nEnd=0,vS=1008;const vals=rows.map(p=>m.v(p.row)),mx=Math.max(1e-9,...vals.map(v=>Math.abs(v||0)));
     rows.forEach((p,i)=>{
       const y=top+i*rh,w=936,v=vals[i];
@@ -1020,7 +1020,7 @@
   const mF=v=>v>=1e6?(v/1e6).toFixed(1).replace(".",T(",","."))+" M €":nf.format(Math.round(v))+" €";
   const pr=(rows,val,key,minN)=>{const a=rows.map(x=>x[key]).filter(v=>v>0);if(a.length<minN)return null;const md=med(a);return{rank:a.filter(v=>v>val).length+1,n:a.length,md,x:val/md,below:a.filter(v=>v<val).length/(a.length-1)}};
   const pcard=(lab,big,sub,pill,c)=>`<div class="ps-c"><small>${lab}</small><b>${big}</b><span class="ps-s">${sub}</span><i class="ps-p ${c}">${pill}</i></div>`;
-  const place=n=>n+" "+T("vieta","place");
+  const place=n=>T(n+" vieta",n+(n%100>=11&&n%100<=13?"th":["th","st","nd","rd"][n%10]||"th")+" place");
   function posSec(title,right,cards){return cards.length?`<div class="ps"><div class="ps-h"><h3>${title}</h3>${right?`<span class="ps-r">${right}</span>`:""}</div><div class="ps-g">${cards.join("")}</div></div>`:""}
   function injectPos(html){
     const sm=html.match(/data-se="(\d\d\/\d\d)"/)||html.match(/sezonas\s+(\d\d\/\d\d)/);let sec="",at;
