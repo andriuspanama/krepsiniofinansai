@@ -603,7 +603,8 @@ td.pfl{white-space:normal}
 }
 /* v2 pataisos po bandymo */
 @media(min-width:721px) and (pointer:fine){#out tr.c td .pk{width:28px!important;height:28px!important;font-size:17px!important;right:8px!important}#out tr.c>td:first-child{padding-right:44px!important}}
-@media(min-width:721px){#out .tw td.l:first-child>b{display:inline-block;vertical-align:middle;max-width:210px;white-space:normal;line-height:1.2}#out .tw td.pfl{min-width:230px}}
-@media(min-width:721px) and (max-width:1100px){#out .tw td.l:first-child>b{max-width:150px}}
+/* ilgi klubų pavadinimai – dviem eilutėmis savo langelyje (rangas ir vėliava lieka kairėje, „+“ neužlipa) */
+@media(min-width:721px){#out .tw td.l:first-child>b{display:inline-block;vertical-align:middle;max-width:150px;white-space:normal;line-height:1.2}#out .tw td.l:first-child{min-width:262px}#out .tw td.pfl{min-width:230px}}
+@media(min-width:1101px){#out .tw td.l:first-child>b{max-width:190px}#out .tw td.l:first-child{min-width:302px}}
 /* telefone įžanga – tik nuoroda „Apie duomenis“ (antraštė ir taip aukšta) */
 @media(max-width:720px){#intro .it{display:none}#intro{margin-top:2px}}
