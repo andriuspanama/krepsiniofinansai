@@ -28,7 +28,7 @@ h1{letter-spacing:.2px}
 .kp b .pos,.kp b .neg{-webkit-text-fill-color:currentColor}
 
 /* Lentelės: tabular skaičiai, plonesni rėmeliai, rangai su medalių spalvomis */
-.tw,.card,.sheet,.lc,.cmpw{box-shadow:none}
+.tw,.sheet,.lc,.cmpw{box-shadow:none}
 tbody{counter-reset:rk}
 tr.c td.l:first-child::before{counter-increment:rk;content:counter(rk);display:inline-block;margin-right:8px;font:700 22px var(--hd);color:var(--mute);text-align:center;vertical-align:middle}
 tr.c:nth-child(1) td.l:first-child::before{color:var(--g1)}
@@ -538,7 +538,7 @@ tr.c td.l:first-child::before{font-size:20px;min-width:28px}
 @media(min-width:721px) and (pointer:fine){#out .pk{width:28px;height:28px;font-size:17px;right:8px;opacity:.75}#out tr.c:hover .pk,#out .pk[aria-pressed=true]{opacity:1}}
 
 /* Vienodesni kampai */
-.tw,.card,.cmpw,.tape,.mb-chart,.ps-c,.mb-row,.gm-card,.gm-b{border-radius:14px}
+.tw,.cmpw,.tape,.mb-chart,.ps-c,.mb-row,.gm-card,.gm-b{border-radius:14px}
 input[type=search],.mb-q{border-radius:10px}
 .kp div{border-radius:12px}
 

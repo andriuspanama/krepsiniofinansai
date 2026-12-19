@@ -506,7 +506,7 @@
   // ---- Lyderių lentelė: Google Apps Script (žr. leaderboard.gs), rezultatai – atskiroje Google lentelėje ----
   const LB_URL="https://script.google.com/macros/s/AKfycbw3IbKP8rTlAk1q3Bvrr-vO59kdkNQREsLeM9KOHyHGzi-KPM0bHD2lDIx8CKzhMvKV/exec";   // Apps Script žiniatinklio programos nuoroda (…/exec); tuščia – lentelė nerodoma
   const LBG=[["mapday","Kur arena? – dienos lentelė","Where's the arena? – daily leaderboard"],["mapfree","Kur arena? – bendra lentelė","Where's the arena? – total leaderboard"],["bud","Biudžetas – lentelė","Budget – leaderboard"],["att","Lankomumas – lentelė","Attendance – leaderboard"],["sal","Algos – lentelė","Salaries – leaderboard"]];
-  let LBSEL="mapday",LBDATA=null,LBT=0,LBERR=false,LBBUSY=false;
+  let LBSEL="mapday",LBDATA=null,LBT=0,LBERR=false;
   const lbName=()=>{try{return localStorage.getItem("kf_name")||""}catch(e){return""}};
   function lbLoad(force){
     if(!LB_URL)return Promise.resolve(null);
@@ -986,7 +986,7 @@
    '#sh .pkl li{position:relative;display:grid;grid-template-columns:34px 1fr auto 34px;align-items:center;gap:10px;min-height:62px;padding:8px 8px 8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}'+
    '#sh .pkl .pkb{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:color-mix(in srgb,var(--a,#ffb020) 16%,transparent);pointer-events:none;border-radius:0 12px 12px 0}'+
    '#sh .pkl li:first-child .pkb{background:color-mix(in srgb,var(--a,#ffb020) 30%,transparent)}'+
-   '#sh .pkl li>*{position:relative}#sh .pkl .pkb{position:absolute}'+
+   '#sh .pkl li>*{position:relative}'+
    '#sh .pkl .pkr{font:600 16px var(--mo,ui-monospace,monospace);color:var(--mute);text-align:center}#sh .pkl li:first-child .pkr{color:var(--a,#ffb020)}'+
    '#sh .pkl .pkn{min-width:0;display:flex;flex-direction:column}#sh .pkl .pkn b{font:700 18px/1.15 var(--hd,system-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sh .pkl .pkn small{color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
    '#sh .pkl .pkv{font:600 17px var(--mo,ui-monospace,monospace);white-space:nowrap}#sh .pkl li:first-child .pkv{color:var(--a,#ffb020)}'+

@@ -50,10 +50,6 @@ tr:last-child td{border-bottom:0}
 .sh i{display:inline-block;width:70px;background:var(--b);overflow:hidden;opacity:.9}
 .sh i b{display:block;height:100%}.na{color:var(--mute)}
 td a{margin-right:6px;color:var(--b)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.card h3{font:700 22px var(--hd);margin:0 0 6px}.card h3 span{color:var(--mute);font-size:16px;margin-left:6px}
-.card p{margin:0 0 8px;font-size:15px}
 .msg{background:var(--card);border:1px solid var(--neg);border-radius:8px;padding:16px;line-height:1.6}
 tr.c,tr.pc{cursor:pointer}tr.c:hover td,tr.pc:hover td{background:color-mix(in srgb,var(--a) 12%,var(--card))}
 .cl{display:flex;align-items:center}.lw{display:inline-grid;margin-right:10px;flex:none}.lw>*{grid-area:1/1;margin:0}
@@ -68,7 +64,7 @@ h2,h3{font-family:var(--hd);margin:8px 0 4px}h2{font-size:30px;margin:0}.top{dis
 iframe{width:100%;height:calc(100vh - 150px);min-height:620px;border:1px solid var(--line);border-radius:8px;background:#fff}
 #lang{display:flex;gap:6px}.pf{position:relative;cursor:help;border-bottom:1px dotted var(--mute)}.tip{display:none;position:absolute;left:0;top:140%;z-index:5;width:min(380px,80vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.4;box-shadow:0 6px 20px #0005}.pf:hover .tip,.pf:focus .tip{display:block}
 body{background:radial-gradient(900px 380px at 85% -8%,color-mix(in srgb,var(--a) 16%,transparent),transparent),radial-gradient(700px 320px at -5% 0,color-mix(in srgb,var(--b) 12%,transparent),transparent),var(--bg);background-attachment:fixed}
-.tw,.kp div,.card,.sheet,.chip{box-shadow:var(--sh)}.chip{border-radius:99px}.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--a),#ff8a00);color:#1b1300;border-color:transparent;font-weight:700}
+.tw,.kp div,.sheet,.chip{box-shadow:var(--sh)}.chip{border-radius:99px}.chip[aria-pressed=true]{background:linear-gradient(135deg,var(--a),#ff8a00);color:#1b1300;border-color:transparent;font-weight:700}
 .pos,.neg{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700}.pos{color:var(--pos);background:color-mix(in srgb,var(--pos) 18%,transparent)}.neg{color:var(--neg);background:color-mix(in srgb,var(--neg) 18%,transparent)}
 .sh i{background:color-mix(in srgb,var(--b) 28%,transparent);height:9px;border-radius:9px}.sh i b{background:linear-gradient(90deg,#ffd54a,#ff8a00);border-radius:9px}
 .kp b{background:linear-gradient(135deg,var(--ink),color-mix(in srgb,var(--ink) 55%,var(--b)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.kp b .pos,.kp b .neg{-webkit-text-fill-color:currentColor}
@@ -276,8 +272,8 @@ body.lk{position:fixed;left:0;right:0;width:100%;overflow:hidden}#md,.sheet{over
   linear-gradient(color-mix(in srgb,var(--card) calc(var(--bg-a)*100%),transparent),color-mix(in srgb,var(--card) calc(var(--bg-a)*100%),transparent)),
   var(--bgph) center 30%/cover no-repeat var(--card)}
 #sh.sheet.bg-photo.bg-show{--bg-a:0}
-#sh .kp div,#sh .tw,#sh .card,#sh .lc,#sh .cmpw,#sh .ppl .pp,#sh .bar .chip{transition:background-color 1s,border-color .4s,box-shadow .5s,transform .3s}
-#sh.bg-photo.bg-show .kp div,#sh.bg-photo.bg-show .tw,#sh.bg-photo.bg-show .card,#sh.bg-photo.bg-show .lc,#sh.bg-photo.bg-show .cmpw,#sh.bg-photo.bg-show .ppl .pp,#sh.bg-photo.bg-show .bar .chip:not(.on){background-color:color-mix(in srgb,var(--card) 56%,transparent);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
+#sh .kp div,#sh .tw,#sh .lc,#sh .cmpw,#sh .ppl .pp,#sh .bar .chip{transition:background-color 1s,border-color .4s,box-shadow .5s,transform .3s}
+#sh.bg-photo.bg-show .kp div,#sh.bg-photo.bg-show .tw,#sh.bg-photo.bg-show .lc,#sh.bg-photo.bg-show .cmpw,#sh.bg-photo.bg-show .ppl .pp,#sh.bg-photo.bg-show .bar .chip:not(.on){background-color:color-mix(in srgb,var(--card) 56%,transparent);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
 #sh.bg-photo.bg-show .kp div:first-child{background-color:rgba(10,4,5,.72)}
 .bar .chip[data-bg]{cursor:pointer;-webkit-user-select:none;user-select:none}
 .bar .chip[data-bg]:hover{border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
@@ -1274,7 +1270,7 @@ start();
 </script>
  <script src="redesign.js?v=20261219b" defer></script>
 <script src="brazys3d.js?v=20261205f" defer></script>
-<script src="arenamap.js?v=20261219a" defer></script>
+<script src="arenamap.js?v=20261219b" defer></script>
 </body>
 </html>
 </body>
