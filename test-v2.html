@@ -3,7 +3,7 @@
 <body style="background:#07090F">
 <script>
 /* Laikinas bandomasis puslapis: rodo naujo dizaino versiją iš šakos claude/redesign-v2 (bus ištrintas po bandymo) */
-(async()=>{const C="0771013",J="https://cdn.jsdelivr.net/gh/andriuspanama/krepsiniofinansai@"+C+"/";
+(async()=>{const C="02ff32c",J="https://cdn.jsdelivr.net/gh/andriuspanama/krepsiniofinansai@"+C+"/";
  let h=await (await fetch(J+"index.html")).text();
  h=h.replace(/<script src="redesign\.js\?v=[^"]*"/,'<script src="'+J+'redesign.js?v=test-'+C+'"').replace("<title>","<title>TEST · ");
  document.open();document.write(h);document.close()})();
