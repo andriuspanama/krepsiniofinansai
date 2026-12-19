@@ -811,7 +811,7 @@
       }
       // žemėlapio ribos: Europa + visi klubai (pvz. Australija)
       var bx = [-30, 18, 70, 72];
-      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 8); bx[1] = Math.min(bx[1], it.e.lat - 8); bx[2] = Math.max(bx[2], it.e.lon + 8); bx[3] = Math.max(bx[3], it.e.lat + 8); });
+      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 16); bx[1] = Math.min(bx[1], it.e.lat - 10); bx[2] = Math.max(bx[2], it.e.lon + 16); bx[3] = Math.max(bx[3], it.e.lat + 10); });   // atsarga, kad kraštiniai klubai (pvz. Pietų Amerika, Australija) telefone nebūtų nukirsti
       bx[0] = Math.max(bx[0], -180); bx[2] = Math.min(bx[2], 180); bx[1] = Math.max(bx[1], -60); bx[3] = Math.min(bx[3], 78);
 
       // --- DOM ---
@@ -1445,7 +1445,7 @@
       if (items.length < MG_N) { el.innerHTML = '<p class="sum">' + esc(T('Per mažai klubų žaidimui.', 'Not enough clubs to play.')) + '</p>'; return; }
       var byName = {}; items.forEach(function (it) { byName[N(it.name)] = it; });
       var bx = [-30, 18, 70, 72];
-      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 8); bx[1] = Math.min(bx[1], it.e.lat - 8); bx[2] = Math.max(bx[2], it.e.lon + 8); bx[3] = Math.max(bx[3], it.e.lat + 8); });
+      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 16); bx[1] = Math.min(bx[1], it.e.lat - 10); bx[2] = Math.max(bx[2], it.e.lon + 16); bx[3] = Math.max(bx[3], it.e.lat + 10); });   // atsarga, kad kraštiniai klubai (pvz. Pietų Amerika, Australija) telefone nebūtų nukirsti
       bx[0] = Math.max(bx[0], -180); bx[2] = Math.min(bx[2], 180); bx[1] = Math.max(bx[1], -60); bx[3] = Math.min(bx[3], 78);
 
       // --- būsena: dienos iššūkis (localStorage) arba laisvas žaidimas (atmintyje, išlieka perpiešiant) ---
