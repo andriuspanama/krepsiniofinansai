@@ -1208,7 +1208,7 @@
   const ready=()=>typeof D!=="undefined"&&D.bud&&D.bud.length&&typeof S!=="undefined";
 
   // ---- 1) „Rodyti daugiau“: dar 300 eilučių (vietoj griežtos 300 ribos) ----
-  document.addEventListener("click",e=>{if(e.target.closest("[data-more]")&&ready()){S.lim=(S.lim||300)+300;render()}});
+  document.addEventListener("click",e=>{if(e.target.closest("[data-more]")&&ready()){{const st=typeof LSTEP==="function"?LSTEP():300;S.lim=(S.lim||st)+st}render()}});
 
   // ---- 2) „Apie duomenis ir metodiką“ ----
   const ABOUT_LT=`<h2>Apie duomenis ir metodiką</h2><div class="abt">

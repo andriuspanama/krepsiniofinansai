@@ -1088,9 +1088,11 @@ const rlg=r=>{const t=(r&&r.lg)||"";return /\bABA\b/i.test(t)?"ABA":/latvi\w*\s*
 // ABA klubas: šalies pasirinkime (ne ABA filtre) rodoma vieta savo šalies lygoje (stulpelis „Final place in the national league“), kitur – ABA lygos vieta
 const plc=r=>r.np!=null&&rlg(r)==="ABA"&&S.nation&&!/^EU:/.test(S.nation)&&S.eu!=="ABA"?r.np:r.place;
 const euc=v=>{const o=[];for(const m of String(v||"").matchAll(/\b(Euroleague|Eurocup|BCL|Fiba Europe Cup|ENBL|Alpe Adria Cup)\b/gi)){const c=EUC.find(x=>x.toLowerCase()===m[1].toLowerCase());if(!o.includes(c))o.push(c)}return o};
+// kiek eilučių rodyti iš karto: telefone (lentelė rodoma kortelėmis, iki 720 px) – 100, kitur – 300; „Rodyti daugiau“ prideda tiek pat
+function LSTEP(){try{return matchMedia("(max-width:720px)").matches?100:300}catch(e){return 300}}
 function table0(key,all){
  if(key==="bud")all=all.filter(r=>r.total!=null||r.sal!=null);   // eilutės be jokio biudžeto nerodomos – atsiranda, kai lape įrašomas bent vienas biudžetas
- {const lk=[key,S.nation,S.season,S.aseason,S.sseason,S.srole,S.eu,S.q,S.one].join("|");if(S._lk!==lk){S._lk=lk;S.lim=300}}
+ {const lk=[key,S.nation,S.season,S.aseason,S.sseason,S.srole,S.eu,S.q,S.one].join("|");if(S._lk!==lk){S._lk=lk;S.lim=LSTEP()}}
  const SEAS=[...new Set(D.bud.filter(r=>r.total!=null||r.sal!=null).map(r=>r.season))].sort(sCmp).reverse(),ASEAS=[...new Set(D.att.map(r=>r.season))].sort(sCmp).reverse();
  const inE=r=>key!=="bud"||!S.eu||(RLG.some(x=>x[0]===S.eu)?rlg(r)===S.eu:euc(r.eu).includes(S.eu));
  const EUN=/^EU:/.test(S.nation),NS=EUN&&key!=="att"?"":S.nation,
@@ -1120,9 +1122,9 @@ function table0(key,all){
  const salR=key==="sal"?`${sx(rl(S.srole),ROLES.map(x=>x[0]),v=>`<button class="chip" data-srole="${v}" aria-pressed="${S.srole===v}">${rl(v)}</button>`).replace('<div class="sx">','<div class="sx sxr">')}<label class="tgl"><input type="checkbox" id="sone"${S.one?" checked":""}><i aria-hidden="true"></i>Vienas įrašas žmogui (naujausia sutartis)</label>`:"";
  const chips=`<div class="bar srow">${key==="sal"?salF:seasons}<input type="search" id="q" placeholder="Ieškoti…" value="${esc(S.q)}" aria-label="Paieška" style="margin:0">${salR}${leagueLogos()}</div><div class="bar n"><button class="chip" data-nation="" aria-pressed="${!NS}">Visos</button>${nations.map(n=>`<button class="chip" data-nation="${esc(n)}" aria-pressed="${S.nation===n}">${flag(n)}${esc(n==="ABA"?"ABA lyga":n)}</button>`).join("")}${euR.map(k=>`<button class="chip" data-nation="EU:${k}" aria-pressed="${S.nation==="EU:"+k}">🏆 ${EUCM[k][0]}</button>`).join("")}</div>`+(key==="bud"?(()=>{const have=new Set(all.flatMap(r=>euc(r.eu)));if(S.eu)have.add(S.eu);const L=EUC.filter(c=>have.has(c)),hr=new Set(all.map(rlg).filter(Boolean));if(S.eu&&RLG.some(x=>x[0]===S.eu))hr.add(S.eu);const R=RLG.filter(x=>hr.has(x[0]));return L.length||R.length?`<div class="bar n"><button class="chip" data-eu="" aria-pressed="${!S.eu}">Visi turnyrai</button>${L.map(c=>`<button class="chip" data-eu="${esc(c)}" aria-pressed="${S.eu===c}">${EUF}${esc(c)}</button>`).join("")}${R.map(([k,l])=>`<button class="chip" data-eu="${k}" aria-pressed="${S.eu===k}">${k==="ABA"?EUF:k==="BNXT"?flag("Belgija")+flag("Nyderlandai"):flag("Latvija")+flag("Estija")}${l}</button>`).join("")}</div>`:""})():"");
  const head=cols.map(c=>`<th class="${c.l?"l":""}" ${c.tip?`title="${c.tip}"`:""} ${c.nosort?"":`data-k="${c.k}" tabindex="0"`} ${sk===c.k?`aria-sort="${sd>0?"ascending":"descending"}"`:""}>${c.label}${sk===c.k?(sd>0?" ▲":" ▼"):""}</th>`).join("");
- V=rows;const LIM=S.lim||300;const body=rows.slice(0,LIM).map((r,i)=>`<tr class="c" data-i="${i}">${cols.map(c=>`<td class="${c.l?"l":""} ${c.cls||""}" data-lb="${c.label}">${c.f(r)}</td>`).join("")}</tr>`).join("");
+ V=rows;const LIM=S.lim||LSTEP();const body=rows.slice(0,LIM).map((r,i)=>`<tr class="c" data-i="${i}">${cols.map(c=>`<td class="${c.l?"l":""} ${c.cls||""}" data-lb="${c.label}">${c.f(r)}</td>`).join("")}</tr>`).join("");
  const cfLeg=key==="bud"&&rows.some(r=>r.cf&&(r.cf.total||r.cf.sal))?`<p class="sum cfl"><span><b>${eur(1e6)}</b> Įprasti skaičiai – paskelbti žiniasklaidoje</span><span><b class="cfe">${eur(1e6)}</b> Pilki, pabraukti taškais – įvertinti (apytiksliai, oficialiai nepaskelbti)</span></p>`:"";
- return`${chips}${cfLeg}<p class="sum">${rows.length} ${LANG==="en"?(rows.length===1?"record":"records")+", with complete data:":irasu(rows.length)+", iš jų pilnų duomenų:"} ${full}${avg!=null?` · vidutinė atlyginimų dalis: ${avg}% (iš ${sh.length})`:""}. ${rows.length>LIM?(LANG==="en"?` Showing ${LIM} of ${rows.length}.`:` Rodoma ${LIM} iš ${rows.length}.`):""} Tušti langeliai rodomi „–“ ir į vidurkius neįtraukiami.${hasEst?` <span class="est">~${n0(1234)}</span> – apytikslė reikšmė.`:""}</p>${natNote}${liveNote}${stat}<select id="ms" class="ms">${cols.filter(c=>!c.nosort).map(c=>`<option value="${c.k}"${sk===c.k?" selected":""}>${c.label}</option>`).join("")}</select><div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body||'<tr><td class="l">Nieko nerasta</td></tr>'}</tbody></table></div>${rows.length>LIM?`<div class="more"><button class="chip" data-more>${LANG==="en"?"Show more":"Rodyti daugiau"} (+${Math.min(300,rows.length-LIM)})</button></div>`:""}`}
+ return`${chips}${cfLeg}<p class="sum">${rows.length} ${LANG==="en"?(rows.length===1?"record":"records")+", with complete data:":irasu(rows.length)+", iš jų pilnų duomenų:"} ${full}${avg!=null?` · vidutinė atlyginimų dalis: ${avg}% (iš ${sh.length})`:""}. ${rows.length>LIM?(LANG==="en"?` Showing ${LIM} of ${rows.length}.`:` Rodoma ${LIM} iš ${rows.length}.`):""} Tušti langeliai rodomi „–“ ir į vidurkius neįtraukiami.${hasEst?` <span class="est">~${n0(1234)}</span> – apytikslė reikšmė.`:""}</p>${natNote}${liveNote}${stat}<select id="ms" class="ms">${cols.filter(c=>!c.nosort).map(c=>`<option value="${c.k}"${sk===c.k?" selected":""}>${c.label}</option>`).join("")}</select><div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body||'<tr><td class="l">Nieko nerasta</td></tr>'}</tbody></table></div>${rows.length>LIM?`<div class="more"><button class="chip" data-more>${LANG==="en"?"Show more":"Rodyti daugiau"} (+${Math.min(LSTEP(),rows.length-LIM)})</button></div>`:""}`}
 const table=(k,a)=>tr(table0(k,a));
 
 // ---- Palyginimo langas ----
@@ -1268,7 +1270,7 @@ if(TH)document.documentElement.setAttribute("data-t",TH);$("th").textContent=isD
 setLang(LANG);
 start();
 </script>
- <script src="redesign.js?v=20261219b" defer></script>
+ <script src="redesign.js?v=20261219d" defer></script>
 <script src="brazys3d.js?v=20261205f" defer></script>
 <script src="arenamap.js?v=20261219d" defer></script>
 </body>
