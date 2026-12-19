@@ -1088,8 +1088,8 @@ const rlg=r=>{const t=(r&&r.lg)||"";return /\bABA\b/i.test(t)?"ABA":/latvi\w*\s*
 // ABA klubas: šalies pasirinkime (ne ABA filtre) rodoma vieta savo šalies lygoje (stulpelis „Final place in the national league“), kitur – ABA lygos vieta
 const plc=r=>r.np!=null&&rlg(r)==="ABA"&&S.nation&&!/^EU:/.test(S.nation)&&S.eu!=="ABA"?r.np:r.place;
 const euc=v=>{const o=[];for(const m of String(v||"").matchAll(/\b(Euroleague|Eurocup|BCL|Fiba Europe Cup|ENBL|Alpe Adria Cup)\b/gi)){const c=EUC.find(x=>x.toLowerCase()===m[1].toLowerCase());if(!o.includes(c))o.push(c)}return o};
-// kiek eilučių rodyti iš karto: telefone (lentelė rodoma kortelėmis, iki 720 px) – 100, kitur – 300; „Rodyti daugiau“ prideda tiek pat
-function LSTEP(){try{return matchMedia("(max-width:720px)").matches?100:300}catch(e){return 300}}
+// kiek eilučių rodyti iš karto: telefonuose ir planšetėse (tik liečiamas ekranas, be pelės) – 100, kompiuteriuose – 300; „Rodyti daugiau“ prideda tiek pat
+function LSTEP(){try{return matchMedia("(hover:none) and (pointer:coarse)").matches?100:300}catch(e){return 300}}
 function table0(key,all){
  if(key==="bud")all=all.filter(r=>r.total!=null||r.sal!=null);   // eilutės be jokio biudžeto nerodomos – atsiranda, kai lape įrašomas bent vienas biudžetas
  {const lk=[key,S.nation,S.season,S.aseason,S.sseason,S.srole,S.eu,S.q,S.one].join("|");if(S._lk!==lk){S._lk=lk;S.lim=LSTEP()}}
