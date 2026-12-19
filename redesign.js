@@ -1313,7 +1313,7 @@
     if(H.length){if(!m)return;h="#"+m[1]+"="+m[2]}
     else{const t=curTab();h=t==="bud"?"":"#t="+t}
     if(/^#logos/.test(location.hash))return;
-    if(location.hash!==h){try{history.replaceState(history.state,"",location.pathname+location.search+h)}catch(e){}}}
+    if(location.hash!==h){try{history.replaceState(history.state,"",location.href.split("#")[0]+h)}catch(e){}}}
   function boot(){if(booted||!ready()||!document.querySelector("#out .tw,#out .gm-root,#out .mb-root"))return;booted=true;
     const h=decodeURIComponent((location.hash||"").slice(1)),m=h.match(/^([tcp])=(.+)$/);
     if(m){try{
