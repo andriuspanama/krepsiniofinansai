@@ -510,8 +510,6 @@ html{-webkit-tap-highlight-color:transparent}
 .pfb:hover{border-color:var(--b);color:var(--b)}
 
 /* ===================== 2026-12 (v2): dizaino patobulinimai ===================== */
-/* Fonas: be apskritimo linijos apatiniame kampe (atrodė kaip klaida); lieka švelnus šviesos ruožas viršuje */
-body{background:radial-gradient(900px 400px at 50% -12%,color-mix(in srgb,var(--a) 9%,transparent),transparent),var(--bg);background-attachment:fixed}
 
 /* Įžanga po pavadinimu ir poraštė */
 #intro{max-width:1200px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-size:15px;line-height:1.45}
@@ -526,7 +524,7 @@ body{background:radial-gradient(900px 400px at 50% -12%,color-mix(in srgb,var(--
 .abt b{font-weight:600}
 
 /* Vėliavos – paveikslėliai (vienodi visuose įrenginiuose) */
-img.fl{display:inline-block;width:20px;height:15px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--mute) 20%,transparent)}
+img.fl{display:inline-block;width:20px;height:15px;vertical-align:-2px;margin-right:6px;outline:1px solid color-mix(in srgb,var(--ink) 14%,transparent);outline-offset:-1px}
 img.fl+img.fl{margin-left:-2px}
 .chip img.fl{margin-right:6px}
 
@@ -608,3 +606,21 @@ td.pfl{white-space:normal}
 @media(min-width:1101px) and (pointer:coarse){#out .tw td.l:first-child{min-width:320px}}
 /* telefone: Algų skirtuke paieškos laukelis – atskiroje eilutėje per visą plotį (nebesuspaustas tarp mygtukų) */
 @media(max-width:720px){#out[data-view="sal"] .srow #q{order:4;flex:1 1 100%}}
+
+/* v2.2: skaičiai – vienu šriftu visur (ir langeliuose su tekstu), lentelių reikšmės – per vidurį, langeliai kortelėse – per vidurį */
+td b.nb,td .frg b{font-family:var(--mono);font-weight:600}
+@media(min-width:721px){.tw th:not(.l),.tw td:not(.l){text-align:center}}
+.kp div{text-align:center}
+.kp div small{display:block}
+.kp div:first-child b{font-family:var(--mono);font-weight:600;font-size:26px;letter-spacing:0}
+.kp div b.wt,.kp div:first-child b.wt,.kp div:first-child b.long{font-family:var(--tx);font-weight:600;font-size:17px}
+.kp div:first-child b.wt{font-size:20px}
+/* Klubo kortelė: „Rodyti žemėlapyje“ */
+.chip.mapgo{margin:2px 0 10px;font-size:13.5px;padding:4px 12px}
+/* Moneyball: užuomina virš visko */
+.mb-hov .mb-lbl{font-size:10px}
+/* Šviesi tema: europinių turnyrų logotipai mygtukuose – tamsesni ir ryškesni */
+@media(prefers-color-scheme:light){:root:not([data-t=dark]) .chip:not([aria-pressed=true]) img.eul{filter:brightness(.35) contrast(1.6)}}
+:root[data-t=light] .chip:not([aria-pressed=true]) img.eul{filter:brightness(.35) contrast(1.6)}
+/* Planšetė: kalbos mygtukai toje pačioje eilutėje kaip pavadinimas */
+@media(min-width:721px) and (max-width:1000px){header{gap:8px 12px;flex-wrap:nowrap;align-items:center}h1{font-size:30px;white-space:nowrap}#st{font-size:13px;white-space:nowrap}#th{margin-left:0}}

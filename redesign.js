@@ -680,7 +680,7 @@
     else cards=gCard(L,true)+(ask?gCard(R,false):gCard(R,true,ph==="ok"?"ok":"bad"));
     const q=ph==="over"?`<p class="gm-q"><b>${GS.rec?"🏆 ":""}${T("Neteisingai! ","Wrong! ")}</b>${T("Serija: ","Streak: ")}${GS.streak}</p>`
       :sal?`<p class="gm-q">${T("Kuris krepšininkas uždirba daugiau per mėnesį? Palieskite kortelę.","Who earns more per month? Tap a card.")}</p>`
-      :`<p class="gm-q">${T("Ar „"+esc(R.club)+"“ "+lbl+" didesnis, ar mažesnis nei „"+esc(L.club)+"“?","Is the "+lbl+" of "+esc(R.club)+" higher or lower than "+esc(L.club)+"?")}</p>`;
+      :`<p class="gm-q">${T("„"+esc(L.club)+"“ – <b>"+gv(m,L.v)+"</b>. Ar „"+esc(R.club)+"“ "+lbl+" didesnis, ar mažesnis?",esc(L.club)+": <b>"+gv(m,L.v)+"</b>. Is "+esc(R.club)+"'s "+lbl+" higher or lower?")}</p>`;
     const btns=ph==="over"?`<div class="gm-btns over"><button class="gm-b" data-gr="1">${T("Žaisti dar kartą","Play again")}</button><button class="gm-b" data-gs="1">${T("Dalintis","Share")}</button>${GS.streak>0?lbBtnHtml(GS.saved,"gm-b"):""}</div>`
       :sal?"":`<div class="gm-btns"><button class="gm-b" data-gp="hi" ${!ask?"disabled":""}>▲ ${T("Didesnis","Higher")}</button><button class="gm-b" data-gp="lo" ${!ask?"disabled":""}>▼ ${T("Mažesnis","Lower")}</button></div>`;
     return`<div class="gm-root">${chips}${q}<div class="gm-cards">${cards}</div>${btns}<p class="sum" style="margin-top:12px">${sal?T("Duomenys: visi sezonai","Data: all seasons"):T("Duomenys: sezonas","Data: season")+" "+GS.se}</p></div>`;
@@ -1327,12 +1327,48 @@
   const tabObs=()=>{const tb=document.getElementById("tabs");if(tb)new MutationObserver(()=>setTimeout(syncHash,0)).observe(tb,{subtree:true,attributes:true,attributeFilter:["aria-selected"]})};
 
   // ---- 5) Kodo šriftas – tik skaičiams: žodžiai langeliuose ir palyginime – įprastu šriftu ----
-  const NUMRE=/^[~≈+\-–−▲▼]?\s*\d[\d\s.,]*\s*(%|€|k €|M €|k|M|×)?$/;
-  function words(root){(root||document).querySelectorAll(".kp div b:not([data-w]),.tp-v:not([data-w])").forEach(b=>{b.dataset.w=1;const t=b.textContent.trim();if(t&&(!/\d/.test(t)||t.length>16))b.classList.add("wt")});
+  const NUMRE=/^(?:[~≈+\-–−▲▼]?\s*\d[\d\s.,]*\s*(%|€|k €|M €|k|M|×)?|I|II|III|IV|V|VI)$/;
+  function words(root){(root||document).querySelectorAll(".kp div b:not([data-w]),.tp-v:not([data-w])").forEach(b=>{b.dataset.w=1;const t=b.textContent.trim();if(t&&!/^(I|II|III|IV|V|VI)$/.test(t)&&(!/\d/.test(t)||t.length>16))b.classList.add("wt")});
+    (root||document).querySelectorAll("#out td b:not([data-n]),#sh td b:not([data-n])").forEach(b=>{b.dataset.n=1;if(NUMRE.test(b.textContent.replace(/\u00a0/g," ").trim()))b.classList.add("nb")});
     (root||document).querySelectorAll("#out td:not(.l):not([data-n]),#sh td:not([data-n])").forEach(td=>{td.dataset.n=1;const t=td.textContent.replace(/\u00a0/g," ").trim();if(NUMRE.test(t)||/^\d\d\/\d\d$/.test(t))td.classList.add("num")})}
 
   let raf=0;const tick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{boot();words();cxApply();if(booted)syncHash()})};
   const st=()=>{const o=document.getElementById("out"),sh=document.getElementById("sh");
     if(o)new MutationObserver(tick).observe(o,{childList:true,subtree:true});if(sh)new MutationObserver(tick).observe(sh,{childList:true});tabObs();tick()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",st);else st();
+})();
+
+// ===================== 2026-12 (v2): „Rodyti žemėlapyje“ klubo kortelėje, Moneyball užuominos =====================
+(function(){
+  const T=(lt,en)=>(typeof LANG!=="undefined"&&LANG==="en")?en:lt;
+  const es=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  // 1) klubo kortelėje – mygtukas, atidarantis žemėlapį ir parodantis to klubo areną (per žemėlapio paiešką, žemėlapio kodas nekeičiamas)
+  function addMapBtn(){const sh=document.getElementById("sh");if(!sh)return;const cl=sh.querySelector(".cl");if(!cl||sh.querySelector(".mapgo"))return;
+    const h2=cl.querySelector("h2");if(!h2)return;const name=h2.textContent.trim();
+    const b=document.createElement("button");b.type="button";b.className="chip mapgo";b.dataset.mapgo=name;b.textContent="📍 "+T("Rodyti žemėlapyje","Show on map");
+    const fy=[...sh.querySelectorAll("p,div")].find(x=>x.parentNode===cl.parentNode&&/^(Įkurtas|Founded)/.test(x.textContent.trim()));
+    (fy||cl).after(b)}
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-mapgo]");if(!b)return;e.preventDefault();const name=b.dataset.mapgo;
+    if(typeof closeAll==="function")closeAll();await new Promise(r=>setTimeout(r,250));
+    const mt=document.querySelector("#tabs .mapt");if(!mt)return;mt.click();
+    let s=null;for(let i=0;i<60&&!(s=document.querySelector(".am-wrap input[type=search],.am-wrap input,#out input[placeholder*='klubo ar miesto'],#out input[placeholder*='club or city']"));i++)await new Promise(r=>setTimeout(r,150));
+    if(!s)return;s.value=name;s.dispatchEvent(new Event("input",{bubbles:true}));await new Promise(r=>setTimeout(r,250));
+    const n=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const opts=[...document.querySelectorAll(".am-sug button[data-i]")],hit=opts.find(o=>n(o.querySelector(".st b")&&o.querySelector(".st b").textContent)===n(name))||opts[0];
+    if(hit){hit.dispatchEvent(new MouseEvent("mousedown",{bubbles:true}));hit.click()}});
+  {const go=()=>{const sh=document.getElementById("sh");if(sh)new MutationObserver(addMapBtn).observe(sh,{childList:true});else setTimeout(go,300)};go()}
+
+  // 2) Moneyball: užvedus pelę ant taško – klubo pavadinimas, logotipas ir „biudžetas → vieta“
+  const NS="http://www.w3.org/2000/svg";
+  document.addEventListener("mouseover",e=>{const g=e.target.closest&&e.target.closest(".mb-chart .mbd");const svg=g&&g.ownerSVGElement;
+    document.querySelectorAll(".mb-hov").forEach(x=>{if(!g||x.dataset.k!==g.dataset.mc)x.remove()});
+    if(!g||!svg||svg.querySelector(".mb-hov"))return;
+    const c=g.querySelector(".dot");if(!c)return;const cx=+c.getAttribute("cx"),cy=+c.getAttribute("cy"),r=+c.getAttribute("r")||5,vw=(svg.viewBox.baseVal&&svg.viewBox.baseVal.width)||340,left=cx>vw*.6;
+    const o=document.createElementNS(NS,"g");o.setAttribute("class","mb-hov");o.dataset.k=g.dataset.mc;o.setAttribute("pointer-events","none");
+    const u=typeof LOGOS!=="undefined"&&typeof norm==="function"?LOGOS[norm(g.dataset.mc)]:null,lw=u?16:0,x0=cx+(left?-(r+6):r+6);
+    const t=document.createElementNS(NS,"text");t.setAttribute("class","mb-lbl");t.setAttribute("y",cy+3.5);t.setAttribute("text-anchor",left?"end":"start");
+    t.setAttribute("x",left?x0:x0+lw+(u?3:0));t.textContent=g.dataset.mc+" · #"+g.dataset.sr+" → #"+g.dataset.pr;
+    if(u){const im=document.createElementNS(NS,"image");im.setAttribute("href",u);im.setAttribute("width",lw);im.setAttribute("height",lw);im.setAttribute("y",cy-lw/2);o.appendChild(im);
+      o.appendChild(t);svg.appendChild(o);if(left){const w=t.getComputedTextLength?t.getComputedTextLength():0;im.setAttribute("x",x0-w-lw-3)}else im.setAttribute("x",x0)}
+    else{o.appendChild(t);svg.appendChild(o)}});
 })();
