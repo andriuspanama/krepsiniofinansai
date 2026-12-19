@@ -508,3 +508,96 @@ html{-webkit-tap-highlight-color:transparent}
 .phn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
 .pfb{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
 .pfb:hover{border-color:var(--b);color:var(--b)}
+
+/* ===================== 2026-12 (v2): dizaino patobulinimai ===================== */
+/* Fonas: be apskritimo linijos apatiniame kampe (atrodė kaip klaida); lieka švelnus šviesos ruožas viršuje */
+body{background:radial-gradient(900px 400px at 50% -12%,color-mix(in srgb,var(--a) 9%,transparent),transparent),var(--bg);background-attachment:fixed}
+
+/* Įžanga po pavadinimu ir poraštė */
+#intro{max-width:1200px;margin:6px auto 0;padding:0 20px;color:var(--mute);font-size:15px;line-height:1.45}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--a);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--a) 45%,transparent);text-underline-offset:3px;cursor:pointer}
+.lnk:hover{text-decoration-color:var(--a)}
+#ft{max-width:1200px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;color:var(--mute);font-size:13.5px}
+#ft .lnk{font-weight:600}
+@media(max-width:720px){#intro{padding:0 14px;font-size:14px}#ft{padding:14px 14px 110px;flex-direction:column;gap:6px}}
+.abt h3{font:700 20px var(--hd);margin:18px 0 6px}
+.abt p,.abt li{font-size:15px;line-height:1.55;color:var(--ink)}
+.abt p{margin:0 0 6px}.abt ul{margin:0 0 6px;padding-left:20px}.abt li{margin:3px 0}
+.abt b{font-weight:600}
+
+/* Vėliavos – paveikslėliai (vienodi visuose įrenginiuose) */
+img.fl{display:inline-block;width:20px;height:15px;border-radius:2px;object-fit:cover;vertical-align:-2px;margin-right:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--mute) 20%,transparent)}
+img.fl+img.fl{margin-left:-2px}
+.chip img.fl{margin-right:6px}
+
+/* Šriftai: kodo šriftas – tik skaičiams; žodžiai – įprastu šriftu */
+td:not(.l){font-family:var(--tx);font-size:15px}
+td.num,td .mny,td .sh,td .pos,td .neg,td .est,td .cfe{font-family:var(--mono);font-size:14px}
+td .mny{white-space:nowrap}
+.kp b.wt,.kp div b.long,.kp div:first-child b.long{font-family:var(--tx);font-weight:600;font-size:17px;letter-spacing:0}
+.tp-v.wt{font-family:var(--tx);font-weight:600;font-size:15px}
+.tk{font-family:var(--tx);font-size:13.5px}.tk b{font-family:var(--mono);font-size:13px}
+.tk:hover div{animation-play-state:paused}
+
+/* Įvertinti skaičiai: pilki + taškuota linija apačioje (abiejose temose); „~“ – apytiksliai */
+.cfe,.est{color:var(--mute)!important;-webkit-text-fill-color:var(--mute)!important;opacity:1!important;font-style:normal;text-decoration:underline dotted!important;text-decoration-thickness:1.5px!important;text-decoration-color:currentColor!important;text-underline-offset:4px;text-shadow:none!important;cursor:help}
+.cfe .mny,.est .mny{text-decoration:inherit}
+.cfl b.cfe{font-weight:600}
+
+/* Šviesi tema: įskaitomi rangai, pilki skaičiai, nuorodos */
+@media(prefers-color-scheme:light){:root:not([data-t=dark]){--g1:#B7860B;--g2:#7D8799;--g3:#B4622D;--mute:#5B6678;--b:#1D6FD6}}
+:root[data-t=light]{--g1:#B7860B;--g2:#7D8799;--g3:#B4622D;--mute:#5B6678;--b:#1D6FD6}
+
+/* Atlyginimų dalis / užpildymas: neutrali juostelė vietoj oranžinių atspalvių (spalva nebereiškia „gerai / blogai“) */
+.sh.hm,.sh.hm.hi{background:none;color:var(--ink);padding:0;border-radius:0;font-weight:600}
+.sh.hm i{display:inline-block;width:56px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--mute) 25%,transparent)}
+.sh.hm i b{background:var(--a);opacity:.85;border-radius:3px}
+
+/* Rangų skaičiai: šiek tiek mažesni */
+tr.c td.l:first-child::before{font-size:20px;min-width:28px}
+
+/* „+“ mygtukas lentelėse – mažesnis, nebeužima vietos duomenims */
+@media(min-width:721px) and (pointer:fine){#out .pk{width:28px;height:28px;font-size:17px;right:8px;opacity:.75}#out tr.c:hover .pk,#out .pk[aria-pressed=true]{opacity:1}}
+
+/* Vienodesni kampai */
+.tw,.card,.cmpw,.tape,.mb-chart,.ps-c,.mb-row,.gm-card,.gm-b{border-radius:14px}
+input[type=search],.mb-q{border-radius:10px}
+.kp div{border-radius:12px}
+
+/* Antraštės: aiškesnis vidutinis lygis */
+.sheet h3,.mb-cols h3,.ps-h h3{font:700 20px var(--hd);letter-spacing:.01em}
+.sum{line-height:1.5}
+
+/* Šalių mygtukai: viena eilutė + „Daugiau ▾“ (kompiuteryje) */
+@media(min-width:721px){
+ .bar.n.cx{flex-wrap:nowrap;overflow:hidden}
+ .bar.n.cx .chip{flex:none;white-space:nowrap}
+ .bar.n .chip.cxh{display:none!important}
+}
+.chip.cxm{font-weight:600;color:var(--a);border-color:color-mix(in srgb,var(--a) 45%,var(--line));background:transparent}
+.chip.cxm[hidden]{display:none}
+
+/* „Rodyti daugiau“ po lentele */
+.more{display:flex;justify-content:center;margin:14px 0 4px}
+.more .chip{padding:8px 20px;font-weight:600}
+
+/* Lankomumo profilis: visas tekstas, ne nukirptas */
+.pfx{display:inline-block;max-width:300px;white-space:normal;line-height:1.3}
+td.pfl{white-space:normal}
+
+/* Palyginimas: paieškos laukelis kairėje ir nebešokinėja */
+.cqb input[type=search]{margin:0;min-width:260px}
+.tp-s small{display:block;font:500 11.5px var(--tx);color:var(--mute);letter-spacing:.02em;margin-top:2px}
+
+/* Moneyball: kampų užrašai virš taškų ir įskaitomi */
+.mb-cn{paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+
+/* Telefonas: tankesnės kortelės lentelėse (daugiau eilučių ekrane) */
+@media(max-width:720px){
+ .tw tr{grid-template-columns:1fr 1fr 1fr;gap:6px 10px;padding:10px 12px;margin-bottom:8px;border-radius:14px}
+ .tw td.l{font-size:16px}
+ .tw td[data-lb]:not(.l)::before{font-size:10px;letter-spacing:.04em}
+ .tw td.num,.tw td .mny{font-size:13.5px}
+ .tw td.pfl{grid-column:1/-1}
+ .tw td.l .fc{width:34px;height:34px}
+}

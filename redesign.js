@@ -204,7 +204,7 @@
         if(xw)a++;if(yw)b++;
         return`<div class="tp-r"><span class="tp-v${xw?" w":""}">${c[1].innerHTML}</span><span class="tp-l">${c[0].innerHTML}</span><span class="tp-v${yw?" w":""}">${c[2].innerHTML}</span></div>`}).join("");
       const el=document.createElement("div");el.className="tape";
-      el.innerHTML=`<div class="tp-h"><div>${ths[1].innerHTML}</div><div class="tp-s"><b>${a}</b> : <b>${b}</b></div><div>${ths[2].innerHTML}</div></div>${body}`;
+      el.innerHTML=`<div class="tp-h"><div>${ths[1].innerHTML}</div><div class="tp-s" title="${T("Kiek rodiklių kiekvienas laimi (paryškinti žaliai)","How many metrics each one wins (highlighted in green)")}"><b>${a}</b> : <b>${b}</b><small>${T("laimėti rodikliai","metrics won")}</small></div><div>${ths[2].innerHTML}</div></div>${body}`;
       w.style.display="none";w.after(el)})}
 
   // ---- Biudžetas vienam žiūrovui (Lankomumo lentelėje) ----
@@ -399,20 +399,20 @@
     const W=340,H=330,L=30,R=14,Tp=16,B=36,X=v=>L+v*(W-L-R),Y=v=>Tp+v*(H-Tp-B),hs=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%1000,7)/1000;
     const col=p=>{const k=p.d/(p.n-1);return k>=.2?"var(--pos)":k<=-.2?"var(--neg)":"var(--mute)"};
     const ex=[...pts].sort((a,b)=>b.d/b.n-a.d/a.n),lab=MBN?new Set([...ex.slice(0,3),...ex.slice(-3)].map(p=>p.r)):new Set();
-    const LG=typeof LOGOS!=="undefined"?LOGOS:{},RD=MBN?9:6;
+    const LG=typeof LOGOS!=="undefined"?LOGOS:{},RD=MBN?9:4.6;
     const dots=pts.map((p,i)=>{const h=hs(p.r.club),cx=X(Math.min(1,Math.max(0,p.x+(h-.5)*.03))),cy=Y(Math.min(1,Math.max(0,p.y+(((h*7)%1)-.5)*.03))),
       t=lab.has(p.r)?`<text x="${(cx+(p.x>.7?-(RD+4):RD+4)).toFixed(1)}" y="${(cy+3).toFixed(1)}" text-anchor="${p.x>.7?"end":"start"}" font-size="8.5" fill="var(--ink)" pointer-events="none">${esc(p.r.club)}</text>`:"";
       const u=MBN?LG[norm(p.r.club)]:null,X1=cx.toFixed(1),Y1=cy.toFixed(1);
       // vienos šalies vaizde – klubo logotipas burbule; žiedo spalva išlaiko reikšmę (žalia / raudona / pilka)
-      const mark=!MBN?`<circle class="dot" cx="${X1}" cy="${Y1}" r="${RD}" fill="${col(p)}" fill-opacity=".9" stroke="var(--card)" stroke-width="1.5"/>`
+      const mark=!MBN?`<circle class="dot" cx="${X1}" cy="${Y1}" r="${RD}" fill="${col(p)}" fill-opacity=".78" stroke="var(--card)" stroke-width="1"/>`
         :u?`<circle class="dot" cx="${X1}" cy="${Y1}" r="${RD}" fill="#fff" stroke="${col(p)}" stroke-width="2.2"/><clipPath id="mbc${i}"><circle cx="${X1}" cy="${Y1}" r="${RD-1.6}"/></clipPath><image href="${esc(u)}" x="${(cx-RD+2.2).toFixed(1)}" y="${(cy-RD+2.2).toFixed(1)}" width="${2*RD-4.4}" height="${2*RD-4.4}" preserveAspectRatio="xMidYMid meet" clip-path="url(#mbc${i})" pointer-events="none"/>`
         :`<circle class="dot" cx="${X1}" cy="${Y1}" r="${RD}" fill="${col(p)}" fill-opacity=".9" stroke="var(--card)" stroke-width="1.5"/><text class="mbin" x="${X1}" y="${(cy+2.2).toFixed(1)}" text-anchor="middle" font-size="6" font-weight="700" fill="#fff" pointer-events="none">${esc(p.r.club.split(/\s+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join("").toUpperCase())}</text>`;
       return`<g class="mbd${MBN?" lgm":""}" data-mc="${esc(p.r.club)}" data-mn="${esc(p.r.nation)}" data-sr="${p.sr}" data-pr="${p.pr}" data-n="${p.n}"><title>${esc(p.r.club)} · #${p.sr} → #${p.pr}</title><circle cx="${X1}" cy="${Y1}" r="${RD+6}" fill="transparent"/>${mark}${t}</g>`}).join("");
-    const q=(x,y,a,s)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="8.5" fill="var(--mute)">${s}</text>`;
+    const q=(x,y,a,s)=>`<text class="mb-cn" x="${x}" y="${y}" text-anchor="${a}" font-size="8.5" font-weight="700" fill="var(--mute)" pointer-events="none">${s}</text>`;
     const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Moneyball"><polygon points="${X(0)},${Y(0)} ${X(1)},${Y(0)} ${X(0)},${Y(1)}" fill="var(--pos)" fill-opacity=".07"/><polygon points="${X(1)},${Y(0)} ${X(1)},${Y(1)} ${X(0)},${Y(1)}" fill="var(--neg)" fill-opacity=".07"/><rect x="${X(0)}" y="${Y(0)}" width="${X(1)-X(0)}" height="${Y(1)-Y(0)}" fill="none" stroke="var(--line)"/><line x1="${X(0)}" y1="${Y(1)}" x2="${X(1)}" y2="${Y(0)}" stroke="var(--mute)" stroke-opacity=".5" stroke-dasharray="3 4"/>`
+      +`<text x="${(L+W-R)/2}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${T("Biudžetas savo lygoje →","Budget within own league →")}</text><text transform="translate(10 ${(Tp+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="9.5" fill="var(--mute)">${T("← geresnė vieta","← better finish")}</text>`+dots
       +q(X(0)+6,Y(0)+12,"start",T("Mažai išleidžia, bet laimi","Spends little, wins"))+q(X(1)-6,Y(0)+12,"end",T("Daug išleidžia ir laimi","Spends big, wins"))
-      +q(X(1)-6,Y(1)-6,"end",T("Daug išleidžia, bet pralaimi","Spends big, loses"))+q(X(0)+6,Y(1)-6,"start",T("Mažai išleidžia ir pralaimi","Spends little, loses"))
-      +`<text x="${(L+W-R)/2}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="var(--mute)">${T("Biudžetas savo lygoje →","Budget within own league →")}</text><text transform="translate(10 ${(Tp+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="9.5" fill="var(--mute)">${T("← geresnė vieta","← better finish")}</text>`+dots+`</svg>`;
+      +q(X(1)-6,Y(1)-6,"end",T("Daug išleidžia, bet pralaimi","Spends big, loses"))+q(X(0)+6,Y(1)-6,"start",T("Mažai išleidžia ir pralaimi","Spends little, loses"))+`</svg>`;
     const row=(p,i)=>`<button class="mb-row" data-mc="${esc(p.r.club)}" data-mn="${esc(p.r.nation)}"><span class="mb-rk">${i+1}</span>${typeof logo==="function"?logo(p.r.club):""}<span><b>${flag(p.r.nation)}${esc(p.r.club)}</b><small>${T("biudžetas","budget")} #${p.sr}/${p.n} → ${T("vieta","place")} #${p.pr}</small></span><span class="mb-d ${p.d>0?"pos":"neg"}">${p.d>0?"+":""}${p.d}</span></button>`;
     const over=pts.filter(p=>p.d>0).sort((a,b)=>b.d-a.d||b.d/b.n-a.d/a.n).slice(0,5),under=pts.filter(p=>p.d<0).sort((a,b)=>a.d-b.d||a.d/a.n-b.d/b.n).slice(0,5);
     return`<div class="mb-root">${sx(T("Sezonas","Season")+" "+MBS,seasons,s=>`<button class="chip" data-mbs="${s}" aria-pressed="${s===MBS}">${T("Sezonas","Season")} ${s}</button>`)}
@@ -443,7 +443,7 @@
   document.addEventListener("input",e=>{if(e.target&&e.target.id==="mbq"){e.stopPropagation();MBQ=e.target.value;mbHi()}},true);
   const NAVI={bud:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',att:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.5-4.5 4-4.5"/>',
     sal:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',mapt:'<path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
-    gmt:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/>',tools:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+    mbt:'<path d="M3 3v18h18"/><circle cx="8" cy="15" r="1.6"/><circle cx="12" cy="10" r="1.6"/><circle cx="16" cy="13" r="1.6"/><circle cx="19" cy="6" r="1.6"/>',gmt:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/>',tools:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
   const ico=k=>`<svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${NAVI[k]}</svg>`;
   function fixTabs(){const tb=document.getElementById("tabs");if(!tb||!tb.children.length)return;
     [["mbt","Moneyball",MB],["gmt",T("Žaidimas","Game"),GM],["mapt",T("Žemėlapis","Map"),MAP]].forEach(([c,l,on])=>{let b=tb.querySelector("."+c);
@@ -451,15 +451,15 @@
       b.setAttribute("aria-selected",String(on))});
     if(MB||GM||MAP)tb.querySelectorAll("button:not(.mbt):not(.gmt):not(.mapt)").forEach(x=>x.setAttribute("aria-selected","false"));
     // pagrindiniai skirtukai, tada „Įrankiai ▾“ (Palyginimas, Mokesčių skaičiuoklė, Moneyball)
-    const q=x=>tb.querySelector(x),main=[q('[data-tab="bud"]'),q('[data-tab="att"]'),q('[data-tab="sal"]'),q(".mapt"),q(".gmt")].filter(Boolean),
-      tools=[q('[data-tab="cmp"]'),q('[data-tab="tax"]'),q(".mbt")].filter(Boolean);
+    const q=x=>tb.querySelector(x),main=[q('[data-tab="bud"]'),q('[data-tab="att"]'),q('[data-tab="sal"]'),q(".mapt"),q(".mbt")].filter(Boolean),
+      tools=[q('[data-tab="cmp"]'),q('[data-tab="tax"]'),q(".gmt")].filter(Boolean);
     let tw=q(".tlw");
     const sel=tools.some(b=>b.getAttribute("aria-selected")==="true");
     if(tw&&tw===tb.lastElementChild&&tools.every(b=>b.parentNode===tw.querySelector(".tlm"))&&main.every((b,i)=>tb.children[i]===b&&b.querySelector(".ni"))){tw.classList.toggle("on",sel);return}  // jau sutvarkyta (apsauga nuo MutationObserver ciklo)
     if(!tw){tw=document.createElement("span");tw.className="tlw";tw.innerHTML=`<button type="button" class="tlb" aria-haspopup="true" aria-expanded="false">${ico("tools")}<span class="tlt">${T("Įrankiai","Tools")}</span> <span class="car">▾</span></button><span class="tlm" role="menu" hidden></span>`}
     const menu=tw.querySelector(".tlm");
     main.forEach(b=>{tb.appendChild(b);if(!b.querySelector(".ni")){const k=b.dataset.tab||b.className.split(" ")[0];
-      const sh={sal:T("Algos","Salaries"),att:T("Lankom.","Attend."),mapt:T("Žemėl.","Map")}[k];b.innerHTML=ico(k)+`<span class="tlt">${b.textContent}</span>`+(sh?`<span class="tls">${sh}</span>`:"")}});
+      const sh={sal:T("Algos","Salaries"),att:T("Lankom.","Attend."),mapt:T("Žemėl.","Map"),mbt:"Moneyball"}[k];b.innerHTML=ico(k)+`<span class="tlt">${b.textContent}</span>`+(sh?`<span class="tls">${sh}</span>`:"")}});
     tb.appendChild(tw);tools.forEach(b=>{if(b.parentNode!==menu)menu.appendChild(b)});
     tw.classList.toggle("on",sel)}
   document.addEventListener("click",e=>{const b=e.target.closest(".tlb"),tw=document.querySelector("#tabs .tlw");if(!tw)return;
@@ -898,7 +898,7 @@
       const rows=[...document.querySelectorAll("#out tr.c:not([data-pk])")].map(tr=>({tr,td:tr.querySelector("td"),r:V[+tr.dataset.i]}));
       const sel=new Set(PK[k].map(p=>p.id)),lab=T("Pasirinkti palyginimui","Select");
       rows.forEach(({tr,td,r})=>{tr.dataset.pk=1;if(!td||!r)return;
-        td.insertAdjacentHTML("beforeend",`<button type="button" class="pk" data-pk="${tr.dataset.i}" aria-pressed="${sel.has(pkId(k,r))}" aria-label="${lab}"></button>`)});
+        td.insertAdjacentHTML("beforeend",`<button type="button" class="pk" data-pk="${tr.dataset.i}" aria-pressed="${sel.has(pkId(k,r))}" aria-label="${lab}" title="${T("Pridėti į sąrašą (iki 15) – sąrašą galima peržiūrėti ir pasidalinti paveikslėliu","Add to a list (up to 15) – view it and share it as a picture")}"></button>`)});
     }
     pkBar();
   }
@@ -1200,4 +1200,136 @@
 .qs-t{min-width:0;flex:1}.qs-t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qs-t small{display:block;color:var(--mute,#7A869E);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qs mark{background:none;color:var(--a,#FFB020);font-weight:700}.qs-none{padding:12px;color:var(--mute,#7A869E);font-size:13px}`;
   document.head.appendChild(st);
+})();
+
+// ===================== 2026-12 (v2): „Apie duomenis“, „Rodyti daugiau“, šalių eilutė, nuorodos į korteles, šriftai =====================
+(function(){
+  const T=(lt,en)=>(typeof LANG!=="undefined"&&LANG==="en")?en:lt;
+  const ready=()=>typeof D!=="undefined"&&D.bud&&D.bud.length&&typeof S!=="undefined";
+
+  // ---- 1) „Rodyti daugiau“: dar 300 eilučių (vietoj griežtos 300 ribos) ----
+  document.addEventListener("click",e=>{if(e.target.closest("[data-more]")&&ready()){S.lim=(S.lim||300)+300;render()}});
+
+  // ---- 2) „Apie duomenis ir metodiką“ ----
+  const ABOUT_LT=`<h2>Apie duomenis ir metodiką</h2><div class="abt">
+<h3>Kas čia</h3><p>Krepšinio klubų biudžetai, žiūrovų lankomumas ir žaidėjų bei trenerių atlyginimai – Europos ir kitų šalių lygos, daugiau nei dešimt sezonų. Kiekvienoje lygoje surinkta tiek, kiek pavyko rasti, todėl kai kur trūksta klubų ar sezonų.</p>
+<h3>Iš kur duomenys</h3><p>Biudžetai ir atlyginimai – iš žiniasklaidos, klubų ir lygų skelbiamų ataskaitų bei pranešimų. Prie kiekvieno įrašo yra mygtukas „N ↗“ su nuorodomis į šaltinius. Šio sezono lankomumas renkamas automatiškai iš oficialių lygų ir turnyrų svetainių ir atnaujinamas kelis kartus per dieną.</p>
+<h3>Ką reiškia skaičiai</h3><ul>
+<li><b>Bendras biudžetas</b> – visas klubo sezono biudžetas, kaip jį skelbia klubas ar žiniasklaida.</li>
+<li><b>Atlyginimų biudžetas</b> – komandos atlyginimų suma, <b>bruto</b>.</li>
+<li><b>Žaidėjų ir trenerių algos</b> – <b>neto</b> (po mokesčių, „į rankas“).</li>
+<li><b>Lyga I, II…</b> – divizionas savo šalyje (I – aukščiausia lyga).</li>
+<li><b>Biudžeto pokytis</b> – palyginti su to paties klubo praėjusio sezono biudžetu.</li>
+<li><span class="cfe">Pilki, pabraukti taškais</span> skaičiai – įvertinti: apytiksliai, oficialiai nepaskelbti. Rūšiuojant jie vertinami kaip ir kiti. Skaičiai su „~“ – apytiksliai.</li>
+<li><b>Trumpi skaičiai</b> lentelėse (pvz. 70,0 M €): užvedus pelę matomas pilnas skaičius; klubo ir žaidėjo kortelėse rodomas pilnas.</li>
+<li><b>„–“</b> – duomenų nėra; tokie langeliai į vidurkius neįtraukiami. Klubai be jokio biudžeto skaičiaus biudžetų lentelėje nerodomi.</li></ul>
+<h3>Lankomumas ir sirgalių traukos indeksai</h3><ul>
+<li><b>Užpildymas</b> – vidutinis lankomumas, padalytas iš arenos talpos.</li>
+<li><b>Sirgalių traukos indeksas</b> – klubo vidutinis lankomumas, padalytas iš tikėtino pagal miesto (rinkos) dydį: 1,00 – tiek, kiek tikėtina, daugiau nei 1 – daugiau žiūrovų nei tikėtina. Skaičiuojamas dviem būdais: palyginti su savo lyga ir su kitomis Europos nacionalinėmis lygomis.</li>
+<li><b>Profilis</b> – abiejų indeksų derinys (ribos 0,9 ir 1,1).</li>
+<li>Indeksams naudojamos tik reguliariojo sezono rungtynės. Šio sezono indeksai ir profiliai – preliminarūs, kol sezonas nesibaigė.</li></ul>
+<h3>Moneyball</h3><p>Klubo biudžeto vieta savo lygoje, palyginta su galutine vieta: kas pasiekė daugiau, nei leidžia biudžetas, ir kas mažiau.</p>
+<h3>Svarbu</h3><p>Tai nepriklausomas projektas; skaičiai gali būti netikslūs ar pasenę. Klubai finansų dažnai oficialiai neskelbia, todėl remiamasi viešai prieinama informacija.</p></div>`;
+  const ABOUT_EN=`<h2>About the data &amp; method</h2><div class="abt">
+<h3>What this is</h3><p>Basketball club budgets, attendance and player and coach salaries – leagues in Europe and beyond, more than ten seasons. Each league has as much as could be found, so some clubs or seasons are missing.</p>
+<h3>Where the data comes from</h3><p>Budgets and salaries come from the media and from reports and announcements published by clubs and leagues. Every record has an “N ↗” button with links to its sources. This season's attendance is collected automatically from official league and competition websites and updated several times a day.</p>
+<h3>What the numbers mean</h3><ul>
+<li><b>Total budget</b> – the club's whole budget for the season, as published by the club or the media.</li>
+<li><b>Salary budget</b> – the team's total salaries, <b>gross</b>.</li>
+<li><b>Player and coach salaries</b> – <b>net</b> (after tax).</li>
+<li><b>Division I, II…</b> – the division in its country (I = top league).</li>
+<li><b>Budget change</b> – compared with the same club's budget last season.</li>
+<li><span class="cfe">Grey figures with a dotted underline</span> are estimates: approximate, not officially reported. They are sorted like all other figures. Figures with “~” are approximate.</li>
+<li><b>Short figures</b> in tables (e.g. 70.0 M €): hover to see the full number; club and player cards show it in full.</li>
+<li><b>“–”</b> – no data; such cells are left out of averages. Clubs with no budget figure at all are not listed in the budgets table.</li></ul>
+<h3>Attendance and fan attraction indices</h3><ul>
+<li><b>Filling rate</b> – average attendance divided by arena capacity.</li>
+<li><b>Fan attraction index</b> – the club's average attendance divided by what its city (market) size suggests: 1.00 = as expected, above 1 = more fans than expected. Calculated two ways: against its own league and against other European national leagues.</li>
+<li><b>Profile</b> – the combination of both indices (thresholds 0.9 and 1.1).</li>
+<li>Only regular-season games are used for the indices. This season's indices and profiles are preliminary until the season ends.</li></ul>
+<h3>Moneyball</h3><p>A club's budget rank in its league compared with its final place: who achieved more than their budget suggests, and who less.</p>
+<h3>Please note</h3><p>This is an independent project; figures may be inaccurate or out of date. Clubs often do not publish their finances, so public information is used.</p></div>`;
+  document.addEventListener("click",e=>{if(e.target.closest("[data-about]")){e.preventDefault();show("<!--sm-->"+T(ABOUT_LT,ABOUT_EN))}});
+
+  // ---- 3) Šalių mygtukai (kompiuteryje): viena eilutė – daugiausia duomenų turinčios šalys, „Daugiau ▾“ – visos ----
+  const CXO={};let cxT=0;
+  const wide=()=>matchMedia("(min-width:721px)").matches;
+  function counts(kind){const c={},add=n=>{if(n)c[n]=(c[n]||0)+1};
+    if(kind==="mb"){(D.bud||[]).forEach(r=>{if(r.total!=null)add(r.nation)})}
+    else if(S.tab==="att"){(D.att||[]).forEach(r=>{if(r.season===S.aseason)add(r.nation);if(r.country&&r.country!==r.nation&&r.season===S.aseason)add(r.country)})}
+    else if(S.tab==="sal"){(D.sal||[]).forEach(r=>add(r.country))}
+    else (D.bud||[]).forEach(r=>{if(r.season===S.season&&(r.total!=null||r.sal!=null))add(r.nation)});
+    return c}
+  const place=(bar,list,more)=>{const cur=[...bar.children].filter(x=>list.includes(x));if(!(cur.length===list.length&&cur.every((x,i)=>x===list[i])))list.forEach(x=>bar.insertBefore(x,more));if(bar.lastElementChild!==more)bar.appendChild(more)};
+  const txt=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+  function cxApply(){
+    const o=document.getElementById("out");if(!o||!ready())return;
+    o.querySelectorAll(".bar.n").forEach(bar=>{
+      const ch=[...bar.querySelectorAll(":scope>.chip[data-nation],:scope>.chip[data-mbn]")];
+      if(ch.length<12){bar.classList.remove("cx");return}
+      const kind=ch[0].hasAttribute("data-mbn")?"mb":S.tab,key=kind,att=kind==="mb"?"data-mbn":"data-nation";
+      let more=bar.querySelector(":scope>.cxm");
+      if(!more){more=document.createElement("button");more.type="button";more.className="chip cxm";bar.appendChild(more)}
+      if(!bar._orig)bar._orig=ch.slice();
+      const orig=bar._orig.filter(x=>x.isConnected);
+      if(!wide()){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);more.hidden=true;bar.classList.remove("cx","cx-open");return}
+      more.hidden=false;
+      if(CXO[key]){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);bar.classList.add("cx-open");bar.classList.remove("cx");
+        txt(more,T("Mažiau ▴","Less ▴"));more.setAttribute("aria-expanded","true");return}
+      bar.classList.add("cx");bar.classList.remove("cx-open");more.setAttribute("aria-expanded","false");
+      const cnt=counts(kind),val=x=>x.getAttribute(att)||"",
+        all=orig.find(x=>val(x)===""),pressed=orig.filter(x=>x.getAttribute("aria-pressed")==="true"&&val(x)!==""),
+        cups=orig.filter(x=>/^EU:|^@/.test(val(x))),
+        rest=orig.filter(x=>x!==all&&!pressed.includes(x)&&!cups.includes(x)).sort((a,b)=>(cnt[val(b)]||0)-(cnt[val(a)]||0));
+      const order=[all,...pressed,...cups.filter(x=>!pressed.includes(x)),...rest].filter(Boolean);
+      order.forEach(x=>x.classList.remove("cxh"));place(bar,order,more);
+      more.hidden=false;
+      const gap=parseFloat(getComputedStyle(bar).columnGap)||8,W=bar.clientWidth-130;
+      let used=0,hid=0;
+      order.forEach((x,i)=>{const w=x.offsetWidth+gap;if(used+w>W&&i>0){x.classList.add("cxh");hid++}else used+=w});
+      if(!hid){more.hidden=true}else txt(more,T("Daugiau","More")+` (${hid}) ▾`);
+    })}
+  const cxSoon=()=>{cancelAnimationFrame(cxT);cxT=requestAnimationFrame(cxApply)};
+  document.addEventListener("click",e=>{const m=e.target.closest(".cxm");if(!m)return;e.stopPropagation();
+    const ch=m.parentNode.querySelector(".chip[data-nation],.chip[data-mbn]"),key=ch&&ch.hasAttribute("data-mbn")?"mb":S.tab;CXO[key]=!CXO[key];cxApply()},true);
+  addEventListener("resize",cxSoon);
+
+  // ---- 4) Nuoroda adreso eilutėje: skirtukas (#t=…), klubo (#c=šalis|klubas) ar žaidėjo (#p=vardas) kortelė ----
+  //      history.replaceState – naršyklės „atgal“ veikia kaip anksčiau (naujų istorijos žingsnių nesukuriama)
+  let LC=null,booted=false;
+  const MK=/<!--kf:([cp]):([^>]*)-->$/;
+  try{
+    const _club=club,_player=player,_show=show,_draw=draw;
+    club=function(name,nation){LC={k:"c",v:(nation||"")+"|"+name};try{return _club.apply(this,arguments)}finally{LC=null}};
+    player=function(name){LC={k:"p",v:name};try{return _player.apply(this,arguments)}finally{LC=null}};
+    show=function(html){if(LC&&typeof html==="string")html+=`<!--kf:${LC.k}:${encodeURIComponent(LC.v)}-->`;return _show.call(this,html)};
+    draw=function(){const r=_draw.apply(this,arguments);syncHash();return r};
+  }catch(e){}
+  function curTab(){const tb=document.getElementById("tabs");if(!tb)return"bud";
+    if(tb.querySelector(".mapt[aria-selected=true]"))return"map";if(tb.querySelector(".mbt[aria-selected=true]"))return"mb";if(tb.querySelector(".gmt[aria-selected=true]"))return"game";
+    return S.tab||"bud"}
+  function syncHash(){if(!booted||typeof H==="undefined")return;
+    let h="";const top=H.length?H[H.length-1]:"",m=typeof top==="string"&&top.match(MK);
+    if(H.length){if(!m)return;h="#"+m[1]+"="+m[2]}
+    else{const t=curTab();h=t==="bud"?"":"#t="+t}
+    if(/^#logos/.test(location.hash))return;
+    if(location.hash!==h){try{history.replaceState(history.state,"",location.pathname+location.search+h)}catch(e){}}}
+  function boot(){if(booted||!ready()||!document.querySelector("#out .tw,#out .gm-root,#out .mb-root"))return;booted=true;
+    const h=decodeURIComponent((location.hash||"").slice(1)),m=h.match(/^([tcp])=(.+)$/);
+    if(m){try{
+      if(m[1]==="t"){const v=m[2];if(["bud","att","sal","cmp","tax"].includes(v)){const b=document.querySelector(`#tabs [data-tab="${v}"]`);if(b)b.click()}
+        else{const b=document.querySelector({map:".mapt",mb:".mbt",game:".gmt"}[v]||"#none");if(b)b.click()}}
+      else if(m[1]==="c"){const i=m[2].indexOf("|"),nat=i>=0?m[2].slice(0,i):"",name=i>=0?m[2].slice(i+1):m[2];club(name,nat)}
+      else player(m[2]);
+    }catch(e){console.warn("hash:",e)}}
+    syncHash()}
+  const tabObs=()=>{const tb=document.getElementById("tabs");if(tb)new MutationObserver(()=>setTimeout(syncHash,0)).observe(tb,{subtree:true,attributes:true,attributeFilter:["aria-selected"]})};
+
+  // ---- 5) Kodo šriftas – tik skaičiams: žodžiai langeliuose ir palyginime – įprastu šriftu ----
+  function words(root){(root||document).querySelectorAll(".kp div b:not([data-w]),.tp-v:not([data-w])").forEach(b=>{b.dataset.w=1;const t=b.textContent.trim();if(t&&(!/\d/.test(t)||t.length>16))b.classList.add("wt")})}
+
+  let raf=0;const tick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{boot();words();cxApply();if(booted)syncHash()})};
+  const st=()=>{const o=document.getElementById("out"),sh=document.getElementById("sh");
+    if(o)new MutationObserver(tick).observe(o,{childList:true,subtree:true});if(sh)new MutationObserver(tick).observe(sh,{childList:true});tabObs();tick()};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",st);else st();
 })();
