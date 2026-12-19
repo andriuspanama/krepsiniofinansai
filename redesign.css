@@ -678,3 +678,7 @@ body .am-kpis div{padding:9px 6px}
 body .am-kpis b{font-size:13.5px;white-space:nowrap;letter-spacing:-.02em}
 @media(max-width:720px){body .am-kpis b{font-size:13px}}
 .tk span b+b{margin-left:6px}
+/* Kortelių langeliai: pavadinimas viršuje, skaičius apačioje – vienos eilės skaičiai stovi vienoje linijoje; pirmo langelio skaičius tokio pat dydžio kaip kitų */
+.kp>div{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:6px}
+.kp>div>small{line-height:1.3}
+@media(max-width:720px){.kp div:first-child b,#sh.is-ry .kp div:first-child b{font-size:21px}}
