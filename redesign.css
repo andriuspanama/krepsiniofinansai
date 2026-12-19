@@ -534,7 +534,6 @@ td.num,td .mny,td .sh,td .pos,td .neg,td .est,td .cfe{font-family:var(--mono);fo
 td .mny{white-space:nowrap}
 .kp b.wt,.kp div b.long,.kp div:first-child b.long{font-family:var(--tx);font-weight:600;font-size:17px;letter-spacing:0}
 .tp-v.wt{font-family:var(--tx);font-weight:600;font-size:15px}
-.tk{font-family:var(--tx);font-size:13.5px}.tk b{font-family:var(--mono);font-size:13px}
 .tk:hover div{animation-play-state:paused}
 
 /* Įvertinti skaičiai: pilki + taškuota linija apačioje (abiejose temose); „~“ – apytiksliai */
@@ -647,7 +646,6 @@ td b.nb,td .frg b{font-family:var(--mono);font-weight:600}
  #out[data-view="sal"] .tw td[data-lb="Šaltiniai"],#out[data-view="sal"] .tw td[data-lb="Sources"]{grid-column:3;grid-row:4}
 }
 /* Bėganti eilutė: klubų pavadinimai ne mažesni už skaičius */
-.tk{font-size:15px}.tk b{font-size:13.5px}
 /* „Apie duomenis“: telefone – antraštėje šalia kalbos mygtukų (įžangos eilutė paslepiama); kompiuteryje – įžangos gale */
 .abh{display:none;font-size:14px;font-weight:600}
 @media(max-width:720px){#intro{display:none}.abh{display:inline-block;order:9;margin-left:auto;align-self:center}#lang{order:8}#th{order:7}}
@@ -676,7 +674,6 @@ body .am-head p,body .am-head p.cap{font-family:var(--tx)}
 body .am-kpis div{padding:9px 6px}
 body .am-kpis b{font-size:13.5px;white-space:nowrap;letter-spacing:-.02em}
 @media(max-width:720px){body .am-kpis b{font-size:13px}}
-.tk span b+b{margin-left:6px}
 /* Kortelių langeliai: pavadinimas viršuje, skaičius apačioje – vienos eilės skaičiai stovi vienoje linijoje; pirmo langelio skaičius tokio pat dydžio kaip kitų */
 .kp>div{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:6px}
 .kp>div>small{line-height:1.3}
@@ -709,5 +706,4 @@ body .am-mv .am-grat{display:none}
 body .am-pin{transition:visibility 0s}
 body .am-pin.off{visibility:hidden;transition:visibility 0s .25s}
 /* Bėganti eilutė: klubų pavadinimai didesni, tarpas iki skaičiaus */
-.tk{font-size:16px}.tk b{font-size:13px}.tk span b:first-of-type{margin-left:6px}
 .kp>div{padding-left:8px;padding-right:8px}
