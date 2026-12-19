@@ -1327,7 +1327,7 @@
   const tabObs=()=>{const tb=document.getElementById("tabs");if(tb)new MutationObserver(()=>setTimeout(syncHash,0)).observe(tb,{subtree:true,attributes:true,attributeFilter:["aria-selected"]})};
 
   // ---- 5) Kodo šriftas – tik skaičiams: žodžiai langeliuose ir palyginime – įprastu šriftu ----
-  const NUMRE=/^(?:[~≈+\-–−▲▼]?\s*\d[\d\s.,]*\s*(%|€|k €|M €|k|M|×)?|I|II|III|IV|V|VI)$/;
+  const NUMRE=/^(?:[~≈+\-–−▲▼]?\s*\d[\d\s.,]*\s*(%|€|k €|M €|k|M|×)?|\d[\d\s.,]*\s*[–-]\s*\d[\d\s.,]*|I|II|III|IV|V|VI)$/;
   function words(root){(root||document).querySelectorAll(".kp div b:not([data-w]),.tp-v:not([data-w])").forEach(b=>{b.dataset.w=1;const t=b.textContent.trim();if(t&&!/^(I|II|III|IV|V|VI)$/.test(t)&&(!/\d/.test(t)||t.length>16))b.classList.add("wt")});
     (root||document).querySelectorAll("#out td b:not([data-n]),#sh td b:not([data-n])").forEach(b=>{b.dataset.n=1;if(NUMRE.test(b.textContent.replace(/\u00a0/g," ").trim()))b.classList.add("nb")});
     (root||document).querySelectorAll("#out td:not(.l):not([data-n]),#sh td:not([data-n])").forEach(td=>{td.dataset.n=1;const t=td.textContent.replace(/\u00a0/g," ").trim();if(NUMRE.test(t)||/^\d\d\/\d\d$/.test(t))td.classList.add("num")})}

@@ -612,7 +612,7 @@ td b.nb,td .frg b{font-family:var(--mono);font-weight:600}
 @media(min-width:721px){.tw th:not(.l),.tw td:not(.l){text-align:center}}
 .kp div{text-align:center}
 .kp div small{display:block}
-.kp div:first-child b{font-family:var(--mono);font-weight:600;font-size:26px;letter-spacing:0}
+.kp div:first-child b{font-family:var(--mono);font-weight:600;font-size:20px;letter-spacing:0}
 .kp div b.wt,.kp div:first-child b.wt,.kp div:first-child b.long{font-family:var(--tx);font-weight:600;font-size:17px}
 .kp div:first-child b.wt{font-size:20px}
 /* Klubo kortelė: „Rodyti žemėlapyje“ */
