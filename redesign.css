@@ -679,3 +679,4 @@ body .am-head p,body .am-head p.cap{font-family:var(--tx)}
 body .am-kpis div{padding:9px 6px}
 body .am-kpis b{font-size:13.5px;white-space:nowrap;letter-spacing:-.02em}
 @media(max-width:720px){body .am-kpis b{font-size:13px}}
+.tk span b+b{margin-left:6px}
