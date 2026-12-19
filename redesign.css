@@ -608,3 +608,5 @@ td.pfl{white-space:normal}
 @media(min-width:1101px){#out .tw td.l:first-child>b{max-width:190px}#out .tw td.l:first-child{min-width:302px}}
 /* telefone įžanga – tik nuoroda „Apie duomenis“ (antraštė ir taip aukšta) */
 @media(max-width:720px){#intro .it{display:none}#intro{margin-top:2px}}
+@media(min-width:721px) and (pointer:coarse){#out .tw td.l:first-child{min-width:280px}}
+@media(min-width:1101px) and (pointer:coarse){#out .tw td.l:first-child{min-width:320px}}
