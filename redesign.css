@@ -648,7 +648,7 @@ td b.nb,td .frg b{font-family:var(--mono);font-weight:600}
  #out[data-view="sal"] .tw td[data-lb="Šaltiniai"],#out[data-view="sal"] .tw td[data-lb="Sources"]{grid-column:3;grid-row:4}
 }
 /* Bėganti eilutė: klubų pavadinimai ne mažesni už skaičius */
-.tk{font-size:15px}.tk span{color:color-mix(in srgb,var(--ink) 72%,var(--mute))}.tk b{font-size:13.5px}
+.tk{font-size:15px}.tk b{font-size:13.5px}
 /* „Apie duomenis“: telefone – antraštėje šalia kalbos mygtukų (įžangos eilutė paslepiama); kompiuteryje – įžangos gale */
 .abh{display:none;font-size:14px;font-weight:600}
 @media(max-width:720px){#intro{display:none}.abh{display:inline-block;order:9;margin-left:auto;align-self:center}#lang{order:8}#th{order:7}}
@@ -661,7 +661,7 @@ td b.nb,td .frg b{font-family:var(--mono);font-weight:600}
 /* Ryto kortelė: bendras biudžetas tuo pačiu skaičių šriftu ir dydžiu (spalva lieka raudona) */
 #sh.is-ry .kp div:first-child b{font-family:var(--mono);font-weight:600;font-size:20px;letter-spacing:0}
 /* Langelių pavadinimai kortelėse – didesni ir ryškesni */
-.kp small{font-size:13.5px;color:color-mix(in srgb,var(--ink) 70%,var(--mute))}
+.kp small{font-size:13.5px}
 @media(max-width:720px){.kp small{font-size:12.5px}}
 /* Vėliavos – mažesnės, proporcingos tekstui */
 img.fl{width:16px;height:12px;vertical-align:-1px;margin-right:5px}
