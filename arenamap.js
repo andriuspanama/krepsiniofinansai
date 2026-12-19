@@ -288,11 +288,46 @@
     });
   }
   var scripts = {}, topoP = null, cur = null, wcache = {};
+  // Lapas „Arenas“ atsisiunčiamas vieną kartą ir naudojamas iš karto; kiekvieną kartą atidarius žemėlapį ar žaidimą
+  // fone atsisiunčiama nauja versija – ji bus naudojama kitą kartą (pilnai perkrovus puslapį – visada nauja).
+  var sheetC = {};
+  function loadSheetC(id) {
+    var fresh = loadSheet(id).then(function (r) { sheetC[id] = Promise.resolve(r); return r; });
+    if (sheetC[id]) { fresh.catch(function () {}); return sheetC[id]; }
+    return fresh;
+  }
 
   var API = { findArena: findArena, ARENAS: ARENAS, layoutPins: layoutPins, km: km, sheetNames: sheetNames };
   (typeof window !== 'undefined' ? window : globalThis).ArenaMap = API;
   if (typeof document === 'undefined') return;
 
+  // Šalių ribos ir „ar taškas šalyje“ – skaičiuojama vieną kartą ir įsimenama (žemėlapis ir žaidimas atidaromi daug kartų).
+  // geoIn() duoda tą patį atsakymą kaip d3.geoContains(šalis, taškas): šalis yra jos dalių (salų) visuma, todėl
+  // tikrinamos tik dalys, kurių ribose (d3.geoBounds) taškas yra – kitose jo tikrai nėra.
+  var GEO = null;
+  function geoFor(topo) {
+    if (!GEO || GEO.topo !== topo) GEO = { topo: topo, b: topojson.feature(topo, topo.objects.countries).features.map(function (f) { return d3.geoBounds(f); }), parts: [], hit: new Map() };
+    return GEO;
+  }
+  function geoIn(G, i, f, lo, la) {
+    var key = i + '|' + lo + '|' + la, v = G.hit.get(key);
+    if (v !== undefined) return v;
+    var P = G.parts[i];
+    if (!P) {
+      var g = f.geometry;
+      P = G.parts[i] = !g ? [] : (g.type === 'MultiPolygon' ? g.coordinates.map(function (c) { return { type: 'Polygon', coordinates: c }; }) : [g])
+        .map(function (p) { return { p: p, b: d3.geoBounds(p) }; });
+    }
+    v = false;
+    for (var k = 0; k < P.length && !v; k++) {
+      var b = P[k].b, e = .01;
+      if (la < b[0][1] - e || la > b[1][1] + e) continue;
+      if (b[0][0] <= b[1][0] ? (lo < b[0][0] - e || lo > b[1][0] + e) : (lo > b[1][0] + e && lo < b[0][0] - e)) continue;
+      v = d3.geoContains(P[k].p, [lo, la]);
+    }
+    G.hit.set(key, v);
+    return v;
+  }
   function loadScript(src) {
     if (!scripts[src]) scripts[src] = new Promise(function (res, rej) {
       var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s);
@@ -708,8 +743,28 @@
     return { c: d3.geoCentroid(best), poly: best };
   }
 
+  // Greitesnė paieška „pirmoji eilutė, kurios klubas same() su n“ – rezultatas toks pat kaip einant per visą sąrašą:
+  // same() tiesa tik kai sutampa sujungti žodžiai arba trumpesnio pavadinimo žodžiai visi yra ilgesniame, todėl
+  // užtenka tikrinti eilutes, turinčias bent vieną bendrą žodį (ar tą patį sujungtą pavadinimą), ta pačia tvarka.
+  function gSame() { return typeof same === 'function' ? same : null; }
+  function gTk() { return typeof tk === 'function' ? tk : null; }
+  function finder(L, key, sm) {
+    var T = gTk();
+    if (!T || sm !== gSame()) return function (n) { for (var i = 0; i < L.length; i++) if (sm(L[i][key], n)) return L[i]; };
+    var byTok = new Map(), byJoin = new Map(), put = function (m, k, i) { var a = m.get(k); if (!a) m.set(k, a = []); if (a[a.length - 1] !== i) a.push(i); };
+    L.forEach(function (r, i) { var t = T(r[key]); put(byJoin, t.join(''), i); t.forEach(function (w) { put(byTok, w, i); }); });
+    return function (n) {
+      var t = T(n); if (!t.length) return undefined;
+      var c = {}, idx = [], add = function (a) { if (a) a.forEach(function (i) { if (!c[i]) { c[i] = 1; idx.push(i); } }); };
+      add(byJoin.get(t.join(''))); t.forEach(function (w) { add(byTok.get(w)); });
+      idx.sort(function (a, b) { return a - b; });
+      for (var k = 0; k < idx.length; k++) if (sm(L[idx[k]][key], n)) return L[idx[k]];
+    };
+  }
+
   // Klubai žemėlapyje: kiekvienas – jo pagrindinėje arenoje iš lapo „Arenas“ (naudoja ir žemėlapis, ir žaidimas)
   function clubItems(D, sheet, deps, N, same, season) {
+    var N0 = N, NC = new Map(); N = function (x) { var v = NC.get(x); if (v === undefined && !NC.has(x)) { v = N0(x); NC.set(x, v); } return v; };
     var bud26 = D.bud.filter(function (r) { return r.season === season && r.club; });
     // jei šio sezono skaičiaus nėra – imamas naujausias turimas iki 23/24 (26/27 → 25/26 → 24/25 → 23/24); kortelėje rodomas to sezono pavadinimas
     var prevOf = function (s) { return s.replace(/^(\d\d)\/(\d\d)$/, function (m, a, b) { var p = function (x) { return ('0' + ((+x + 99) % 100)).slice(-2); }; return p(a) + '/' + p(b); }); };
@@ -722,21 +777,25 @@
       if (!v && typeof euOf === 'function') { var eu = (euOf(n) || []).filter(function (r) { return r.nation; })[0]; v = eu ? eu.nation : ''; }
       return v ? ((typeof NAT !== 'undefined' && NAT[v]) || v) : '';
     };
-    var findIn = function (L, n) { var k = N(n); return L.filter(function (r) { return N(r.club) === k; })[0] || L.filter(function (r) { return same(r.club, n); })[0]; };
-    var findBud = function (n) { return findIn(bud26, n); };
-    var findAtt = function (n, s) {
-      return (D.att || []).filter(function (r) { return r.season === (s || season) && r.avg != null && same(r.club, n); })[0];
+    var FI = new Map();   // sąrašas -> {pagal N(), pagal same()} (sukuriama vieną kartą, rezultatai tokie patys kaip filter(...)[0])
+    var findIn = function (L, n) {
+      var f = FI.get(L); if (!f) { var m = new Map(); L.forEach(function (r) { var k = N(r.club); if (!m.has(k)) m.set(k, r); }); f = { n: m, s: finder(L, 'club', same) }; FI.set(L, f); }
+      return f.n.get(N(n)) || f.s(n);
     };
+    var findBud = function (n) { return findIn(bud26, n); };
+    var ATT = {}, attF = function (s) { return ATT[s] || (ATT[s] = finder((D.att || []).filter(function (r) { return r.season === s && r.avg != null; }), 'club', same)); };
+    var findAtt = function (n, s) { return attF(s || season)(n); };
+    var oldF = null, anyF = null;
     // europinių turnyrų lankomumas (index.html euOf); žaidimui nenaudojamas – ten tik nacionalinės lygos
     var euL = function (n) { return typeof euOf === 'function' ? euOf(n) : []; };
     var seen = {}, items = [], missing = [], noCoord = [];
     var add = function (name, e) {
       var k = N(name); if (!k || seen[k]) return; seen[k] = 1;
-      var b = findBud(name), a = findAtt(name), oldA = b ? null : (D.att || []).filter(function (r) { return same(r.club, name); })[0];
+      var b = findBud(name), a = findAtt(name), oldA = b ? null : (oldF || (oldF = finder(D.att || [], 'club', same)))(name);
       var bs = season, as = season, bb = b && b.total != null ? b : null;
       for (var k1 = 0; !bb && k1 < backS.length; k1++) { bb = findIn(budBack[k1], b ? b.club : name) || null; if (bb) bs = backS[k1]; }
       for (var k2 = 0; !a && k2 < backS.length; k2++) { a = findAtt(name, backS[k2]); if (a) as = backS[k2]; }
-      var anyB = b || bb ? null : D.bud.filter(function (r) { return r.nation && same(r.club, name); })[0];
+      var anyB = b || bb ? null : (anyF || (anyF = finder(D.bud.filter(function (r) { return r.nation; }), 'club', same)))(name);
       var nation = b ? b.nation : bb ? bb.nation : a ? (a.country || a.nation) : oldA ? (oldA.country || oldA.nation) : anyB ? anyB.nation : '';
       if (!nation) nation = natOf(name);
       items.push({ name: b ? b.club : bb ? bb.club : name, nation: nation, e: e, total: bb ? +bb.total : 0, bud: b || null, budV: bb, budS: bs, att: a || null, attS: as, hasCard: !!(b || bb || a || oldA || euL(name).length),
@@ -752,9 +811,10 @@
         if (!r.ok) { noCoord.push(p.name + ' – ' + r.arena); return; }
         add(p.name, { arena: r.arena, city: r.city, lat: r.lat, lon: r.lon, ok: true, cap: r.cap, league: r.league, aka: r.aka, inner: r.inner, side: r.side });
       });
+      var itF = finder(items, 'name', same);
       bud26.forEach(function (r) {
         if (r.nation === 'Japonija' || r.nation === 'Japan') return;
-        if (!items.some(function (i) { return same(i.name, r.club); })) missing.push(r.club);
+        if (!itF(r.club)) missing.push(r.club);
       });
     } else {
       bud26.forEach(function (r) {
@@ -773,7 +833,7 @@
     var same = deps.same || function (a, b) { return N(a) === N(b); }, season = deps.season || '26/27';
     el.innerHTML = '<div class="am-load">' + esc(T('Kraunamas žemėlapis…', 'Loading map…')) + '</div>';
     var sid = deps.sheetId || (typeof SHEET_ID !== 'undefined' ? SHEET_ID : SHEET_FALLBACK);
-    var sheetP = loadSheet(sid).catch(function (e) { console.warn('Arenas lapas neatsisiuntė – naudojamas atsarginis sąrašas:', e && e.message); return null; });
+    var sheetP = loadSheetC(sid).catch(function (e) { console.warn('Arenas lapas neatsisiuntė – naudojamas atsarginis sąrašas:', e && e.message); return null; });
     Promise.all([ensureLibs(), sheetP]).then(function (r) { if (el.isConnected) build(r[0], r[1]); }).catch(function () {
       el.innerHTML = '<div class="am-load">' + esc(T('Nepavyko įkelti žemėlapio. Patikrinkite ryšį.', 'Could not load the map. Check your connection.')) + '</div>';
     });
@@ -888,16 +948,19 @@
 
       var W = function () { return wrap.clientWidth || 800; }, H = function () { return wrap.clientHeight || 520; };
       var svg = d3.select(wrap.querySelector('.am-svg')), g = svg.select('.am-g');
-      var features = topojson.feature(topo, topo.objects.countries).features.filter(function (f) {
-        if (f.properties.name === 'Russia') return true;
+      var GC = geoFor(topo), fI = [];
+      var features = topojson.feature(topo, topo.objects.countries).features.filter(function (f, i) {
+        if (f.properties.name === 'Russia') { fI.push(i); return true; }
         // šalys per 180° dienovidinį (pvz. Naujoji Zelandija su Chathamo salomis): geoBounds vakarinis kraštas > rytinio – ilguma laikoma tinkama
-        var b = d3.geoBounds(f), wrap180 = b[0][0] > b[1][0];
-        return (wrap180 || (b[1][0] > bx[0] - 5 && b[0][0] < bx[2] + 5)) && b[1][1] > bx[1] - 8 && b[0][1] < bx[3] + 3;
+        var b = GC.b[i], wrap180 = b[0][0] > b[1][0];
+        var ok = (wrap180 || (b[1][0] > bx[0] - 5 && b[0][0] < bx[2] + 5)) && b[1][1] > bx[1] - 8 && b[0][1] < bx[3] + 3;
+        if (ok) fI.push(i);
+        return ok;
       });
       var nations = {}; items.forEach(function (i) { if (i.nation) nations[enName(i.nation)] = 1; });
       // paryškinama ir šalis, kurioje stovi arena (klubai be šalies duomenyse, pvz. tik iš Europos taurių, ar „New Zealand Breakers“, žaidžiantys Australijos lygoje)
-      (function () { var fb = features.map(function (f) { return d3.geoBounds(f); });
-        var hit = function (lo, la) { for (var k = 0; k < features.length; k++) { var b = fb[k]; if (la < b[0][1] - .3 || la > b[1][1] + .3) continue; if (b[0][0] <= b[1][0] && (lo < b[0][0] - .3 || lo > b[1][0] + .3)) continue; if (d3.geoContains(features[k], [lo, la])) return features[k].properties.name; } return null; };
+      (function () { var fb = fI.map(function (i) { return GC.b[i]; });
+        var hit = function (lo, la) { for (var k = 0; k < features.length; k++) { var b = fb[k]; if (la < b[0][1] - .3 || la > b[1][1] + .3) continue; if (b[0][0] <= b[1][0] && (lo < b[0][0] - .3 || lo > b[1][0] + .3)) continue; if (geoIn(GC, fI[k], features[k], lo, la)) return features[k].properties.name; } return null; };
         // pakrantės arenos (pvz. Aucklando Spark Arena) supaprastintame kontūre gali atsidurti jūroje – tada tikrinami taškai ~10 km aplink
         var OFF = [[0, 0], [.1, 0], [-.1, 0], [0, .1], [0, -.1], [.1, .1], [-.1, .1], [.1, -.1], [-.1, -.1], [.25, 0], [-.25, 0], [0, .25], [0, -.25]];
         items.forEach(function (i) { if (!i.e || !isFinite(i.e.lat) || !isFinite(i.e.lon)) return; for (var o = 0; o < OFF.length; o++) { var n = hit(+i.e.lon + OFF[o][0], +i.e.lat + OFF[o][1]); if (n) { nations[n] = 1; break; } } }); })();
@@ -1432,7 +1495,7 @@
     var same = deps.same || function (a, b) { return N(a) === N(b); }, season = deps.season || '26/27';
     el.innerHTML = '<div class="am-load">' + esc(T('Kraunamas žemėlapis…', 'Loading map…')) + '</div>';
     var sid = deps.sheetId || (typeof SHEET_ID !== 'undefined' ? SHEET_ID : SHEET_FALLBACK);
-    var sheetP = loadSheet(sid).catch(function () { return null; });
+    var sheetP = loadSheetC(sid).catch(function () { return null; });
     Promise.all([ensureLibs(), sheetP]).then(function (r) { if (el.isConnected) build(r[0], r[1]); }).catch(function () {
       el.innerHTML = '<div class="am-load">' + esc(T('Nepavyko įkelti žemėlapio. Patikrinkite ryšį.', 'Could not load the map. Check your connection.')) + '</div>';
     });
@@ -1479,16 +1542,19 @@
       // --- žemėlapis ---
       var W = function () { return wrap.clientWidth || 800; }, H = function () { return wrap.clientHeight || 520; };
       var svg = d3.select(wrap.querySelector('.am-svg')), g = svg.select('.am-g');
-      var features = topojson.feature(topo, topo.objects.countries).features.filter(function (f) {
-        if (f.properties.name === 'Russia') return true;
+      var GC = geoFor(topo), fI = [];
+      var features = topojson.feature(topo, topo.objects.countries).features.filter(function (f, i) {
+        if (f.properties.name === 'Russia') { fI.push(i); return true; }
         // šalys per 180° dienovidinį (pvz. Naujoji Zelandija su Chathamo salomis): geoBounds vakarinis kraštas > rytinio – ilguma laikoma tinkama
-        var b = d3.geoBounds(f), wrap180 = b[0][0] > b[1][0];
-        return (wrap180 || (b[1][0] > bx[0] - 5 && b[0][0] < bx[2] + 5)) && b[1][1] > bx[1] - 8 && b[0][1] < bx[3] + 3;
+        var b = GC.b[i], wrap180 = b[0][0] > b[1][0];
+        var ok = (wrap180 || (b[1][0] > bx[0] - 5 && b[0][0] < bx[2] + 5)) && b[1][1] > bx[1] - 8 && b[0][1] < bx[3] + 3;
+        if (ok) fI.push(i);
+        return ok;
       });
       var nations = {}; items.forEach(function (i) { if (i.nation) nations[enName(i.nation)] = 1; });
       // paryškinama ir šalis, kurioje stovi arena (klubai be šalies duomenyse, pvz. tik iš Europos taurių, ar „New Zealand Breakers“, žaidžiantys Australijos lygoje)
-      (function () { var fb = features.map(function (f) { return d3.geoBounds(f); });
-        var hit = function (lo, la) { for (var k = 0; k < features.length; k++) { var b = fb[k]; if (la < b[0][1] - .3 || la > b[1][1] + .3) continue; if (b[0][0] <= b[1][0] && (lo < b[0][0] - .3 || lo > b[1][0] + .3)) continue; if (d3.geoContains(features[k], [lo, la])) return features[k].properties.name; } return null; };
+      (function () { var fb = fI.map(function (i) { return GC.b[i]; });
+        var hit = function (lo, la) { for (var k = 0; k < features.length; k++) { var b = fb[k]; if (la < b[0][1] - .3 || la > b[1][1] + .3) continue; if (b[0][0] <= b[1][0] && (lo < b[0][0] - .3 || lo > b[1][0] + .3)) continue; if (geoIn(GC, fI[k], features[k], lo, la)) return features[k].properties.name; } return null; };
         // pakrantės arenos (pvz. Aucklando Spark Arena) supaprastintame kontūre gali atsidurti jūroje – tada tikrinami taškai ~10 km aplink
         var OFF = [[0, 0], [.1, 0], [-.1, 0], [0, .1], [0, -.1], [.1, .1], [-.1, .1], [.1, -.1], [-.1, -.1], [.25, 0], [-.25, 0], [0, .25], [0, -.25]];
         items.forEach(function (i) { if (!i.e || !isFinite(i.e.lat) || !isFinite(i.e.lon)) return; for (var o = 0; o < OFF.length; o++) { var n = hit(+i.e.lon + OFF[o][0], +i.e.lat + OFF[o][1]); if (n) { nations[n] = 1; break; } } }); })();
@@ -1734,4 +1800,16 @@
     }
   }
   API.game = game;
+
+  // Kai puslapis jau įsikėlęs ir laisvas – iš anksto atsisiunčiamas lapas „Arenas“ (nedidelis), o žemėlapio bibliotekos –
+  // tik kai pelė užvažiuoja / pirštas paliečia žemėlapio mygtuką (prieš patį paspaudimą)
+  (function () {
+    var sid = function () { return typeof SHEET_ID !== 'undefined' ? SHEET_ID : SHEET_FALLBACK; }, went = false;
+    var warm = function () { if (went) return; went = true; ensureLibs().catch(function () {}); };
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
+    window.addEventListener('load', function () { setTimeout(function () { idle(function () { if (!sheetC[sid()]) loadSheetC(sid()).catch(function () {}); }, { timeout: 4000 }); }, 3000); });
+    ['pointerover', 'touchstart', 'focusin'].forEach(function (ev) {
+      document.addEventListener(ev, function (e) { if (e.target && e.target.closest && e.target.closest('#tabs .mapt')) warm(); }, { passive: true });
+    });
+  })();
 })();
