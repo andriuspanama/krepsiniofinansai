@@ -604,8 +604,6 @@ td.pfl{white-space:normal}
 @media(max-width:720px){#intro .it{display:none}#intro{margin-top:2px}}
 @media(min-width:721px) and (pointer:coarse){#out .tw td.l:first-child{min-width:280px}}
 @media(min-width:1101px) and (pointer:coarse){#out .tw td.l:first-child{min-width:320px}}
-/* telefone: Algų skirtuke paieškos laukelis – atskiroje eilutėje per visą plotį (nebesuspaustas tarp mygtukų) */
-@media(max-width:720px){#out[data-view="sal"] .srow #q{order:4;flex:1 1 100%}}
 
 /* v2.2: skaičiai – vienu šriftu visur (ir langeliuose su tekstu), lentelių reikšmės – per vidurį, langeliai kortelėse – per vidurį */
 td b.nb,td .frg b{font-family:var(--mono);font-weight:600}

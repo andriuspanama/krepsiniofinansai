@@ -1372,3 +1372,6 @@
       o.appendChild(t);svg.appendChild(o);if(left){const w=t.getComputedTextLength?t.getComputedTextLength():0;im.setAttribute("x",x0-w-lw-3)}else im.setAttribute("x",x0)}
     else{o.appendChild(t);svg.appendChild(o)}});
 })();
+
+// bėganti eilutė sukuriama vieną kartą – pakeitus kalbą, skaičių dešimtainis skirtukas pakeičiamas (70,0 M € ↔ 70.0 M €)
+(function(){new MutationObserver(()=>{const en=document.documentElement.lang==="en";document.querySelectorAll(".tk b").forEach(b=>{const t=b.textContent,n=t.replace(/(\d)[.,](\d)/g,"$1"+(en?".":",")+"$2");if(n!==t)b.textContent=n})}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})();
