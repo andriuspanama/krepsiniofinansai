@@ -165,7 +165,7 @@
      N(R("^below own league (and|and in) @\\s*$"),"Žemiau savo lygos ir kitų Europos lygų","Klubas pasiekia tik dalį savo potencialios žiūrovų bazės. Lankomumas žemesnis ir nei lygos varžovų, ir nei panašios rinkos klubų kitose Europos lygose, todėl yra aiškios augimo galimybės.","The club reaches only part of its potential fan base. Crowds are below both its league rivals and clubs with a similar market population in other European leagues, leaving clear room to grow.","w","Below own league and other European leagues")];
     const old=PROF.slice();PROF.length=0;PROF.push(...NEW,...old);
   }catch(e){}
-  const M=n=>(n/1e6).toFixed(1)+"M",e=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const e=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const ok=()=>typeof D!=="undefined"&&D.bud&&D.bud.length;
 
   // 2) Biržos juosta
@@ -175,7 +175,7 @@
     const se=[...new Set(D.bud.filter(r=>r.total!=null).map(r=>r.season))].sort(sCmp).pop();if(!se)return;
     let rows=budgetRows(se).filter(r=>r.total!=null&&r.chg!=null);if(!rows.length)rows=budgetRows(se).filter(r=>r.total!=null);rows.sort((a,b)=>b.total-a.total);if(!rows.length)return;
     const col=v=>`var(--${v>=0?"pos":"neg"})`;
-    const it=rows.map(r=>`<span>${e(r.club)} <b>${typeof eurK==="function"?eurK(r.total):M(r.total)}</b>${r.chg==null?"":` <b style="color:${col(r.chg)}">${r.chg>=0?"▲":"▼"} ${Math.abs(Math.round(r.chg*100))}%</b>`}</span>`).join(""),el=document.createElement("div");
+    const it=rows.map(r=>`<span>${e(r.club)} <b>${eurK(r.total)}</b>${r.chg==null?"":` <b style="color:${col(r.chg)}">${r.chg>=0?"▲":"▼"} ${Math.abs(Math.round(r.chg*100))}%</b>`}</span>`).join(""),el=document.createElement("div");
     el.className="tk";el.innerHTML=`<div style="animation-duration:${Math.max(45,Math.round(rows.length*6.4))}s">${it}${it}</div>`;document.body.prepend(el);
   }
 
