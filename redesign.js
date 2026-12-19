@@ -175,7 +175,7 @@
     const se=[...new Set(D.bud.filter(r=>r.total!=null).map(r=>r.season))].sort(sCmp).pop();if(!se)return;
     let rows=budgetRows(se).filter(r=>r.total!=null&&r.chg!=null);if(!rows.length)rows=budgetRows(se).filter(r=>r.total!=null);rows.sort((a,b)=>b.total-a.total);if(!rows.length)return;
     const col=v=>`var(--${v>=0?"pos":"neg"})`;
-    const it=rows.map(r=>`<span>${e(r.club)} <b>${M(r.total)}</b>${r.chg==null?"":` <b style="color:${col(r.chg)}">${r.chg>=0?"▲":"▼"} ${Math.abs(Math.round(r.chg*100))}%</b>`}</span>`).join(""),el=document.createElement("div");
+    const it=rows.map(r=>`<span>${e(r.club)} <b>${typeof eurK==="function"?eurK(r.total):M(r.total)}</b>${r.chg==null?"":` <b style="color:${col(r.chg)}">${r.chg>=0?"▲":"▼"} ${Math.abs(Math.round(r.chg*100))}%</b>`}</span>`).join(""),el=document.createElement("div");
     el.className="tk";el.innerHTML=`<div style="animation-duration:${Math.max(45,Math.round(rows.length*6.4))}s">${it}${it}</div>`;document.body.prepend(el);
   }
 
@@ -499,7 +499,7 @@
     if(GS.pool.length<6){GS.left=null;GS.right=null;return}
     GS.left=gRand();GS.right=gDraw(GS.left);
   }
-  const gv=(m,v)=>m==="bud"?(v/1e6).toFixed(1)+"M €":m==="sal"?nf.format(Math.round(v))+" €":nf.format(Math.round(v));
+  const gv=(m,v)=>m==="bud"?eurK(v):m==="sal"?nf.format(Math.round(v))+" €":nf.format(Math.round(v));
   function gCard(c,show,cls,side,ask){
     const inner=`${lgo(c.team||c.club)}<div class="gm-n">${flag(c.nation)}${esc(c.club)}</div>${c.sub?`<small class="gm-s">${esc(c.sub)}</small>`:""}<div class="gm-v">${show?gv(GS.mode,c.v):"?"}</div>`;
     return side?`<button class="gm-card gm-pick ${cls||""}" data-gp="${side}" ${ask?"":"disabled"}>${inner}</button>`:`<div class="gm-card ${cls||""}">${inner}</div>`}
@@ -790,7 +790,7 @@
     if(isP){
       const rows=D.sal.filter(p=>norm(p.name)===norm(name)).sort((a,b)=>sCmp(a.season,b.season)),last=rows[rows.length-1]||{};
       sub=[last.team,typeof rT==="function"?rT(last.role):last.role,last.season].filter(Boolean).join(" · ");logoName=last.team||"";
-      hist=rows.filter(p=>p.month!=null).reverse().filter(uniq).reverse().slice(-6).map(p=>({l:p.season,v:p.month,t:p.month>=1e6?(p.month/1e6).toFixed(2)+"M":Math.round(p.month/1000)+"k"}));
+      hist=rows.filter(p=>p.month!=null).reverse().filter(uniq).reverse().slice(-6).map(p=>({l:p.season,v:p.month,t:numK(p.month)}));
       opts={hi:2,ry:/rytas/i.test(last.team||""),cap:T("Mėnesio algos pokytis (€)","Monthly salary change (€)")};
     }else{
       if(sh.querySelector(".lc"))hist=D.att.filter(r=>r.avg!=null&&same(r.club,name)).sort((a,b)=>sCmp(a.season,b.season)).filter(uniq).map(r=>({l:r.season,v:r.avg,t:nf.format(Math.round(r.avg))}));
@@ -1327,7 +1327,9 @@
   const tabObs=()=>{const tb=document.getElementById("tabs");if(tb)new MutationObserver(()=>setTimeout(syncHash,0)).observe(tb,{subtree:true,attributes:true,attributeFilter:["aria-selected"]})};
 
   // ---- 5) Kodo šriftas – tik skaičiams: žodžiai langeliuose ir palyginime – įprastu šriftu ----
-  function words(root){(root||document).querySelectorAll(".kp div b:not([data-w]),.tp-v:not([data-w])").forEach(b=>{b.dataset.w=1;const t=b.textContent.trim();if(t&&(!/\d/.test(t)||t.length>16))b.classList.add("wt")})}
+  const NUMRE=/^[~≈+\-–−▲▼]?\s*\d[\d\s.,]*\s*(%|€|k €|M €|k|M|×)?$/;
+  function words(root){(root||document).querySelectorAll(".kp div b:not([data-w]),.tp-v:not([data-w])").forEach(b=>{b.dataset.w=1;const t=b.textContent.trim();if(t&&(!/\d/.test(t)||t.length>16))b.classList.add("wt")});
+    (root||document).querySelectorAll("#out td:not(.l):not([data-n]),#sh td:not([data-n])").forEach(td=>{td.dataset.n=1;const t=td.textContent.replace(/\u00a0/g," ").trim();if(NUMRE.test(t)||/^\d\d\/\d\d$/.test(t))td.classList.add("num")})}
 
   let raf=0;const tick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{boot();words();cxApply();if(booted)syncHash()})};
   const st=()=>{const o=document.getElementById("out"),sh=document.getElementById("sh");

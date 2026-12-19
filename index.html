@@ -326,6 +326,7 @@ const eur=n=>n==null?"–":nf.format(n)+" €";
 // lentelėms – trumpas formatas (70,0 M €, 528 k €), pilnas skaičius – užvedus pelę; kortelėse lieka pilnas
 const eurK=n=>{if(n==null)return"–";const a=Math.abs(n),d=LANG==="en"?".":",",f=(x,k)=>x.toFixed(k).replace(".",d);return a>=1e7?f(n/1e6,1)+" M €":a>=1e6?f(n/1e6,2)+" M €":a>=1e5?Math.round(n/1e3)+" k €":a>=1e4?f(n/1e3,1)+" k €":nf.format(n)+" €"};
 const eurS=n=>n==null?"–":`<span class="mny" title="${eur(n)}">${eurK(n)}</span>`;
+const numK=n=>eurK(n).replace(/ €$/,"");   // tas pats trumpas formatas grafikams (be €, nes antraštėje „(€)“)
 const E=(t,e)=>e?`<span class="est" title="Apytikslė reikšmė">~${t}</span>`:t,eE=(n,e)=>E(eur(n),e&&n!=null),eES=(n,e)=>E(eurS(n),e&&n!=null);
 // Biudžeto patikimumas: „Estimated“ reikšmės rodomos pilkai (lentelėje), kortelėje – dar ir su žyma
 const CF=(h,on)=>on?`<span class="cfe" title="Įvertinta – apytikslis skaičius, oficialiai nepaskelbtas">${h}</span>`:h,CFL=(on,k)=>on?`<span class="cft cft-${k}"> įvertinta</span>`:"";
@@ -525,7 +526,7 @@ function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}
  setSt(stH);closeAll();if(D.bud)render()}
 // ---- Būsena ir atvaizdavimas ----
 const RL='<img class="rl" src="https://rytasvilnius.lt/en/wp-content/uploads/sites/3/2024/07/rytas.png" alt="Rytas" onerror="this.remove()">';
-const cmp=v=>v>=1e6?(v/1e6).toFixed(1)+"M":Math.round(v/1000)+"k";
+const cmp=v=>numK(v);
 // sezonų stulpeliai: pastovus stulpelio plotis; kiek jų matosi – priklauso nuo ekrano (--chk mastelis CSS), kiti – slenkant į šonus
 function chart(it,sel,aria){const n=it.length,st=46,bw=28,f=10,base=92,mb=56,mx=Math.max(...it.map(x=>Math.max(x.v||0,x.w||0)),1),W=n*st+14,Hh=122,si=it.findIndex(p=>p.l===sel),hw=it.some(p=>p.w);
  return`<div class="tw ch"><div class="chs" data-sel="${si<0?n-1:si}"><svg viewBox="0 0 ${W} ${Hh}" style="width:calc(${W}px * var(--chk));height:auto" role="img" aria-label="${aria}"><defs><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>${it.map((p,i)=>{const x=7+i*st+(st-bw)/2,c=x+bw/2,bh=p.v?p.v/mx*mb:0,s=p.l===sel,val=p.v?cmp(p.v):p.w?cmp(p.w):"–",fw=s?800:500;
@@ -650,7 +651,7 @@ function linech(pts,sel,o={}){const W=360,H=240,L=46,R=22,T=30,B=40,n=pts.length
  const raw=(hi-lo)/3,p10=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(m=>m*p10).find(x=>x>=raw);
  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;const tk=[];for(let v=lo;v<=hi+1e-9;v+=step)tk.push(v);
  const X=i=>L+(n<2?(W-L-R)/2:i*(W-L-R)/(n-1)),Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),
- ax=v=>v>=1000?(v/1000).toFixed(1).replace(/\.0$/,"")+"k":String(Math.round(v)),
+ ax=v=>v>=1000?(v/1000).toFixed(1).replace(/\.0$/,"").replace(".",LANG==="en"?".":",")+" k":String(Math.round(v)),
  runs=k=>{const r=[];let c=[];pts.forEach((p,i)=>{if(p[k]==null){if(c.length)r.push(c);c=[]}else c.push([X(i),Y(p[k])])});if(c.length)r.push(c);return r},
  sw=Math.max(36,(W-L-R)/Math.max(n-1,1));
  const area=runs("real").filter(r=>r.length>1).map(r=>`<path d="${monoPath(r)}L${r[r.length-1][0].toFixed(1)} ${base}L${r[0][0].toFixed(1)} ${base}Z" fill="url(#lag)"/>`).join(""),

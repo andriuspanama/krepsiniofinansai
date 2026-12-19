@@ -548,10 +548,6 @@ td .mny{white-space:nowrap}
 @media(prefers-color-scheme:light){:root:not([data-t=dark]){--g1:#B7860B;--g2:#7D8799;--g3:#B4622D;--mute:#5B6678;--b:#1D6FD6}}
 :root[data-t=light]{--g1:#B7860B;--g2:#7D8799;--g3:#B4622D;--mute:#5B6678;--b:#1D6FD6}
 
-/* Atlyginimų dalis / užpildymas: neutrali juostelė vietoj oranžinių atspalvių (spalva nebereiškia „gerai / blogai“) */
-.sh.hm,.sh.hm.hi{background:none;color:var(--ink);padding:0;border-radius:0;font-weight:600}
-.sh.hm i{display:inline-block;width:56px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--mute) 25%,transparent)}
-.sh.hm i b{background:var(--a);opacity:.85;border-radius:3px}
 
 /* Rangų skaičiai: šiek tiek mažesni */
 tr.c td.l:first-child::before{font-size:20px;min-width:28px}
@@ -610,3 +606,5 @@ td.pfl{white-space:normal}
 @media(max-width:720px){#intro .it{display:none}#intro{margin-top:2px}}
 @media(min-width:721px) and (pointer:coarse){#out .tw td.l:first-child{min-width:280px}}
 @media(min-width:1101px) and (pointer:coarse){#out .tw td.l:first-child{min-width:320px}}
+/* telefone: Algų skirtuke paieškos laukelis – atskiroje eilutėje per visą plotį (nebesuspaustas tarp mygtukų) */
+@media(max-width:720px){#out[data-view="sal"] .srow #q{order:4;flex:1 1 100%}}
