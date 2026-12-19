@@ -601,3 +601,6 @@ td.pfl{white-space:normal}
  .tw td.pfl{grid-column:1/-1}
  .tw td.l .fc{width:34px;height:34px}
 }
+/* v2 pataisos po bandymo */
+@media(min-width:721px) and (pointer:fine){#out tr.c td .pk{width:28px!important;height:28px!important;font-size:17px!important;right:8px!important}#out tr.c>td:first-child{padding-right:44px!important}}
+@media(min-width:721px){#out .tw td.l:first-child{white-space:normal;min-width:210px;line-height:1.25}#out .tw td.pfl{min-width:230px}}

@@ -319,7 +319,7 @@ const C="Australia|Australija|AU;Austria|Austrija|AT;Belgium|Belgija|BE;Bosnia a
 const NAT=Object.fromEntries(C.map(c=>[c[0],c[1]])),FL=Object.fromEntries(C.map(c=>[c[1],c[2]]));
 // vėliavos – maži SVG paveikslėliai iš jsDelivr (flag-icons), kad Windows kompiuteriuose nebūtų rodomos raidės vietoj vėliavų; į repozitoriją nieko nededama
 const FLI=c=>`<img class="fl" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c.toLowerCase()}.svg" alt="" width="20" height="15" loading="lazy" decoding="async">`;
-const flag=n=>FL[n]?FLI(FL[n]):n==="ABA"||n==="ABA lyga"?FLI("eu"):/^Latvijos.Estijos lyga$/.test(n||"")?flag("Latvija")+flag("Estija"):"";
+const flag=n=>FL[n]?FL[n].match(/[A-Z]{2}/g).map(FLI).join(""):n==="ABA"||n==="ABA lyga"?FLI("eu"):/^Latvijos.Estijos lyga$/.test(n||"")?flag("Latvija")+flag("Estija"):"";
 const LT2EN=Object.fromEntries(C.map(c=>[c[1],c[0]])),dn=n=>LANG==="en"?(LT2EN[n]||n):n;
 let nf=new Intl.NumberFormat("lt-LT",{maximumFractionDigits:0});
 const eur=n=>n==null?"–":nf.format(n)+" €";
@@ -520,7 +520,7 @@ function buildNt(){const N=new Set();[D.bud,D.att,D.sal].forEach(A=>(A||[]).forE
 const setSt=s=>{stH=s;$("st").innerHTML=tr(s)};
 function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}
  nf=new Intl.NumberFormat(l==="en"?"en-GB":"lt-LT",{maximumFractionDigits:0});document.documentElement.lang=l;
- $("h1").textContent=tr("Krepšinio klubų finansai");document.title=$("h1").textContent;
+ $("h1").textContent=tr("Krepšinio klubų finansai");["intro","ft"].forEach(id=>{const el=$(id);if(!el)return;if(el.dataset.lt==null)el.dataset.lt=el.innerHTML;el.innerHTML=tr(el.dataset.lt)});document.title=$("h1").textContent;
  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
  setSt(stH);closeAll();if(D.bud)render()}
 // ---- Būsena ir atvaizdavimas ----
@@ -1126,7 +1126,7 @@ function table0(key,all){
  const head=cols.map(c=>`<th class="${c.l?"l":""}" ${c.tip?`title="${c.tip}"`:""} ${c.nosort?"":`data-k="${c.k}" tabindex="0"`} ${sk===c.k?`aria-sort="${sd>0?"ascending":"descending"}"`:""}>${c.label}${sk===c.k?(sd>0?" ▲":" ▼"):""}</th>`).join("");
  V=rows;const LIM=S.lim||300;const body=rows.slice(0,LIM).map((r,i)=>`<tr class="c" data-i="${i}">${cols.map(c=>`<td class="${c.l?"l":""} ${c.cls||""}" data-lb="${c.label}">${c.f(r)}</td>`).join("")}</tr>`).join("");
  const cfLeg=key==="bud"&&rows.some(r=>r.cf&&(r.cf.total||r.cf.sal))?`<p class="sum cfl"><span><b>${eur(1e6)}</b> Įprasti skaičiai – paskelbti žiniasklaidoje</span><span><b class="cfe">${eur(1e6)}</b> Pilki, pabraukti taškais – įvertinti (apytiksliai, oficialiai nepaskelbti)</span></p>`:"";
- return`${chips}${cfLeg}<p class="sum">${rows.length} ${irasu(rows.length)}, iš jų pilnų duomenų: ${full}${avg!=null?` · vidutinė atlyginimų dalis: ${avg}% (iš ${sh.length})`:""}. ${rows.length>LIM?(LANG==="en"?` Showing ${LIM} of ${rows.length}.`:` Rodoma ${LIM} iš ${rows.length}.`):""} Tušti langeliai rodomi „–“ ir į vidurkius neįtraukiami.${hasEst?` <span class="est">~${n0(1234)}</span> – apytikslė reikšmė.`:""}</p>${natNote}${liveNote}${stat}<select id="ms" class="ms">${cols.filter(c=>!c.nosort).map(c=>`<option value="${c.k}"${sk===c.k?" selected":""}>${c.label}</option>`).join("")}</select><div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body||'<tr><td class="l">Nieko nerasta</td></tr>'}</tbody></table></div>${rows.length>LIM?`<div class="more"><button class="chip" data-more>${LANG==="en"?"Show more":"Rodyti daugiau"} (+${Math.min(300,rows.length-LIM)})</button></div>`:""}`}
+ return`${chips}${cfLeg}<p class="sum">${rows.length} ${LANG==="en"?(rows.length===1?"record":"records")+", with complete data:":irasu(rows.length)+", iš jų pilnų duomenų:"} ${full}${avg!=null?` · vidutinė atlyginimų dalis: ${avg}% (iš ${sh.length})`:""}. ${rows.length>LIM?(LANG==="en"?` Showing ${LIM} of ${rows.length}.`:` Rodoma ${LIM} iš ${rows.length}.`):""} Tušti langeliai rodomi „–“ ir į vidurkius neįtraukiami.${hasEst?` <span class="est">~${n0(1234)}</span> – apytikslė reikšmė.`:""}</p>${natNote}${liveNote}${stat}<select id="ms" class="ms">${cols.filter(c=>!c.nosort).map(c=>`<option value="${c.k}"${sk===c.k?" selected":""}>${c.label}</option>`).join("")}</select><div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body||'<tr><td class="l">Nieko nerasta</td></tr>'}</tbody></table></div>${rows.length>LIM?`<div class="more"><button class="chip" data-more>${LANG==="en"?"Show more":"Rodyti daugiau"} (+${Math.min(300,rows.length-LIM)})</button></div>`:""}`}
 const table=(k,a)=>tr(table0(k,a));
 
 // ---- Palyginimo langas ----
