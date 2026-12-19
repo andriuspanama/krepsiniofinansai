@@ -317,15 +317,16 @@ const SHEET_ID="1Qt4ijFGDmvoLLHb-gCbcAF9KGts6ZC-RHwWzQw68cZI";
 const SHEETS={b27:["Budgets current season","Budgets 26/27","Budgets 2627"],sal:["Player Salaries"],hist:["Historical Budgets"],histatt:["Historical Attendance"]};
 const C="Australia|Australija|AU;Austria|Austrija|AT;Belgium|Belgija|BE;Bosnia and Herzegovina|Bosnija ir Hercegovina|BA;Croatia|Kroatija|HR;Czech Republic|Čekija|CZ;Denmark|Danija|DK;Estonia|Estija|EE;Finland|Suomija|FI;France|Prancūzija|FR;Germany|Vokietija|DE;Greece|Graikija|GR;Hungary|Vengrija|HU;Israel|Izraelis|IL;Italy|Italija|IT;Japan|Japonija|JP;Latvia|Latvija|LV;Lithuania|Lietuva|LT;Montenegro|Juodkalnija|ME;North Macedonia|Šiaurės Makedonija|MK;Poland|Lenkija|PL;Portugal|Portugalija|PT;Romania|Rumunija|RO;Serbia|Serbija|RS;Slovakia|Slovakija|SK;Slovenia|Slovėnija|SI;Spain|Ispanija|ES;Turkey|Turkija|TR;United Arab Emirates|Jungtiniai Arabų Emyratai|AE;United Kingdom|Jungtinė Karalystė|GB;Ukraine|Ukraina|UA;Bulgaria|Bulgarija|BG;Georgia|Gruzija|GE;Cyprus|Kipras|CY;Netherlands|Nyderlandai|NL;Switzerland|Šveicarija|CH;Sweden|Švedija|SE;Norway|Norvegija|NO;Iceland|Islandija|IS;Kosovo|Kosovas|XK;Azerbaijan|Azerbaidžanas|AZ;Ireland|Airija|IE;Albania|Albanija|AL;Russia|Rusija|RU;South Korea|Pietų Korėja|KR;USA|JAV|US;China|Kinija|CN;Taiwan|Taivanas|TW;Venezuela|Venesuela|VE;Canada|Kanada|CA;Argentina|Argentina|AR;Brazil|Brazilija|BR;Mexico|Meksika|MX;New Zealand|Naujoji Zelandija|NZ;Philippines|Filipinai|PH;Egypt|Egiptas|EG;Dominican Republic|Dominikos Respublika|DO;Puerto Rico|Puerto Rikas|PR;Lebanon|Libanas|LB;Iran|Iranas|IR;Saudi Arabia|Saudo Arabija|SA;Kazakhstan|Kazachstanas|KZ;Luxembourg|Liuksemburgas|LU;Belarus|Baltarusija|BY;Moldova|Moldova|MD;Malta|Malta|MT;Andorra|Andora|AD;India|Indija|IN;Qatar|Kataras|QA;Uruguay|Urugvajus|UY;Chile|Čilė|CL;Senegal|Senegalas|SN;Nigeria|Nigerija|NG;Kuwait|Kuveitas|KW;Mongolia|Mongolija|MN;Morocco|Marokas|MA".split(";").map(s=>s.split("|"));
 const NAT=Object.fromEntries(C.map(c=>[c[0],c[1]])),FL=Object.fromEntries(C.map(c=>[c[1],c[2]]));
-// vėliavos – maži SVG paveikslėliai iš jsDelivr (flag-icons), kad Windows kompiuteriuose nebūtų rodomos raidės vietoj vėliavų; į repozitoriją nieko nededama
-const FLI=c=>`<img class="fl" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c.toLowerCase()}.svg" alt="" width="16" height="12" decoding="async">`;
-const flag=n=>FL[n]?FL[n].match(/[A-Z]{2}/g).map(FLI).join(""):n==="ABA"||n==="ABA lyga"?FLI("eu"):/^Latvijos.Estijos lyga$/.test(n||"")?flag("Latvija")+flag("Estija"):"";
+// vėliavos: telefonuose, planšetėse ir Mac – emoji (kaip anksčiau); Windows kompiuteriuose emoji vėliavų nėra (rodomos raidės), todėl ten – maži SVG paveikslėliai iš jsDelivr (flag-icons), į repozitoriją nieko nededama
+const WINF=(()=>{try{const q=new URLSearchParams(location.search).get("fl");if(q)return q==="img";return /Windows/i.test(navigator.userAgent)||!!(navigator.userAgentData&&/Windows/i.test(navigator.userAgentData.platform||""))}catch(e){return false}})();
+const FLI=c=>`<img class="fl" src="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c.toLowerCase()}.svg" alt="" width="16" height="12" decoding="async">`,FLE=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const flag=n=>FL[n]?(WINF?FL[n].match(/[A-Z]{2}/g).map(FLI).join(""):FLE(FL[n])+" "):n==="ABA"||n==="ABA lyga"?(WINF?FLI("eu"):FLE("EU")+" "):/^Latvijos.Estijos lyga$/.test(n||"")?flag("Latvija").trim()+flag("Estija"):"";
 const LT2EN=Object.fromEntries(C.map(c=>[c[1],c[0]])),dn=n=>LANG==="en"?(LT2EN[n]||n):n;
 let nf=new Intl.NumberFormat("lt-LT",{maximumFractionDigits:0});
 const eur=n=>n==null?"–":nf.format(n)+" €";
 // lentelėms – trumpas formatas (70,0 M €, 528 k €), pilnas skaičius – užvedus pelę; kortelėse lieka pilnas
 const eurK=n=>{if(n==null)return"–";const a=Math.abs(n),d=LANG==="en"?".":",",f=(x,k)=>x.toFixed(k).replace(".",d);return a>=1e7?f(n/1e6,1)+" M €":a>=1e6?f(n/1e6,2)+" M €":a>=1e4?Math.round(n/1e3)+" k €":nf.format(n)+" €"};
-const eurS=n=>n==null?"–":`<span class="mny" title="${eur(n)}">${eurK(n)}</span>`;
+const eurS=n=>n==null?"–":`<span class="mny">${eur(n)}</span>`;   // lentelėse – pilni skaičiai
 const numK=n=>eurK(n).replace(/ €$/,"");   // tas pats trumpas formatas grafikams (be €, nes antraštėje „(€)“)
 const E=(t,e)=>e?`<span class="est" title="Apytikslė reikšmė">~${t}</span>`:t,eE=(n,e)=>E(eur(n),e&&n!=null),eES=(n,e)=>E(eurS(n),e&&n!=null);
 // Biudžeto patikimumas: „Estimated“ reikšmės rodomos pilkai (lentelėje), kortelėje – dar ir su žyma
@@ -1083,7 +1084,7 @@ function sorted(rows,key,cols){const[k,d]=S.sort[key],c=cols.find(x=>x.k===k)||c
  return[...rows].sort((a,b)=>{const x=c.v(a),y=c.v(b),nx=x==null||x==="",ny=y==null||y==="";if(nx||ny)return nx-ny;
   return(c.k==="season"?sCmp(x,y):typeof x==="string"?x.localeCompare(y,"lt"):x-y)*d})}
 // Europos turnyrai iš stulpelio „Participation in European tournament“, pvz. „Euroleague - regular season / Eurocup - Round of 32“
-const EUF=FLI("eu");
+const EUF=WINF?FLI("eu"):FLE("EU")+" ";
 const EUC=["Euroleague","Eurocup","BCL","Fiba Europe Cup","ENBL","Alpe Adria Cup"];
 // regioninės lygos – pagal lentelės pavadinimą biudžetų lape („ABA league“, „Latvian - Estonian league“);
 // jei sezono lape Latvijos–Estijos lentelės nėra – visi Latvijos ir Estijos I diviziono klubai

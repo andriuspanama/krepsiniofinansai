@@ -607,7 +607,6 @@ td.pfl{white-space:normal}
 
 /* v2.2: skaičiai – vienu šriftu visur (ir langeliuose su tekstu), lentelių reikšmės – per vidurį, langeliai kortelėse – per vidurį */
 td b.nb,td .frg b{font-family:var(--mono);font-weight:600}
-@media(min-width:721px){.tw th:not(.l),.tw td:not(.l){text-align:center}}
 .kp div{text-align:center}
 .kp div small{display:block}
 .kp div:first-child b{font-family:var(--mono);font-weight:600;font-size:20px;letter-spacing:0}

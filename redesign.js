@@ -1221,7 +1221,6 @@
 <li><b>Lyga I, II…</b> – divizionas savo šalyje (I – aukščiausia lyga).</li>
 <li><b>Biudžeto pokytis</b> – palyginti su to paties klubo praėjusio sezono biudžetu.</li>
 <li><span class="cfe">Pilki, pabraukti taškais</span> skaičiai – įvertinti: apytiksliai, oficialiai nepaskelbti. Rūšiuojant jie vertinami kaip ir kiti. Skaičiai su „~“ – apytiksliai.</li>
-<li><b>Trumpi skaičiai</b> lentelėse (pvz. 70,0 M €): užvedus pelę matomas pilnas skaičius; klubo ir žaidėjo kortelėse rodomas pilnas.</li>
 <li><b>„–“</b> – duomenų nėra; tokie langeliai į vidurkius neįtraukiami. Klubai be jokio biudžeto skaičiaus biudžetų lentelėje nerodomi.</li></ul>
 <h3>Lankomumas ir sirgalių traukos indeksai</h3><ul>
 <li><b>Užpildymas</b> – vidutinis lankomumas, padalytas iš arenos talpos.</li>
@@ -1240,7 +1239,6 @@
 <li><b>Division I, II…</b> – the division in its country (I = top league).</li>
 <li><b>Budget change</b> – compared with the same club's budget last season.</li>
 <li><span class="cfe">Grey figures with a dotted underline</span> are estimates: approximate, not officially reported. They are sorted like all other figures. Figures with “~” are approximate.</li>
-<li><b>Short figures</b> in tables (e.g. 70.0 M €): hover to see the full number; club and player cards show it in full.</li>
 <li><b>“–”</b> – no data; such cells are left out of averages. Clubs with no budget figure at all are not listed in the budgets table.</li></ul>
 <h3>Attendance and fan attraction indices</h3><ul>
 <li><b>Filling rate</b> – average attendance divided by arena capacity.</li>
@@ -1254,12 +1252,6 @@
   // ---- 3) Šalių mygtukai (kompiuteryje): viena eilutė – daugiausia duomenų turinčios šalys, „Daugiau ▾“ – visos ----
   const CXO={};let cxT=0;
   const wide=()=>matchMedia("(min-width:721px)").matches;
-  function counts(kind){const c={},add=n=>{if(n)c[n]=(c[n]||0)+1};
-    if(kind==="mb"){(D.bud||[]).forEach(r=>{if(r.total!=null)add(r.nation)})}
-    else if(S.tab==="att"){(D.att||[]).forEach(r=>{if(r.season===S.aseason)add(r.nation);if(r.country&&r.country!==r.nation&&r.season===S.aseason)add(r.country)})}
-    else if(S.tab==="sal"){(D.sal||[]).forEach(r=>add(r.country))}
-    else (D.bud||[]).forEach(r=>{if(r.season===S.season&&(r.total!=null||r.sal!=null))add(r.nation)});
-    return c}
   const place=(bar,list,more)=>{const cur=[...bar.children].filter(x=>list.includes(x));if(!(cur.length===list.length&&cur.every((x,i)=>x===list[i])))list.forEach(x=>bar.insertBefore(x,more));if(bar.lastElementChild!==more)bar.appendChild(more)};
   const txt=(el,t)=>{if(el.textContent!==t)el.textContent=t};
   function cxApply(){
@@ -1272,13 +1264,10 @@
       if(!more){more=document.createElement("button");more.type="button";more.className="chip cxm";bar.appendChild(more)}
       if(!bar._orig)bar._orig=ch.slice();
       const orig=bar._orig.filter(x=>x.isConnected);
-      const cnt=counts(kind),val=x=>x.getAttribute(att)||"",
-        all=orig.find(x=>val(x)===""),pressed=orig.filter(x=>x.getAttribute("aria-pressed")==="true"&&val(x)!==""),
-        cups=orig.filter(x=>/^EU:|^@/.test(val(x))),
-        rest=orig.filter(x=>x!==all&&!pressed.includes(x)&&!cups.includes(x)).sort((a,b)=>(cnt[val(b)]||0)-(cnt[val(a)]||0));
-      const order=[all,...pressed,...cups.filter(x=>!pressed.includes(x)),...rest].filter(Boolean);
-      // telefone – viena slenkama eilutė, daugiausia duomenų turinčios šalys pirmos
+      const val=x=>x.getAttribute(att)||"",all=orig.find(x=>val(x)===""),pressed=orig.filter(x=>x.getAttribute("aria-pressed")==="true"&&val(x)!=="");
+      // telefone – viena slenkama eilutė A–Z
       if(!wide()){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);more.hidden=true;bar.classList.remove("cx","cx-open");return}
+      const order=[all,...pressed,...orig.filter(x=>x!==all&&!pressed.includes(x))].filter(Boolean);   // A–Z (kaip lape), 🏆 – gale; pasirinkta šalis lieka matoma
       more.hidden=false;
       if(CXO[key]){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);bar.classList.add("cx-open");bar.classList.remove("cx");
         txt(more,T("Mažiau ▴","Less ▴"));more.setAttribute("aria-expanded","true");return}
