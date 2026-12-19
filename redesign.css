@@ -676,3 +676,6 @@ body .am-head p,body .am-head p.cap{font-family:var(--tx)}
 @media(max-width:720px){body .am-kpis b{font-size:14.5px}}
 /* Ryto kortelė telefone: logotipas dešinėje, todėl „Rodyti žemėlapyje“ – iškart po „Įkurtas“ (kairėje) */
 @media(max-width:720px){#sh.is-ry .crel.has-mapgo{grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:10px}#sh.is-ry .crel.has-mapgo>p{grid-column:1;padding-right:0}#sh.is-ry .crel.has-mapgo .chip.mapgo{position:static;translate:none;grid-column:2;grid-row:1}}
+body .am-kpis div{padding:9px 6px}
+body .am-kpis b{font-size:13.5px;white-space:nowrap;letter-spacing:-.02em}
+@media(max-width:720px){body .am-kpis b{font-size:13px}}
