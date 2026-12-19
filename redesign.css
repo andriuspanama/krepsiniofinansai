@@ -624,3 +624,53 @@ td b.nb,td .frg b{font-family:var(--mono);font-weight:600}
 :root[data-t=light] .chip:not([aria-pressed=true]) img.eul{filter:brightness(.35) contrast(1.6)}
 /* Planšetė: kalbos mygtukai toje pačioje eilutėje kaip pavadinimas */
 @media(min-width:721px) and (max-width:1000px){header{gap:8px 12px;flex-wrap:nowrap;align-items:center}h1{font-size:30px;white-space:nowrap}#st{font-size:13px;white-space:nowrap}#th{margin-left:0}}
+
+/* v2.3 */
+/* Telefonas: kortelių laukai stulpeliais (kaip buvo sutarta) */
+@media(max-width:720px){
+ #out[data-view="bud"] .tw td[data-lb="Bendras biudžetas"],#out[data-view="bud"] .tw td[data-lb="Total budget"]{grid-column:1;grid-row:2}
+ #out[data-view="bud"] .tw td[data-lb="Atlyginimų biudžetas"],#out[data-view="bud"] .tw td[data-lb="Salary budget"]{grid-column:1;grid-row:3}
+ #out[data-view="bud"] .tw td[data-lb="Biudžeto pokytis"],#out[data-view="bud"] .tw td[data-lb="Budget change"]{grid-column:2;grid-row:2}
+ #out[data-view="bud"] .tw td[data-lb="Atlyginimų dalis"],#out[data-view="bud"] .tw td[data-lb="Salary share"]{grid-column:2;grid-row:3}
+ #out[data-view="bud"] .tw td[data-lb="Lyga"],#out[data-view="bud"] .tw td[data-lb="Division"]{grid-column:3;grid-row:2}
+ #out[data-view="bud"] .tw td[data-lb="Šaltiniai"],#out[data-view="bud"] .tw td[data-lb="Sources"]{grid-column:3;grid-row:3}
+ #out[data-view="att"] .tw td[data-lb="Vid. lankomumas"],#out[data-view="att"] .tw td[data-lb="Avg. attendance"]{grid-column:1;grid-row:2}
+ #out[data-view="att"] .tw td[data-lb="Užpildymas"],#out[data-view="att"] .tw td[data-lb="Filling rate"]{grid-column:1;grid-row:3}
+ #out[data-view="att"] .tw td[data-lb="Didžiausias"],#out[data-view="att"] .tw td[data-lb="Highest"]{grid-column:2;grid-row:2}
+ #out[data-view="att"] .tw td[data-lb="Mažiausias"],#out[data-view="att"] .tw td[data-lb="Lowest"]{grid-column:2;grid-row:3}
+ #out[data-view="att"] .tw td[data-lb="Lyga"],#out[data-view="att"] .tw td[data-lb="Division"]{grid-column:3;grid-row:2}
+ #out[data-view="att"] .tw td[data-lb*="žiūrov"],#out[data-view="att"] .tw td[data-lb*="per fan"]{grid-column:3;grid-row:3}
+ #out[data-view="sal"] .tw td[data-lb="Šalis"],#out[data-view="sal"] .tw td[data-lb="Country"]{grid-column:1;grid-row:2}
+ #out[data-view="sal"] .tw td[data-lb="Sezonas"],#out[data-view="sal"] .tw td[data-lb="Season"]{grid-column:1;grid-row:3}
+ #out[data-view="sal"] .tw td[data-lb="Lyga"],#out[data-view="sal"] .tw td[data-lb="Division"]{grid-column:1;grid-row:4}
+ #out[data-view="sal"] .tw td[data-lb="Komanda"],#out[data-view="sal"] .tw td[data-lb="Team"]{grid-column:2;grid-row:2}
+ #out[data-view="sal"] .tw td[data-lb="Sutarties vertė"],#out[data-view="sal"] .tw td[data-lb="Contract value"]{grid-column:2;grid-row:3}
+ #out[data-view="sal"] .tw td[data-lb="Trukmė"],#out[data-view="sal"] .tw td[data-lb="Length"]{grid-column:3;grid-row:2}
+ #out[data-view="sal"] .tw td[data-lb="Mėnesio alga"],#out[data-view="sal"] .tw td[data-lb="Monthly salary"]{grid-column:3;grid-row:3}
+ #out[data-view="sal"] .tw td[data-lb="Šaltiniai"],#out[data-view="sal"] .tw td[data-lb="Sources"]{grid-column:3;grid-row:4}
+}
+/* Bėganti eilutė: klubų pavadinimai ne mažesni už skaičius */
+.tk{font-size:15px}.tk span{color:color-mix(in srgb,var(--ink) 72%,var(--mute))}.tk b{font-size:13.5px}
+/* „Apie duomenis“: telefone – antraštėje šalia kalbos mygtukų (įžangos eilutė paslepiama); kompiuteryje – įžangos gale */
+.abh{display:none;font-size:14px;font-weight:600}
+@media(max-width:720px){#intro{display:none}.abh{display:inline-block;order:9;margin-left:auto;align-self:center}#lang{order:8}#th{order:7}}
+/* Klubo kortelė: „Rodyti žemėlapyje“ – dešinėje „Įkurtas“ eilutės pusėje (kortelė nepailgėja) */
+.has-mapgo{position:relative}
+.has-mapgo>p:first-child{padding-right:170px}
+.chip.mapgo{position:absolute;right:0;top:50%;translate:0 -50%;margin:0;font-size:13px;padding:4px 12px;white-space:nowrap}
+.crel.has-mapgo .chip.mapgo{top:-2px;translate:none}
+@media(max-width:720px){.has-mapgo>p:first-child{padding-right:150px}.chip.mapgo{font-size:12.5px;padding:3px 10px}}
+/* Ryto kortelė: bendras biudžetas tuo pačiu skaičių šriftu ir dydžiu (spalva lieka raudona) */
+#sh.is-ry .kp div:first-child b{font-family:var(--mono);font-weight:600;font-size:20px;letter-spacing:0}
+/* Langelių pavadinimai kortelėse – didesni ir ryškesni */
+.kp small{font-size:13.5px;color:color-mix(in srgb,var(--ink) 70%,var(--mute))}
+@media(max-width:720px){.kp small{font-size:12.5px}}
+/* Vėliavos – mažesnės, proporcingos tekstui */
+img.fl{width:16px;height:12px;vertical-align:-1px;margin-right:5px}
+/* Žemėlapio klubo kortelė: tvarkingi langeliai – pavadinimas viršuje, skaičius per vidurį apačioje, vienas skaičių šriftas */
+body .am-kpis div{display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:4px}
+body .am-kpis small{font-size:12px;margin:0;line-height:1.3}
+body .am-kpis b{font:600 16px var(--mono);white-space:normal;line-height:1.25}
+body .am-kpis b small{font:600 11.5px var(--mono);display:block;margin:2px 0 0}
+body .am-head p,body .am-head p.cap{font-family:var(--tx)}
+@media(max-width:720px){body .am-kpis b{font-size:14.5px}}

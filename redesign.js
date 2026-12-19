@@ -1278,7 +1278,7 @@
         rest=orig.filter(x=>x!==all&&!pressed.includes(x)&&!cups.includes(x)).sort((a,b)=>(cnt[val(b)]||0)-(cnt[val(a)]||0));
       const order=[all,...pressed,...cups.filter(x=>!pressed.includes(x)),...rest].filter(Boolean);
       // telefone – viena slenkama eilutė, daugiausia duomenų turinčios šalys pirmos
-      if(!wide()){orig.forEach(x=>x.classList.remove("cxh"));place(bar,order,more);more.hidden=true;bar.classList.remove("cx","cx-open");return}
+      if(!wide()){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);more.hidden=true;bar.classList.remove("cx","cx-open");return}
       more.hidden=false;
       if(CXO[key]){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);bar.classList.add("cx-open");bar.classList.remove("cx");
         txt(more,T("Mažiau ▴","Less ▴"));more.setAttribute("aria-expanded","true");return}
@@ -1345,9 +1345,9 @@
   // 1) klubo kortelėje – mygtukas, atidarantis žemėlapį ir parodantis to klubo areną (per žemėlapio paiešką, žemėlapio kodas nekeičiamas)
   function addMapBtn(){const sh=document.getElementById("sh");if(!sh)return;const cl=sh.querySelector(".cl");if(!cl||sh.querySelector(".mapgo"))return;
     const h2=cl.querySelector("h2");if(!h2)return;const name=h2.textContent.trim();
-    const b=document.createElement("button");b.type="button";b.className="chip mapgo";b.dataset.mapgo=name;b.textContent="📍 "+T("Rodyti žemėlapyje","Show on map");
-    const fy=[...sh.querySelectorAll("p,div")].find(x=>x.parentNode===cl.parentNode&&/^(Įkurtas|Founded)/.test(x.textContent.trim()));
-    (fy||cl).after(b)}
+    const b=document.createElement("button");b.type="button";b.className="chip mapgo";b.dataset.mapgo=name;b.textContent=T("Rodyti žemėlapyje","Show on map");
+    const host=sh.querySelector(".crel")||sh.querySelector("p.sum[data-se]");if(!host){cl.after(b);return}
+    host.classList.add("has-mapgo");host.appendChild(b)}
   document.addEventListener("click",async e=>{const b=e.target.closest("[data-mapgo]");if(!b)return;e.preventDefault();const name=b.dataset.mapgo;
     if(typeof closeAll==="function")closeAll();await new Promise(r=>setTimeout(r,250));
     const mt=document.querySelector("#tabs .mapt");if(!mt)return;mt.click();
