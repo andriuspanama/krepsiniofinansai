@@ -692,3 +692,21 @@ body .am-kpis b{font-size:13.5px;white-space:nowrap;letter-spacing:-.02em}
  .ppl .pp-3d{position:absolute;top:-7px;right:10px;margin:0;font-size:9.5px;padding:2px 6px}
  .ppl .pp:not(.lit) .pp-3d{background:var(--card)}
 }
+/* ===== v2.4: greitis ir smulkmenos ===== */
+/* Windows: vėliavų šriftas (tik vėliavų simboliams), vietoj paveikslėlių */
+@font-face{font-family:"Twemoji Country Flags";src:url(https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1/dist/TwemojiCountryFlags.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap}
+html.wfl{--tx:"Twemoji Country Flags",'Source Sans 3',system-ui,sans-serif;--mono:"Twemoji Country Flags",'JetBrains Mono',ui-monospace,Menlo,monospace;--hd:"Twemoji Country Flags",'Barlow Condensed','Arial Narrow',sans-serif}
+/* Fonas: tas pats vaizdas, bet ne „background-attachment:fixed“ (dėl jo naršyklė perpiešdavo visą foną kiekvieno slinkimo metu) */
+body{background:var(--bg);background-attachment:scroll}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(520px 520px at 100% 100%,transparent 0 238px,color-mix(in srgb,var(--mute) 16%,transparent) 239px 240px,transparent 241px),
+ radial-gradient(900px 400px at 50% -12%,color-mix(in srgb,var(--a) 9%,transparent),transparent)}
+/* Žemėlapis: lengvesni šešėliai; judinant – be šešėlių ir tinklelio; paslėpti burbulai nebepiešiami */
+body .am-pin .in{box-shadow:0 2px 6px rgba(0,0,0,.35)}
+body .am-mv .am-pin .in{box-shadow:none;transition:none}
+body .am-mv .am-city,body .am-mv .am-pin .lb{text-shadow:none}
+body .am-mv .am-grat{display:none}
+body .am-pin{transition:visibility 0s}
+body .am-pin.off{visibility:hidden;transition:visibility 0s .25s}
+/* Bėganti eilutė: klubų pavadinimai didesni, tarpas iki skaičiaus */
+.tk{font-size:16px}.tk b{font-size:13px}.tk span b:first-of-type{margin-left:6px}

@@ -1321,7 +1321,14 @@
     (root||document).querySelectorAll("#out td b:not([data-n]),#sh td b:not([data-n])").forEach(b=>{b.dataset.n=1;if(NUMRE.test(b.textContent.replace(/\u00a0/g," ").trim()))b.classList.add("nb")});
     (root||document).querySelectorAll("#out td:not(.l):not([data-n]),#sh td:not([data-n])").forEach(td=>{td.dataset.n=1;const t=td.textContent.replace(/\u00a0/g," ").trim();if(NUMRE.test(t)||/^\d\d\/\d\d$/.test(t))td.classList.add("num")})}
 
-  let raf=0;const tick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{boot();words();cxApply();if(booted)syncHash()})};
+  // kortelės langeliai: jei ilgas skaičius netelpa (pvz. „10 535 000 €“), sumažinami VISI tos eilės skaičiai vienodai – visi langeliai vieno dydžio
+  function eqKp(){document.querySelectorAll("#sh .kp").forEach(k=>{if(!k.offsetParent)return;
+    const bs=[...k.querySelectorAll(":scope>div>b")].filter(b=>!b.classList.contains("wt")&&!b.classList.contains("long"));if(!bs.length)return;
+    bs.forEach(b=>b.style.fontSize="");const s0=parseFloat(getComputedStyle(bs[0]).fontSize)||20;let f=1;
+    bs.forEach(b=>{if(b.scrollWidth>b.clientWidth+1)f=Math.min(f,(b.clientWidth-2)/b.scrollWidth)});
+    if(f<1){const s=Math.max(12,Math.floor(s0*f));bs.forEach(b=>b.style.fontSize=s+"px")}})}
+  addEventListener("resize",()=>setTimeout(eqKp,200));
+  let raf=0;const tick=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{boot();words();cxApply();eqKp();if(booted)syncHash()})};
   const st=()=>{const o=document.getElementById("out"),sh=document.getElementById("sh");
     if(o)new MutationObserver(tick).observe(o,{childList:true,subtree:true});if(sh)new MutationObserver(tick).observe(sh,{childList:true});tabObs();tick()};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",st);else st();
