@@ -1272,16 +1272,17 @@
       if(!more){more=document.createElement("button");more.type="button";more.className="chip cxm";bar.appendChild(more)}
       if(!bar._orig)bar._orig=ch.slice();
       const orig=bar._orig.filter(x=>x.isConnected);
-      if(!wide()){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);more.hidden=true;bar.classList.remove("cx","cx-open");return}
-      more.hidden=false;
-      if(CXO[key]){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);bar.classList.add("cx-open");bar.classList.remove("cx");
-        txt(more,T("Mažiau ▴","Less ▴"));more.setAttribute("aria-expanded","true");return}
-      bar.classList.add("cx");bar.classList.remove("cx-open");more.setAttribute("aria-expanded","false");
       const cnt=counts(kind),val=x=>x.getAttribute(att)||"",
         all=orig.find(x=>val(x)===""),pressed=orig.filter(x=>x.getAttribute("aria-pressed")==="true"&&val(x)!==""),
         cups=orig.filter(x=>/^EU:|^@/.test(val(x))),
         rest=orig.filter(x=>x!==all&&!pressed.includes(x)&&!cups.includes(x)).sort((a,b)=>(cnt[val(b)]||0)-(cnt[val(a)]||0));
       const order=[all,...pressed,...cups.filter(x=>!pressed.includes(x)),...rest].filter(Boolean);
+      // telefone – viena slenkama eilutė, daugiausia duomenų turinčios šalys pirmos
+      if(!wide()){orig.forEach(x=>x.classList.remove("cxh"));place(bar,order,more);more.hidden=true;bar.classList.remove("cx","cx-open");return}
+      more.hidden=false;
+      if(CXO[key]){orig.forEach(x=>x.classList.remove("cxh"));place(bar,orig,more);bar.classList.add("cx-open");bar.classList.remove("cx");
+        txt(more,T("Mažiau ▴","Less ▴"));more.setAttribute("aria-expanded","true");return}
+      bar.classList.add("cx");bar.classList.remove("cx-open");more.setAttribute("aria-expanded","false");
       order.forEach(x=>x.classList.remove("cxh"));place(bar,order,more);
       more.hidden=false;
       const gap=parseFloat(getComputedStyle(bar).columnGap)||8,W=bar.clientWidth-130;
