@@ -811,7 +811,7 @@
       }
       // žemėlapio ribos: Europa + visi klubai (pvz. Australija)
       var bx = [-30, 18, 70, 72];
-      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 8); bx[1] = Math.min(bx[1], it.e.lat - 8); bx[2] = Math.max(bx[2], it.e.lon + 8); bx[3] = Math.max(bx[3], it.e.lat + 8); });
+      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 16); bx[1] = Math.min(bx[1], it.e.lat - 10); bx[2] = Math.max(bx[2], it.e.lon + 16); bx[3] = Math.max(bx[3], it.e.lat + 10); });   // atsarga, kad kraštiniai klubai (pvz. Pietų Amerika, Australija) telefone nebūtų nukirsti
       bx[0] = Math.max(bx[0], -180); bx[2] = Math.min(bx[2], 180); bx[1] = Math.max(bx[1], -60); bx[3] = Math.min(bx[3], 78);
 
       // --- DOM ---
@@ -952,7 +952,7 @@
         proj = d3.geoMercator().fitExtent([[12, 12], [w - 12, h - 12]], { type: 'MultiPoint', coordinates: [[-11, 31], [40, 31], [40, 62], [-11, 62]] });
         path = d3.geoPath(proj);
         var a = proj([bx[0], bx[3]]), b = proj([bx[2], bx[1]]); ext = [[Math.min(a[0], 0), Math.min(a[1], 0)], [Math.max(b[0], w), Math.max(b[1], h)]];
-        kMin = Math.min(1, w / (ext[1][0] - ext[0][0]), h / (ext[1][1] - ext[0][1]));
+        kMin = Math.min(1, w / (ext[1][0] - ext[0][0]), h / (ext[1][1] - ext[0][1])) * 0.85;   // galima nutolinti šiek tiek daugiau – kraštiniai klubai (P. Amerika, Australija) matosi visi
         g.select('.am-grat').datum(d3.geoGraticule10()).attr('d', path);
         lands.attr('d', path);
         labels.forEach(function (l) { var p = proj(l.c), bb = path.bounds(l.poly); l.x = p[0]; l.y = p[1]; l.w = bb[1][0] - bb[0][0]; l.len = labName(l.n).length; });
@@ -1445,7 +1445,7 @@
       if (items.length < MG_N) { el.innerHTML = '<p class="sum">' + esc(T('Per mažai klubų žaidimui.', 'Not enough clubs to play.')) + '</p>'; return; }
       var byName = {}; items.forEach(function (it) { byName[N(it.name)] = it; });
       var bx = [-30, 18, 70, 72];
-      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 8); bx[1] = Math.min(bx[1], it.e.lat - 8); bx[2] = Math.max(bx[2], it.e.lon + 8); bx[3] = Math.max(bx[3], it.e.lat + 8); });
+      items.forEach(function (it) { bx[0] = Math.min(bx[0], it.e.lon - 16); bx[1] = Math.min(bx[1], it.e.lat - 10); bx[2] = Math.max(bx[2], it.e.lon + 16); bx[3] = Math.max(bx[3], it.e.lat + 10); });   // atsarga, kad kraštiniai klubai (pvz. Pietų Amerika, Australija) telefone nebūtų nukirsti
       bx[0] = Math.max(bx[0], -180); bx[2] = Math.min(bx[2], 180); bx[1] = Math.max(bx[1], -60); bx[3] = Math.min(bx[3], 78);
 
       // --- būsena: dienos iššūkis (localStorage) arba laisvas žaidimas (atmintyje, išlieka perpiešiant) ---
