@@ -1339,18 +1339,22 @@
   const T=(lt,en)=>(typeof LANG!=="undefined"&&LANG==="en")?en:lt;
   const es=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   // 1) klubo kortelėje – mygtukas, atidarantis žemėlapį ir parodantis to klubo areną (per žemėlapio paiešką, žemėlapio kodas nekeičiamas)
-  function addMapBtn(){const sh=document.getElementById("sh");if(!sh)return;const cl=sh.querySelector(".cl");if(!cl||sh.querySelector(".mapgo"))return;
+  function addMapBtn(){const sh=document.getElementById("sh");if(!sh)return;const cl=sh.querySelector(".cl");if(!cl||cl.dataset.nopin||sh.querySelector(".mapgo"))return;
     const h2=cl.querySelector("h2");if(!h2)return;const name=h2.textContent.trim();
     const b=document.createElement("button");b.type="button";b.className="chip mapgo";b.dataset.mapgo=name;b.textContent=T("Rodyti žemėlapyje","Show on map");
-    const host=sh.querySelector(".crel")||sh.querySelector("p.sum[data-se]");if(!host){cl.after(b);return}
-    host.classList.add("has-mapgo");host.appendChild(b)}
+    const host=sh.querySelector(".crel")||sh.querySelector("p.sum[data-se]");
+    if(host){host.classList.add("has-mapgo");host.appendChild(b)}else cl.after(b);
+    // klubams, kurių žemėlapyje nėra, mygtukas nerodomas (kol tikrinama – nematomas; jei patikrinti nepavyko – paliekamas)
+    if(!(window.ArenaMap&&ArenaMap.pinOf&&typeof D!=="undefined"))return;
+    b.style.visibility="hidden";
+    ArenaMap.pinOf(name,{D,norm,same,season:window.CUR_SEASON||"26/27",sheetId:SHEET_ID}).then(p=>{if(p){b.dataset.mapgo=p;b.style.visibility="";return}cl.dataset.nopin=1;b.remove();if(host)host.classList.remove("has-mapgo")}).catch(()=>{b.style.visibility=""})}
   document.addEventListener("click",async e=>{const b=e.target.closest("[data-mapgo]");if(!b)return;e.preventDefault();const name=b.dataset.mapgo;
     if(typeof closeAll==="function")closeAll();await new Promise(r=>setTimeout(r,250));
     const mt=document.querySelector("#tabs .mapt");if(!mt)return;mt.click();
     let s=null;for(let i=0;i<60&&!(s=document.querySelector(".am-wrap input[type=search],.am-wrap input,#out input[placeholder*='klubo ar miesto'],#out input[placeholder*='club or city']"));i++)await new Promise(r=>setTimeout(r,150));
     if(!s)return;s.value=name;s.dispatchEvent(new Event("input",{bubbles:true}));await new Promise(r=>setTimeout(r,250));
     const n=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-    const opts=[...document.querySelectorAll(".am-sug button[data-i]")],hit=opts.find(o=>n(o.querySelector(".st b")&&o.querySelector(".st b").textContent)===n(name))||opts[0];
+    const opts=[...document.querySelectorAll(".am-sug button[data-i]")],hit=opts.find(o=>n(o.querySelector(".st b")&&o.querySelector(".st b").textContent)===n(name));
     if(hit){hit.dispatchEvent(new MouseEvent("mousedown",{bubbles:true}));hit.click()}});
   {const go=()=>{const sh=document.getElementById("sh");if(sh)new MutationObserver(addMapBtn).observe(sh,{childList:true});else setTimeout(go,300)};go()}
 

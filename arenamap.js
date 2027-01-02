@@ -825,6 +825,21 @@
     return { items: items, missing: missing, noCoord: noCoord };
   }
 
+  // Mygtukui „Rodyti žemėlapyje“ (redesign.js): klubo pavadinimas žemėlapyje arba null, jei klubo ten nėra
+  var PIN = null, pinP = null;
+  API.pinOf = function (name, deps) {
+    var id = deps.sheetId || SHEET_FALLBACK, N = deps.norm || baseNorm, sm = deps.same;
+    return (sheetC[id] || pinP || (pinP = loadSheetC(id).finally(function () { pinP = null; }))).then(function (sheet) {
+      if (!PIN || PIN.sheet !== sheet || PIN.bud !== deps.D.bud) {
+        var its = clubItems(deps.D, sheet, {}, N, sm, deps.season).items, m = new Map();
+        its.forEach(function (it) { var k = N(it.name); if (!m.has(k)) m.set(k, it); });
+        PIN = { sheet: sheet, bud: deps.D.bud, n: m, f: finder(its, 'name', sm) };
+      }
+      var it = PIN.n.get(N(name)) || PIN.f(name);
+      return it ? it.name : null;
+    });
+  };
+
   function mount(el, deps) {
     if (cur) { cur.destroy(); cur = null; }
     css();
