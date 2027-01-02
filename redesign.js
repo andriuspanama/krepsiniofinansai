@@ -788,7 +788,7 @@
       kp=[...sh.querySelectorAll(".kp div")].slice(0,4).map(d=>[((d.querySelector("small")||{}).textContent||"").trim(),((d.querySelector("b")||{}).textContent||"").trim()]).filter(x=>x[0]&&x[1]);
     const seen=new Set(),uniq=r=>!seen.has(r.season)&&seen.add(r.season);let hist=[],opts={},logoName=name;
     if(isP){
-      const rows=D.sal.filter(p=>norm(p.name)===norm(name)).sort((a,b)=>sCmp(a.season,b.season)),last=rows[rows.length-1]||{};
+      const rows=D.sal.filter(p=>norm(p.name)===norm(name)).sort((a,b)=>sCmp(a.season,b.season)),last=(typeof nowRow==="function"?nowRow(rows):rows[rows.length-1])||{};
       sub=[last.team,typeof rT==="function"?rT(last.role):last.role,last.season].filter(Boolean).join(" · ");logoName=last.team||"";
       hist=rows.filter(p=>p.month!=null).reverse().filter(uniq).reverse().slice(-6).map(p=>({l:p.season,v:p.month,t:numK(p.month)}));
       opts={hi:2,ry:/rytas/i.test(last.team||""),cap:T("Mėnesio algos pokytis (€)","Monthly salary change (€)")};
@@ -1040,7 +1040,7 @@
       at=["<h3>Biudžeto pokytis","<h3>Žaidėjai ir algos"];
     }else{
       const h=D.sal.filter(x=>norm(x.name)===norm(CTX.name)&&x.month>0).sort((x,y)=>sCmp(x.season,y.season));if(!h.length)return html;
-      const me=h[h.length-1],se=me.season,isC=x=>/coach|treneris/i.test(x.role||""),S0=D.sal.filter(x=>x.season===se&&x.month>0&&isC(x)===isC(me)),
+      const me=typeof nowRow==="function"?nowRow(h):h[h.length-1],se=me.season,isC=x=>/coach|treneris/i.test(x.role||""),S0=D.sal.filter(x=>x.season===se&&x.month>0&&isC(x)===isC(me)),
         a=pr(S0.filter(x=>x.team&&x.team===me.team),me.month,"month",3),b=pr(S0.filter(x=>x.country===me.country&&(me.div==null||x.div==null||x.div===me.div)),me.month,"month",5),c=pr(S0,me.month,"month",20),cs=[];
       if(a)cs.push(pcard(T("Savo komandoje","In the team"),place(a.rank),`${of} ${a.n} · ${a.x.toFixed(1)}× ${T("komandos mediana","team median")} (${mF(a.md)})`,"vs "+esc(me.team),"g"));
       if(b)cs.push(pcard(T("Savo šalies lygoje","In the league"),place(b.rank),`${of} ${b.n} · ${b.x.toFixed(1)}× ${T("mediana","median")} (${mF(b.md)})`,"vs "+esc(me.country),"v"));

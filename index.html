@@ -1011,7 +1011,7 @@ function club(name,nation,season,rep,mode,as){
  const hf=(mode==="hof"||mode==="yb")&&/rytas/i.test(name),m=r=>(!nation||r.nation===nation||r.country===nation)&&same(r.club,name),AR=D.att.filter(m).sort((x,y)=>sCmp(y.season,x.season)),EUL=euOf(name),ases=[...new Set([...AR.map(r=>r.season),...EUL.map(r=>r.season)])].sort(sCmp).reverse(),aS=ases.includes(as)?as:ases[0],A=AR.find(r=>r.season===aS)||(EUL.some(r=>r.season===aS)?{club:AR[0]?AR[0].club:(cInfo(name)||{}).n||EUL[0].club,season:aS,nation:AR[0]?AR[0].nation:nation||(e=>NAT[e]||e)((EUL.find(r=>r.season===aS&&r.nation)||EUL.find(r=>r.nation)||{}).nation||""),eo:true}:null),
   ss=[...new Set([...D.bud.filter(r=>m(r)&&(r.total!=null||r.sal!=null)).map(r=>r.season),...D.sal.filter(p=>same(p.team,name)).map(p=>p.season)])].filter(Boolean).sort(sCmp).reverse(),
   at=!hf&&!!A&&(mode==="att"||!ss.length);
- if(!at&&ss.length&&!ss.includes(season))season=ss[0];
+ if(!at&&ss.length&&!ss.includes(season))season=ss.find(s=>sCmp(s,CUR)<=0)||ss[ss.length-1];   // be nurodyto sezono – einamasis (ar paskutinis iki jo), ne būsimų sutarčių sezonas
  const b=budgetRows(season).find(m),a=A,
   ps=at||hf?[]:D.sal.filter(p=>p.season===season&&same(p.team,name)).sort((x,y)=>(y.month||0)-(x.month||0)),nm=b?b.club:a?a.club:name,nt=b?b.nation:a?(a.country||a.nation):nation,
   tb=[ss.length&&["bud","Biudžetai"],A&&["att","Lankomumas"],/rytas/i.test(name)&&["hof",HL("Šlovės galerija","Hall of Fame")],/rytas/i.test(name)&&["yb",HL("Metraštis","Yearbook")]].filter(Boolean),tabs=tb.length>1?`<div class="ctabs" role="tablist">${tb.map(([k,l])=>`<button role="tab" data-ct="${k}" data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}" aria-selected="${k===(hf?mode:at?"att":"bud")}">${l}</button>`).join("")}</div>`:"";
@@ -1024,10 +1024,12 @@ function club(name,nation,season,rep,mode,as){
  +(hf?(mode==="yb"?ybBlock:hofBlock)(as,`data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}"`):"")+(!at&&!hf&&bh.length>1?"<h3>Biudžeto pokytis (€)</h3>"+chart(bh.map(r=>({l:r.season,v:r.total,w:r.sal,s:"",t:r.season+": "+(r.total!=null?eur(r.total):"bendras biudžetas nežinomas")+(r.sal!=null?" · atlyginimai "+eur(r.sal):""),a:`data-cs="${r.season}" data-n="${esc(name)}" data-nat="${esc(nation)}"`})),season,"Biudžeto pokytis"):"")
  +(at&&a?attBlock(a,AR,`data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}"`,nm):"")
  +(ps.length?`<h3>Žaidėjai ir algos (${season})</h3><div class="tw"><table><thead><tr><th class="l">Vardas</th><th>Pareigos</th><th>Sutarties vertė</th><th>Mėnesio alga</th></tr></thead><tbody>${ps.map(p=>`<tr class="pc" data-p="${esc(p.name)}"><td class="l">${face(p.name,p.photo)}<b>${esc(p.name)}</b></td><td data-lb="Pareigos">${esc(rT(p.role))||"–"}</td><td data-lb="Sutarties vertė">${eE(p.value,p.est&&p.est.value)}</td><td data-lb="Mėnesio alga">${eE(p.month,p.est&&p.est.month)}</td></tr>`).join("")}</tbody></table></div><p class="sum">Spauskite žaidėją, kad matytumėte visą algų istoriją.</p>`:""))}
+// žaidėjo „dabartinis“ įrašas: paskutinis sezonas iki einamojo imtinai (būsimų sezonų sutartys nerodomos viršuje); h – surikiuota nuo seniausio
+const nowRow=h=>{let r=null;for(const p of h)if(sCmp(p.season,CUR)<=0)r=p;return r||h[0]};
 function player(name){
  const h=D.sal.filter(p=>norm(p.name)===norm(name)).sort((x,y)=>sCmp(x.season,y.season)),mx=Math.max(...h.map(p=>p.month||0),1),w=Math.max(320,h.length*64),hd=h.some(p=>p.div!=null);
  const svg=chart(h.map(p=>({l:p.season,v:p.month,s:(p.team||"").slice(0,9),t:(p.role?rT(p.role)+" · ":"")+(p.team||"")+" "+(p.season||""),a:`data-club="${esc(p.team)}" data-season="${esc(p.season)}"`})),null,"Mėnesio algos pokytis");
- const last=h[h.length-1]||{},pk=h.filter(p=>p.month!=null).sort((x,y)=>y.month-x.month)[0],
+ const last=nowRow(h)||{},pk=h.filter(p=>p.month!=null).sort((x,y)=>y.month-x.month)[0],
   kpi=h.length?`<div class="kp">${kp("Komanda · "+esc(last.season||""),esc(last.team)||"–")}${kp("Pareigos",esc(rT(last.role))||"–")}${kp("Mėnesio alga",eE(last.month,last.est&&last.est.month))}${pk?kp("Didžiausia mėnesio alga",eE(pk.month,pk.est&&pk.est.month)):""}${kp("Sezonų skaičius",n0(new Set(h.map(p=>p.season)).size))}</div>`:"";
  const pu=([...h].reverse().find(p=>p.prof)||{}).prof;
  show(`<div class="phd">${face(h[0]?h[0].name:name,(h.find(p=>p.photo)||{}).photo)}<div class="phn"><h2>${esc(h[0]?h[0].name:name)}</h2>${pu?`<a class="pfb" href="${esc(pu)}" target="_blank" rel="noopener" title="Profilis">${esc(siteName(pu))} ↗</a>`:""}</div></div>${kpi}${h.length>1?`<h3>Mėnesio algos pokytis (€)</h3>${svg}`:""}<h3>Algų istorija</h3><div class="tw"><table><thead><tr><th class="l">Sezonas</th><th>Pareigos</th><th>Komanda</th>${hd?"<th>Lyga</th>":""}<th>Sutarties vertė</th><th>Trukmė</th><th>Mėnesio alga</th><th>Šaltiniai</th></tr></thead><tbody>${h.map(p=>`<tr class="pc" data-club="${esc(p.team)}" data-season="${esc(p.season)}"><td class="l">${esc(p.season)||"–"}</td><td data-lb="Pareigos">${esc(rT(p.role))||"–"}</td><td data-lb="Komanda">${p.team?teamLogo(p.team)+esc(p.team):"–"}</td>${hd?`<td data-lb="Lyga">${dvf(p.div)}</td>`:""}<td data-lb="Sutarties vertė">${eE(p.value,p.est&&p.est.value)}</td><td data-lb="Trukmė">${esc(lenT(p.len))||"–"}</td><td data-lb="Mėnesio alga">${eE(p.month,p.est&&p.est.month)}</td><td class="sc" data-lb="Šaltiniai">${links(p)}</td></tr>`).join("")}</tbody></table></div>`)}
@@ -1270,7 +1272,7 @@ if(TH)document.documentElement.setAttribute("data-t",TH);$("th").textContent=isD
 setLang(LANG);
 start();
 </script>
- <script src="redesign.js?v=20261219d" defer></script>
+ <script src="redesign.js?v=20270102a" defer></script>
 <script src="brazys3d.js?v=20261205f" defer></script>
 <script src="arenamap.js?v=20261219d" defer></script>
 </body>
