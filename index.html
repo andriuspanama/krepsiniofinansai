@@ -1025,7 +1025,9 @@ function club(name,nation,season,rep,mode,as){
  +(at&&a?attBlock(a,AR,`data-n="${esc(name)}" data-nat="${esc(nation)}" data-ss="${season}"`,nm):"")
  +(ps.length?`<h3>Žaidėjai ir algos (${season})</h3><div class="tw"><table><thead><tr><th class="l">Vardas</th><th>Pareigos</th><th>Sutarties vertė</th><th>Mėnesio alga</th></tr></thead><tbody>${ps.map(p=>`<tr class="pc" data-p="${esc(p.name)}"><td class="l">${face(p.name,p.photo)}<b>${esc(p.name)}</b></td><td data-lb="Pareigos">${esc(rT(p.role))||"–"}</td><td data-lb="Sutarties vertė">${eE(p.value,p.est&&p.est.value)}</td><td data-lb="Mėnesio alga">${eE(p.month,p.est&&p.est.month)}</td></tr>`).join("")}</tbody></table></div><p class="sum">Spauskite žaidėją, kad matytumėte visą algų istoriją.</p>`:""))}
 // žaidėjo „dabartinis“ įrašas: paskutinis sezonas iki einamojo imtinai (būsimų sezonų sutartys nerodomos viršuje); h – surikiuota nuo seniausio
-const nowRow=h=>{let r=null;for(const p of h)if(sCmp(p.season,CUR)<=0)r=p;return r||h[0]};
+// tame pačiame sezone – du klubai (perėjimas sezono viduryje): rodomas klubas su trumpesne sutartimi („5.5 months“ < „Full season“), t. y. naujesnis
+const lenMo=p=>{const m=/^(\d+(?:\.\d+)?)\s*months?$/i.exec(String(p.len||"").trim());return m?+m[1]:99};
+const nowRow=h=>{let r=null;for(const p of h)if(sCmp(p.season,CUR)<=0)r=p;r=r||h[0];if(!r)return r;const sm=h.filter(p=>p.season===r.season);return sm.length>1?sm.reduce((a,b)=>lenMo(b)<=lenMo(a)?b:a):r};
 function player(name){
  const h=D.sal.filter(p=>norm(p.name)===norm(name)).sort((x,y)=>sCmp(x.season,y.season)),mx=Math.max(...h.map(p=>p.month||0),1),w=Math.max(320,h.length*64),hd=h.some(p=>p.div!=null);
  const svg=chart(h.map(p=>({l:p.season,v:p.month,s:(p.team||"").slice(0,9),t:(p.role?rT(p.role)+" · ":"")+(p.team||"")+" "+(p.season||""),a:`data-club="${esc(p.team)}" data-season="${esc(p.season)}"`})),null,"Mėnesio algos pokytis");
